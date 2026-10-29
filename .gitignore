@@ -1,0 +1,38 @@
+# .NET build output
+**/bin/
+**/obj/
+release/
+TestResults/
+
+# Visual Studio and editor state
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local packages and generated artifacts
+packages/
+artifacts/
+*.nupkg
+*.snupkg
+
+# Signing material must never enter source control
+*.pfx
+*.p12
+*.cer
+*.pvk
+*.snk
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.log
+~$*
+
+# Operating-system metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
