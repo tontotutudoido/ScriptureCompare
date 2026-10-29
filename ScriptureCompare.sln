@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScriptureCompare.Core", "src\ScriptureCompare.Core\ScriptureCompare.Core.csproj", "{F1571DF1-307B-4EA1-BBE9-90E55B3481B8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScriptureCompare.App", "src\ScriptureCompare.App\ScriptureCompare.App.csproj", "{4168BBC1-3325-494E-B673-78EFBE1B00C3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScriptureCompare.Core.Tests", "tests\ScriptureCompare.Core.Tests\ScriptureCompare.Core.Tests.csproj", "{EF085483-8FEA-4BE6-BDA9-D24EE8399BC1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F1571DF1-307B-4EA1-BBE9-90E55B3481B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F1571DF1-307B-4EA1-BBE9-90E55B3481B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F1571DF1-307B-4EA1-BBE9-90E55B3481B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F1571DF1-307B-4EA1-BBE9-90E55B3481B8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4168BBC1-3325-494E-B673-78EFBE1B00C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4168BBC1-3325-494E-B673-78EFBE1B00C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4168BBC1-3325-494E-B673-78EFBE1B00C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4168BBC1-3325-494E-B673-78EFBE1B00C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF085483-8FEA-4BE6-BDA9-D24EE8399BC1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF085483-8FEA-4BE6-BDA9-D24EE8399BC1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF085483-8FEA-4BE6-BDA9-D24EE8399BC1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF085483-8FEA-4BE6-BDA9-D24EE8399BC1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

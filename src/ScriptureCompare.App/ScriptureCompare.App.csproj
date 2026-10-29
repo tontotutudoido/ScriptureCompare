@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>ScriptureCompare.App</RootNamespace>
+    <AssemblyName>ScriptureCompare</AssemblyName>
+    <Version>0.8.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\ScriptureProjection.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ScriptureCompare.Core/ScriptureCompare.Core.csproj" />
+    <Content Include="../../data/CHI_US_corrected.spb" Link="CHI_US_corrected.spb">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Assets\ScriptureProjection.ico" />
+    <Resource Include="Assets\ScriptureProjection.ico" />
+  </ItemGroup>
+</Project>

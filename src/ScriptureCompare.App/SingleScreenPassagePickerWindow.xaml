@@ -1,0 +1,104 @@
+<Window x:Class="ScriptureCompare.App.SingleScreenPassagePickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="选择经文" Icon="Assets/ScriptureProjection.ico"
+        Width="1240" Height="680" MinWidth="980" MinHeight="560"
+        WindowStartupLocation="CenterOwner" WindowStyle="ToolWindow" ResizeMode="CanResize"
+        ShowInTaskbar="False" Topmost="True" Background="{StaticResource PageBrush}"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Window.Resources>
+        <Style x:Key="PinnedChoiceButton" TargetType="Button">
+            <Setter Property="MinHeight" Value="46" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="FontSize" Value="17" />
+        </Style>
+        <Style x:Key="ColumnBorder" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="9" />
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="Margin" Value="4" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="点击选择经文" FontSize="26" FontWeight="Bold" />
+        <Border Grid.Row="1" Background="#E7ECFF" CornerRadius="7" Padding="12,8" Margin="0,10,0,8">
+            <TextBlock x:Name="SelectionPathText" Text="请先选择新约或旧约" FontSize="16" FontWeight="SemiBold" Foreground="#2646AA" />
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150" />
+                <ColumnDefinition Width="1.35*" />
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="1.08*" />
+                <ColumnDefinition Width="1.15*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource ColumnBorder}">
+                <DockPanel>
+                    <TextBlock Text="1　新／旧约" DockPanel.Dock="Top" FontWeight="Bold" FontSize="17" Margin="4,2,4,8" />
+                    <StackPanel x:Name="TestamentPanel" />
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource ColumnBorder}">
+                <DockPanel>
+                    <TextBlock Text="2　书卷" DockPanel.Dock="Top" FontWeight="Bold" FontSize="17" Margin="4,2,4,8" />
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <WrapPanel x:Name="BookPanel" />
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource ColumnBorder}">
+                <DockPanel>
+                    <TextBlock Text="3　章" DockPanel.Dock="Top" FontWeight="Bold" FontSize="17" Margin="4,2,4,8" />
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <WrapPanel x:Name="ChapterPanel" />
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="3" Style="{StaticResource ColumnBorder}">
+                <DockPanel>
+                    <TextBlock Text="4　起始节" DockPanel.Dock="Top" FontWeight="Bold" FontSize="17" Margin="4,2,4,8" />
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <Button x:Name="WholeChapterButton" Content="整章" Visibility="Collapsed"
+                                    Style="{StaticResource PrimaryButton}" MinHeight="48" FontSize="17"
+                                    Margin="4,4,4,18" Click="WholeChapter_Click" />
+                            <WrapPanel x:Name="StartVersePanel" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="4" Style="{StaticResource ColumnBorder}">
+                <DockPanel>
+                    <TextBlock Text="5　结束节" DockPanel.Dock="Top" FontWeight="Bold" FontSize="17" Margin="4,2,4,8" />
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <Button x:Name="SingleVerseButton" Content="无（只显示单节）" Visibility="Collapsed"
+                                    Style="{StaticResource PrimaryButton}" MinHeight="48" FontSize="16"
+                                    Margin="4,4,4,14" Click="SingleVerse_Click" />
+                            <WrapPanel x:Name="EndVersePanel" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <DockPanel Grid.Row="3" Margin="0,12,0,0" LastChildFill="False">
+            <TextBlock Text="每次点击都会锁定选择；鼠标移开不会关闭。" Foreground="#65708A"
+                       FontSize="15" VerticalAlignment="Center" />
+            <Button Content="取消" DockPanel.Dock="Right" MinWidth="120" Click="Cancel_Click" />
+        </DockPanel>
+    </Grid>
+</Window>

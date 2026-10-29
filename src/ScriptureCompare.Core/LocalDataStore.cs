@@ -1,0 +1,67 @@
+using System.Text.Json;
+
+namespace ScriptureCompare.Core;
+
+public sealed class DisplaySettings
+{
+    public string TextColor { get; set; } = "#FFFFFF";
+
+    public string BackgroundColor { get; set; } = "#000000";
+
+    public string? BiblePath { get; set; }
+
+    public Guid? LastPlanId { get; set; }
+}
+
+public sealed class LocalDataStore
+{
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        WriteIndented = true,
+        PropertyNameCaseInsensitive = true
+    };
+
+    public LocalDataStore(string? rootDirectory = null)
+    {
+        RootDirectory = rootDirectory ?? Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "ScriptureCompare");
+    }
+
+    public string RootDirectory { get; }
+
+    public DisplaySettings LoadSettings() => Load(
+        Path.Combine(RootDirectory, "settings.json"),
+        () => new DisplaySettings());
+
+    public IReadOnlyList<ComparisonPlan> LoadPlans() => Load(
+        Path.Combine(RootDirectory, "plans.json"),
+        () => new List<ComparisonPlan>());
+
+    public void SaveSettings(DisplaySettings settings) => SaveAtomic(
+        Path.Combine(RootDirectory, "settings.json"), settings);
+
+    public void SavePlans(IEnumerable<ComparisonPlan> plans) => SaveAtomic(
+        Path.Combine(RootDirectory, "plans.json"), plans.ToArray());
+
+    private static T Load<T>(string path, Func<T> defaultFactory)
+    {
+        if (!File.Exists(path))
+        {
+            return defaultFactory();
+        }
+
+        var value = JsonSerializer.Deserialize<T>(File.ReadAllText(path), JsonOptions);
+        return value ?? defaultFactory();
+    }
+
+    private static void SaveAtomic<T>(string path, T value)
+    {
+        var directory = Path.GetDirectoryName(path)
+            ?? throw new InvalidOperationException("无法确定设置文件目录。");
+        Directory.CreateDirectory(directory);
+        var temporaryPath = path + ".tmp";
+        File.WriteAllText(temporaryPath, JsonSerializer.Serialize(value, JsonOptions));
+        File.Move(temporaryPath, path, true);
+    }
+}

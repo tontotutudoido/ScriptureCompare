@@ -1,0 +1,35 @@
+<Window x:Class="ScriptureCompare.App.ProjectionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="圣经投影" Icon="Assets/ScriptureProjection.ico" WindowStyle="None" ResizeMode="NoResize"
+        WindowStartupLocation="Manual" Background="Black" Topmost="True"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        PreviewMouseWheel="Window_PreviewMouseWheel"
+        PreviewMouseMove="Window_PreviewMouseMove">
+    <Grid x:Name="RootGrid" Background="Black" MouseRightButtonUp="RootGrid_MouseRightButtonUp"
+          PreviewMouseLeftButtonDown="RootGrid_MouseLeftButtonDown">
+        <Viewbox x:Name="ProjectionViewbox" Stretch="Uniform" StretchDirection="Both">
+            <Grid x:Name="ProjectionSurface" Width="1920" Height="1080" ClipToBounds="True">
+                <ContentControl x:Name="PassageContent" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <ScrollViewer x:Name="ScrollViewport" Visibility="Collapsed"
+                              VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled"
+                              CanContentScroll="False" PanningMode="None" Focusable="False">
+                    <ContentControl x:Name="ScrollPassageContent" HorizontalAlignment="Center" VerticalAlignment="Top"
+                                    HorizontalContentAlignment="Center" VerticalContentAlignment="Top" />
+                </ScrollViewer>
+                <TextBlock x:Name="PageIndicator" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                           Foreground="#A0FFFFFF" FontSize="22" Margin="0,0,54,34" />
+            </Grid>
+        </Viewbox>
+
+        <Button x:Name="ReturnButton" Content="返回控制台" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                Margin="18" MinWidth="150" Opacity="0.16" Panel.ZIndex="8"
+                MouseEnter="EdgeButton_MouseEnter" MouseLeave="EdgeButton_MouseLeave" Click="ReturnButton_Click" />
+
+        <Border x:Name="BlackoutOverlay" Background="Black" Visibility="Collapsed" Panel.ZIndex="20"
+                MouseRightButtonUp="BlackoutOverlay_MouseRightButtonUp">
+            <TextBlock x:Name="BlackoutHint" Text="已黑屏 · 右键可恢复" Foreground="#454545" FontSize="16"
+                       HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="20" />
+        </Border>
+    </Grid>
+</Window>
