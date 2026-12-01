@@ -1,6 +1,7 @@
 <Window x:Class="ScriptureCompare.App.SingleScreenPassagePickerWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ScriptureCompare.App"
         Title="选择经文" Icon="Assets/ScriptureProjection.ico"
         Width="1240" Height="680" MinWidth="980" MinHeight="560"
         WindowStartupLocation="CenterOwner" WindowStyle="ToolWindow" ResizeMode="CanResize"
@@ -23,7 +24,8 @@
         </Style>
     </Window.Resources>
 
-    <Grid Margin="18">
+    <ScrollViewer x:Name="ContentScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+    <Grid x:Name="ContentRoot" Margin="18" MinWidth="918" MinHeight="420">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -38,7 +40,7 @@
 
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="150" />
+                <ColumnDefinition Width="168" />
                 <ColumnDefinition Width="1.35*" />
                 <ColumnDefinition Width="1*" />
                 <ColumnDefinition Width="1.08*" />
@@ -85,9 +87,11 @@
                     <TextBlock Text="5　结束节" DockPanel.Dock="Top" FontWeight="Bold" FontSize="17" Margin="4,2,4,8" />
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <StackPanel>
-                            <Button x:Name="SingleVerseButton" Content="无（只显示单节）" Visibility="Collapsed"
+                            <Button x:Name="SingleVerseButton" Visibility="Collapsed"
                                     Style="{StaticResource PrimaryButton}" MinHeight="48" FontSize="16"
-                                    Margin="4,4,4,14" Click="SingleVerse_Click" />
+                                    Margin="4,4,4,14" Click="SingleVerse_Click">
+                                <TextBlock Text="无（只显示单节）" TextWrapping="Wrap" TextAlignment="Center" />
+                            </Button>
                             <WrapPanel x:Name="EndVersePanel" />
                         </StackPanel>
                     </ScrollViewer>
@@ -101,4 +105,5 @@
             <Button Content="取消" DockPanel.Dock="Right" MinWidth="120" Click="Cancel_Click" />
         </DockPanel>
     </Grid>
+    </ScrollViewer>
 </Window>

@@ -36,7 +36,8 @@ public sealed class ProjectionPageRow
 
     public string ScrollLabel => Page.ContentType == PageContentType.HymnImage ? "适宽" : "滚动";
 
-    public System.Windows.Visibility ModeSwitchVisibility => Page.ContentType == PageContentType.HymnImage
+    public System.Windows.Visibility ModeSwitchVisibility => Page.ContentType == PageContentType.HymnImage ||
+        (Page.ContentType == PageContentType.Lyrics && Page.LyricsSelectionEnabled)
         ? System.Windows.Visibility.Collapsed
         : System.Windows.Visibility.Visible;
 

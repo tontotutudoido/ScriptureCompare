@@ -21,6 +21,10 @@ public partial class PassagePickerWindow : Window
     public PassagePickerWindow(SpbBible bible, PassageBlock? existing = null)
     {
         InitializeComponent();
+        SourceInitialized += (_, _) =>
+        {
+            DialogResizeScaling.FitAndAttach(this, ContentScroll, ContentRoot, 920, 700);
+        };
         _bible = bible;
         if (existing is not null)
         {
@@ -189,7 +193,7 @@ public partial class PassagePickerWindow : Window
 
     private void AddSummary(PassageSelection selection)
     {
-        var panel = new StackPanel { Width = 650, Margin = new Thickness(20) };
+        var panel = new StackPanel { Width = 500, Margin = new Thickness(20) };
         panel.Children.Add(new TextBlock
         {
             Text = selection.Reference,

@@ -24,6 +24,10 @@ public partial class CropImageWindow : Window
     public CropImageWindow(ProjectionPage source)
     {
         InitializeComponent();
+        SourceInitialized += (_, _) =>
+        {
+            DialogResizeScaling.FitAndAttach(this, ContentScroll, ContentRoot, 1120, 790);
+        };
         _source = source;
         using var stream = new MemoryStream(source.ImageData, writable: false);
         var bitmap = new BitmapImage();

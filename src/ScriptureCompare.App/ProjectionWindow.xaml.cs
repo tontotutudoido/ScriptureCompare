@@ -148,13 +148,19 @@ public partial class ProjectionWindow : Window
 
     public void ApplyFontAdjustment(Guid pageId, double fontAdjustment)
     {
-        var page = _livePages.FirstOrDefault(item => item.Source.Id == pageId);
-        if (page is null)
+        var pageIndex = _livePages.FindIndex(item => item.Source.Id == pageId);
+        if (pageIndex < 0)
         {
             return;
         }
+        var page = _livePages[pageIndex];
+        var oldIndex = CurrentSmallPage(page);
         page.Source.FontAdjustment = fontAdjustment;
-        RebuildLayouts();
+        var rebuilt = BuildLivePage(page.Source);
+        _livePages[pageIndex] = rebuilt;
+        if (page.SelectedLyrics is not null && rebuilt.SelectedLyrics is not null)
+            _smallPagePositions[pageId] = LyricsPageNavigation.FindAnchor(page.SelectedLyrics, rebuilt.SelectedLyrics, oldIndex);
+        RenderCurrentPage();
     }
 
     public void ApplyDisplayMode(Guid pageId, PageDisplayMode mode)
@@ -182,6 +188,25 @@ public partial class ProjectionWindow : Window
         if (page?.Source.ContentType != PageContentType.HymnImage) return;
         page.Source.ImageZoom = zoom;
         RebuildLayouts();
+    }
+
+    public bool TryApplyLyricsSelection(ProjectionPage editorPage)
+    {
+        if (_livePages.Count == 0 || LivePageId != editorPage.Id) return false;
+        var source = _livePages[_bigPageIndex].Source;
+        if (source.ContentType != PageContentType.Lyrics || editorPage.ContentType != PageContentType.Lyrics ||
+            !source.Lyrics.SequenceEqual(editorPage.Lyrics)) return false;
+
+        source.LyricsSelectionEnabled = editorPage.LyricsSelectionEnabled;
+        source.LyricsIncludeBlankLines = editorPage.LyricsIncludeBlankLines;
+        source.LyricsPresentation = editorPage.LyricsPresentation;
+        source.LyricsPageSize = editorPage.LyricsPageSize;
+        source.LyricsSelectedIndices.Clear();
+        source.LyricsSelectedIndices.AddRange(editorPage.LyricsSelectedIndices);
+        _smallPagePositions[source.Id] = 0;
+        _scrollPositions[source.Id] = 0;
+        RebuildCurrentLayout();
+        return true;
     }
 
     private void ReplaceLivePages(IEnumerable<ProjectionPage> pages)
@@ -217,6 +242,11 @@ public partial class ProjectionWindow : Window
         }
         if (source.ContentType == PageContentType.Lyrics)
         {
+            if (source.LyricsSelectionEnabled)
+            {
+                var selected = ScriptureLayoutEngine.BuildSelectedLyricsPages(source, _logicalSize);
+                return new LivePage(source, selected.Select(item => item.Page).ToList(), selected[0].Page, 0, selected);
+            }
             var scrollLyrics = ScriptureLayoutEngine.BuildLyricsScrollPage(source.Lyrics, _logicalSize, source.FontAdjustment);
             var scrollLyricsHeight = ScriptureLayoutEngine.MeasureVisualHeight(scrollLyrics);
             return new LivePage(
@@ -251,6 +281,14 @@ public partial class ProjectionWindow : Window
         _livePages.AddRange(sources.Select(BuildLivePage));
         var index = pageId is null ? -1 : _livePages.FindIndex(page => page.Source.Id == pageId);
         _bigPageIndex = index >= 0 ? index : Math.Clamp(_bigPageIndex, 0, _livePages.Count - 1);
+        RenderCurrentPage();
+    }
+
+    private void RebuildCurrentLayout()
+    {
+        if (_livePages.Count == 0) return;
+        var source = _livePages[_bigPageIndex].Source;
+        _livePages[_bigPageIndex] = BuildLivePage(source);
         RenderCurrentPage();
     }
 
@@ -340,6 +378,30 @@ public partial class ProjectionWindow : Window
         }
 
         var page = _livePages[_bigPageIndex];
+        if (page.Source.ContentType == PageContentType.Lyrics && page.Source.LyricsSelectionEnabled)
+        {
+            var currentPage = CurrentSmallPage(page);
+            var nextPage = currentPage + offset;
+            if (nextPage >= 0 && nextPage < page.Paginated.Count)
+            {
+                _smallPagePositions[page.Source.Id] = nextPage;
+                RenderCurrentPage();
+                return;
+            }
+            if (page.Source.LyricsPageSize <= 0)
+                page.Source.LyricsPageSize = page.Source.LyricsSelectedIndices.Count;
+            var selected = LyricsSelection.Move(page.Source.Lyrics, page.Source.LyricsSelectedIndices,
+                forward: offset > 0, includeBlank: page.Source.LyricsIncludeBlankLines, pageSize: page.Source.LyricsPageSize);
+            if (!selected.SequenceEqual(page.Source.LyricsSelectedIndices))
+            {
+                page.Source.LyricsSelectedIndices.Clear();
+                page.Source.LyricsSelectedIndices.AddRange(selected);
+                _smallPagePositions[page.Source.Id] = offset < 0 ? int.MaxValue : 0;
+                _controller.OnLiveLyricsSelectionChanged(page.Source.Id, page.Source.Lyrics.ToArray(), selected, page.Source.LyricsPageSize);
+                RebuildCurrentLayout();
+            }
+            return;
+        }
         var current = CurrentSmallPage(page);
         var destination = current + offset;
         if (destination >= 0 && destination < page.Paginated.Count)
@@ -520,7 +582,9 @@ public partial class ProjectionWindow : Window
         }
         else
         {
-            PageIndicator.Text = $"大页 {_bigPageIndex + 1}/{_livePages.Count} · 小页 {CurrentSmallPage(page) + 1}/{page.Paginated.Count}";
+            PageIndicator.Text = page.Source.ContentType == PageContentType.Lyrics && page.Source.LyricsSelectionEnabled
+                ? $"大页 {_bigPageIndex + 1}/{_livePages.Count} · 已选 {page.Source.LyricsSelectedIndices.Count} 行 · 小页 {CurrentSmallPage(page) + 1}/{page.Paginated.Count}"
+                : $"大页 {_bigPageIndex + 1}/{_livePages.Count} · 小页 {CurrentSmallPage(page) + 1}/{page.Paginated.Count}";
         }
     }
 
@@ -691,12 +755,16 @@ public partial class ProjectionWindow : Window
         {
             menu.Items.Add(ActionMenuItem("回到顶部", ResetScroll));
         }
-        menu.Items.Add(ActionMenuItem(
-            sourcePage.ContentType == PageContentType.HymnImage
-                ? (sourcePage.ImageViewMode == ImageViewMode.FitHeight ? "切换到适合宽度" : "切换到适合高度")
-                : CurrentMode == PageDisplayMode.Scroll ? "切换到分页模式" : "切换到滚动模式",
-            ToggleCurrentMode,
-            enabled: true));
+        var liveSource = _livePages[_bigPageIndex].Source;
+        if (liveSource.ContentType != PageContentType.Lyrics || !liveSource.LyricsSelectionEnabled)
+        {
+            menu.Items.Add(ActionMenuItem(
+                sourcePage.ContentType == PageContentType.HymnImage
+                    ? (sourcePage.ImageViewMode == ImageViewMode.FitHeight ? "切换到适合宽度" : "切换到适合高度")
+                    : CurrentMode == PageDisplayMode.Scroll ? "切换到分页模式" : "切换到滚动模式",
+                ToggleCurrentMode,
+                enabled: true));
+        }
         menu.Items.Add(ActionMenuItem(_isBlackout ? "恢复显示" : "黑屏", ToggleBlackout));
         if (sourcePage.ContentType == PageContentType.Scripture)
         {
@@ -751,6 +819,8 @@ public partial class ProjectionWindow : Window
     private static PageDisplayMode EffectiveMode(ProjectionPage page) =>
         page.ContentType == PageContentType.HymnImage
             ? PageDisplayMode.Scroll
+            : page.ContentType == PageContentType.Lyrics && page.LyricsSelectionEnabled
+                ? PageDisplayMode.Paginated
             : page.DisplayMode;
 
     private void RootGrid_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -763,6 +833,7 @@ public partial class ProjectionWindow : Window
 
     private void PrepareMenu(ContextMenu menu)
     {
+        UiScaleService.Apply(menu, UiScaleService.CurrentKey);
         Cursor = Cursors.Arrow;
     }
 
@@ -864,5 +935,6 @@ public partial class ProjectionWindow : Window
         ProjectionPage Source,
         List<ScripturePage> Paginated,
         ScripturePage ScrollDocument,
-        double ScrollMaximum);
+        double ScrollMaximum,
+        IReadOnlyList<SelectedLyricsLayoutPage>? SelectedLyrics = null);
 }

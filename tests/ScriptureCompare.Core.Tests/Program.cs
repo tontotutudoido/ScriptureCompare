@@ -80,6 +80,50 @@ var tests = new (string Name, Action Run)[]
         Equal(0, passages.Count);
         Contains(error, "可99:2");
     }),
+    ("初始窗口适合不同可用屏幕空间", () =>
+    {
+        Equal((1440d, 900d), WindowSizeOptions.ChooseInitial(1920, 1040));
+        Equal((1000d, 650d), WindowSizeOptions.ChooseInitial(1366, 728));
+        // 1366×768 at 125% Windows scaling, with a 40px taskbar.
+        Equal((800d, 500d), WindowSizeOptions.ChooseInitial(1366d / 1.25, 728d / 1.25));
+        // An unusually small work area must still fit in both dimensions.
+        var small = WindowSizeOptions.ChooseInitial(640, 400);
+        True(small.Width <= 640 && small.Height <= 400, "初始窗口超出可用屏幕");
+        True(small.Width > 0 && small.Height > 0, "初始窗口尺寸无效");
+        Equal((1200d, 760d), WindowSizeOptions.ChooseInitial(double.NaN, 800));
+    }),
+    ("兼容旧设置并保存窗口位置和尺寸", () =>
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "ScriptureCompareTests", Guid.NewGuid().ToString("N"));
+        try
+        {
+            Directory.CreateDirectory(directory);
+            File.WriteAllText(Path.Combine(directory, "settings.json"), "{\"TextColor\":\"#FFD600\"}");
+            var store = new LocalDataStore(directory);
+            var settings = store.LoadSettings();
+            Equal("#FFD600", settings.TextColor);
+            Equal<string?>(null, settings.UiScale);
+            settings.UiScale = UiScaleOptions.ExtraLarge;
+            settings.MainWindowPlacement = new WindowPlacementSettings
+            {
+                Left = 100, Top = 80, Width = 960, Height = 640,
+                Maximized = true, ScreenDeviceName = "test-display", DpiScaleX = 1.25, DpiScaleY = 1.25,
+                WorkLeft = 0, WorkTop = 0, WorkWidth = 1920, WorkHeight = 1040
+            };
+            store.SaveSettings(settings);
+            Equal(UiScaleOptions.ExtraLarge, store.LoadSettings().UiScale);
+            Equal("#FFD600", store.LoadSettings().TextColor);
+            var placement = store.LoadSettings().MainWindowPlacement!;
+            Equal(960d, placement.Width);
+            Equal(640d, placement.Height);
+            Equal("test-display", placement.ScreenDeviceName);
+            True(placement.Maximized, "最大化状态未保存");
+        }
+        finally
+        {
+            if (Directory.Exists(directory)) Directory.Delete(directory, true);
+        }
+    }),
     ("设置和方案可靠保存", () =>
     {
         var testDirectory = Path.Combine(Path.GetTempPath(), "ScriptureCompareTests", Guid.NewGuid().ToString("N"));
@@ -98,7 +142,12 @@ var tests = new (string Name, Action Run)[]
             {
                 ContentType = PageContentType.Lyrics,
                 Title = "本地歌词",
-                Lyrics = { "第一句", "第二句" }
+                Lyrics = { "第一句", "第二句", "" },
+                LyricsSelectionEnabled = true,
+                LyricsSelectedIndices = { 0, 2 },
+                LyricsPageSize = 3,
+                LyricsIncludeBlankLines = true,
+                LyricsPresentation = LyricsPresentation.Subtitle
             });
             plan.Pages.Add(new ProjectionPage
             {
@@ -118,6 +167,11 @@ var tests = new (string Name, Action Run)[]
             Equal(12d, loaded.Pages[0].FontAdjustment);
             Equal(PageContentType.Lyrics, loaded.Pages[1].ContentType);
             Equal("第二句", loaded.Pages[1].Lyrics[1]);
+            Equal("", loaded.Pages[1].Lyrics[2]);
+            True(loaded.Pages[1].LyricsSelectedIndices.SequenceEqual(new[] { 0, 2 }), "本地存档选中行丢失");
+            Equal(3, loaded.Pages[1].LyricsPageSize);
+            True(loaded.Pages[1].LyricsSelectionEnabled && loaded.Pages[1].LyricsIncludeBlankLines, "本地存档选项丢失");
+            Equal(LyricsPresentation.Subtitle, loaded.Pages[1].LyricsPresentation);
             Equal(PageContentType.HymnImage, loaded.Pages[2].ContentType);
             Equal(ImageViewMode.FitWidth, loaded.Pages[2].ImageViewMode);
             Equal(1.4d, loaded.Pages[2].ImageZoom);
@@ -255,22 +309,148 @@ var tests = new (string Name, Action Run)[]
         Equal(1.3d, editable.ImageZoom);
         True(editable.Id != original.Id, "歌篇页编辑副本没有新标识");
     }),
-    ("歌词TXT按非空行导入", () =>
+    ("歌词TXT保留空行并忽略末尾换行产生的额外项", () =>
     {
         var path = Path.Combine(Path.GetTempPath(), $"赞美诗-{Guid.NewGuid():N}.txt");
         try
         {
-            File.WriteAllText(path, "第一句\r\n\r\n  第二句  \n第三句");
+            File.WriteAllText(path, "第一句\r\n\r\n  第二句  \n第三句\n");
             var page = new LyricsTextFileService().Import(path);
             Equal(PageContentType.Lyrics, page.ContentType);
-            Equal(3, page.Lyrics.Count);
-            Equal("第二句", page.Lyrics[1]);
+            Equal(4, page.Lyrics.Count);
+            Equal("", page.Lyrics[1]);
+            Equal("第二句", page.Lyrics[2]);
+            True(page.LyricsSelectionEnabled, "新歌词应启用选行");
+            True(page.LyricsSelectedIndices.SequenceEqual(new[] { 0, 2 }), "初始应选择前两条非空行");
             Contains(page.Title, "赞美诗-");
+            File.WriteAllText(path, "第一句\n\n");
+            var finalBlank = new LyricsTextFileService().Import(path);
+            True(finalBlank.Lyrics.SequenceEqual(new[] { "第一句", "" }), "结尾真实空行应保留");
+            File.WriteAllText(path, " \r\n\t\n");
+            Throws<InvalidDataException>(() => new LyricsTextFileService().Import(path));
         }
         finally
         {
             if (File.Exists(path)) File.Delete(path);
         }
+    }),
+    ("歌词选行与前后翻页保留行顺序并遵循空行选项", () =>
+    {
+        string[] lines = ["一", "", "二", "三", "", "四", "五", "六", "七"];
+        var selected = LyricsSelection.Toggle(lines, Array.Empty<int>(), 0, false);
+        selected = LyricsSelection.Toggle(lines, selected, 2, false);
+        selected = LyricsSelection.Toggle(lines, selected, 5, false);
+        True(selected.SequenceEqual(new[] { 0, 2, 5 }), "不连续选择错误");
+        True(LyricsSelection.Move(lines, selected, true, false).SequenceEqual(new[] { 6, 7, 8 }), "向后应从最后一行起取三行");
+        True(LyricsSelection.Move(lines, new[] { 3, 5, 8 }, false, false).SequenceEqual(new[] { 0, 2 }), "向前应从最前一行起取最多三行");
+        True(LyricsSelection.Move(lines, new[] { 0, 2 }, false, false).SequenceEqual(new[] { 0, 2 }), "到开头应保留选择");
+        True(LyricsSelection.Move(lines, new[] { 2, 3 }, true, true).SequenceEqual(new[] { 4, 5 }), "空行参与翻页时未计入");
+        True(LyricsSelection.Move(lines, new[] { 2, 3 }, true, false).SequenceEqual(new[] { 5, 6 }), "空行不参与翻页时未跳过");
+        True(LyricsSelection.SelectAll(lines, false).SequenceEqual(new[] { 0, 2, 3, 5, 6, 7, 8 }), "全选应跳过空行");
+        True(LyricsSelection.SelectAll(lines, true).Count == lines.Length, "全选应包括空行");
+        True(LyricsSelection.Toggle(lines, new[] { 0, 1 }, 1, false).SequenceEqual(new[] { 0 }), "关闭空行后必须过滤空行");
+        True(LyricsSelection.Move(lines, Array.Empty<int>(), true, false).Count == 0, "没有选中行时不应凭空选中");
+    }),
+    ("末页不足三行时向回仍按三行翻页", () =>
+    {
+        string[] lines = ["一", "二", "三", "四", "五", "六", "七", "八"];
+        var full = new[] { 3, 4, 5 };
+        var last = LyricsSelection.Move(lines, full, true, false, 3);
+        True(last.SequenceEqual(new[] { 6, 7 }), "末页应显示剩余两行");
+        True(LyricsSelection.Move(lines, last, true, false, 3).SequenceEqual(last), "末页不应翻出空页");
+        True(LyricsSelection.Move(lines, last, false, false, 3).SequenceEqual(full), "返回必须恢复三行");
+
+        string[] withBlank = ["一", "", "二", "三", "", "四", "五", "六", "七", "八"];
+        var lastWithoutBlank = LyricsSelection.Move(withBlank, new[] { 3, 5, 6 }, true, false, 3);
+        True(lastWithoutBlank.SequenceEqual(new[] { 7, 8, 9 }), "跳过空行后的翻页错误");
+        var shortFirst = LyricsSelection.Move(withBlank, new[] { 3, 5, 6 }, false, false, 3);
+        True(shortFirst.SequenceEqual(new[] { 0, 2 }), "开头不足三行时应保留剩余行");
+        True(LyricsSelection.Move(withBlank, shortFirst, true, false, 3).SequenceEqual(new[] { 3, 5, 6 }),
+            "从不足三行的开头向后仍按三行翻页");
+    }),
+    ("歌词选择状态随新版聚会文件及副本保存并能读取旧版", () =>
+    {
+        var bible = SpbBible.Load(biblePath);
+        var path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.scsermon");
+        try
+        {
+            var page = new ProjectionPage
+            {
+                ContentType = PageContentType.Lyrics, Title = "歌词",
+                Lyrics = { "第一行", "", "第二行" }, LyricsSelectionEnabled = true,
+                LyricsSelectedIndices = { 0, 1 }, LyricsIncludeBlankLines = true,
+                LyricsPageSize = 3,
+                LyricsPresentation = LyricsPresentation.Subtitle
+            };
+            var plan = new ComparisonPlan { Name = "测试", Pages = { page } };
+            var files = new SermonFileService();
+            files.Export(path, plan);
+            Contains(File.ReadAllText(path), "\"FormatVersion\": 4");
+            var restored = files.Import(path, bible).Pages.Single();
+            True(restored.Lyrics.SequenceEqual(page.Lyrics), "空行往返丢失");
+            True(restored.LyricsSelectedIndices.SequenceEqual(new[] { 0, 1 }), "选中行往返丢失");
+            Equal(3, restored.LyricsPageSize);
+            True(restored.LyricsSelectionEnabled && restored.LyricsIncludeBlankLines, "选项往返丢失");
+            Equal(LyricsPresentation.Subtitle, restored.LyricsPresentation);
+            var clone = page.Clone();
+            var duplicate = page.DuplicateForEditing();
+            Equal(3, clone.LyricsPageSize);
+            Equal(3, duplicate.LyricsPageSize);
+            page.LyricsSelectedIndices.Clear();
+            True(clone.LyricsSelectedIndices.SequenceEqual(new[] { 0, 1 }), "投影快照不独立");
+            True(duplicate.LyricsSelectedIndices.SequenceEqual(new[] { 0, 1 }), "复制页面不独立");
+            Equal(LyricsPresentation.Subtitle, duplicate.LyricsPresentation);
+            File.WriteAllText(path, """
+                {"format":"ScriptureCompare.Sermon","formatVersion":3,"title":"旧聚会",
+                 "pages":[{"contentType":1,"title":"旧歌词","lyrics":["第一句","第二句"],"passages":[]}]}
+                """);
+            var oldPage = files.Import(path, bible).Pages.Single();
+            True(!oldPage.LyricsSelectionEnabled, "旧文件应保留旧版分页");
+            True(oldPage.Lyrics.SequenceEqual(new[] { "第一句", "第二句" }), "旧歌词内容改变");
+        }
+        finally { if (File.Exists(path)) File.Delete(path); }
+    }),
+    ("聚会文件只在使用新歌词功能时升级版本", () =>
+    {
+        var bible = SpbBible.Load(biblePath);
+        var path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.scsermon");
+        try
+        {
+            var files = new SermonFileService();
+            var plan = new ComparisonPlan { Name = "旧格式兼容" };
+            plan.Pages.Add(new ProjectionPage
+            {
+                Passages = { new PassageBlock { BookId = 43, Chapter = 3, StartVerse = 16, EndVerse = 16 } }
+            });
+            plan.Pages.Add(new ProjectionPage { ContentType = PageContentType.Lyrics, Title = "旧歌词", Lyrics = { "一句", "二句" } });
+            plan.Pages.Add(new ProjectionPage
+            {
+                ContentType = PageContentType.HymnImage, Title = "歌篇", ImageFileName = "歌篇.png",
+                ImageMimeType = "image/png", ImageData = SamplePng()
+            });
+            files.Export(path, plan);
+            Contains(File.ReadAllText(path), "\"FormatVersion\": 3");
+            Equal(3, files.Import(path, bible).Pages.Count);
+
+            var cases = new Action<ProjectionPage>[]
+            {
+                page => page.LyricsSelectionEnabled = true,
+                page => page.LyricsSelectedIndices.Add(0),
+                page => page.LyricsIncludeBlankLines = true,
+                page => page.LyricsPresentation = LyricsPresentation.Subtitle,
+                page => page.Lyrics.Add("")
+            };
+            foreach (var addFeature in cases)
+            {
+                var page = new ProjectionPage { ContentType = PageContentType.Lyrics, Title = "歌词", Lyrics = { "一句" } };
+                addFeature(page);
+                var updated = new ComparisonPlan { Name = "新歌词", Pages = { page } };
+                files.Export(path, updated);
+                Contains(File.ReadAllText(path), "\"FormatVersion\": 4");
+                Equal(1, files.Import(path, bible).Pages.Count);
+            }
+        }
+        finally { if (File.Exists(path)) File.Delete(path); }
     }),
     ("导入PNG歌篇并默认适合高度", () =>
     {

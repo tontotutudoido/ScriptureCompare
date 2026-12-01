@@ -21,6 +21,10 @@ public partial class HymnLibraryWindow : Window
     public HymnLibraryWindow(HymnLibraryService library)
     {
         InitializeComponent();
+        SourceInitialized += (_, _) =>
+        {
+            DialogResizeScaling.FitAndAttach(this, ContentScroll, ContentRoot, 1180, 760);
+        };
         _library = library;
         LibraryPathText.Text = library.RootDirectory;
         Loaded += (_, _) => { RefreshList(); SearchTextBox.Focus(); };

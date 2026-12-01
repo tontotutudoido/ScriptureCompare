@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.IO;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -128,6 +129,150 @@ public static class ScriptureLayoutEngine
         return ScripturePage.ForLyrics(lines, font, logicalSize, ContentWidth(logicalSize));
     }
 
+    // A manually selected group is always one projection page, even if its
+    // lines are not adjacent in the original text.
+    public static ScripturePage BuildSelectedLyricsPage(ProjectionPage source, Size logicalSize)
+    {
+        var lines = source.LyricsSelectedIndices
+            .Where(index => index >= 0 && index < source.Lyrics.Count)
+            .Distinct()
+            .OrderBy(index => index)
+            .Select(index => source.Lyrics[index])
+            .ToArray();
+        if (lines.Length == 0) return ScripturePage.Empty(logicalSize);
+
+        var subtitle = source.LyricsPresentation == LyricsPresentation.Subtitle;
+        var width = ContentWidth(logicalSize);
+        var height = ContentHeight(logicalSize);
+        var maxFont = Math.Max(1, MaximumBodyFontSize + source.FontAdjustment);
+        var low = 1;
+        var maxGroupLines = subtitle ? (lines.Length + 1) / 2 : lines.Length;
+        var groupHeight = subtitle ? height / 2 : height;
+        // Even without wrapping, every original line occupies one line height.
+        // This bound avoids repeatedly measuring thousands of WPF text controls
+        // when the whole document is selected.
+        var high = Math.Min((int)maxFont, (int)(groupHeight / (maxGroupLines * 1.5)));
+        var best = low;
+        while (low <= high)
+        {
+            var font = (low + high) / 2;
+            var fit = SelectedLyricsFit(lines, width, height, font, subtitle);
+            if (fit) { best = font; low = font + 1; }
+            else high = font - 1;
+        }
+        return ScripturePage.ForSelectedLyrics(lines, best, logicalSize, width, subtitle);
+    }
+
+    /// <summary>
+    /// Splits the selected lyrics at the requested font size instead of making
+    /// the entire selection smaller. Source indices identify the lines on each
+    /// page so the caller can keep the reader's place when repaginating.
+    /// </summary>
+    public static IReadOnlyList<SelectedLyricsLayoutPage> BuildSelectedLyricsPages(ProjectionPage source, Size logicalSize)
+    {
+        var indices = source.LyricsSelectedIndices
+            .Where(index => index >= 0 && index < source.Lyrics.Count)
+            .Distinct()
+            .OrderBy(index => index)
+            .ToArray();
+        if (indices.Length == 0)
+            return [new SelectedLyricsLayoutPage(ScripturePage.Empty(logicalSize), [])];
+
+        var subtitle = source.LyricsPresentation == LyricsPresentation.Subtitle;
+        var width = ContentWidth(logicalSize);
+        var height = ContentHeight(logicalSize);
+        var font = Math.Max(1, MaximumBodyFontSize + source.FontAdjustment);
+        var pages = new List<SelectedLyricsLayoutPage>();
+        var lines = indices.Select(index => source.Lyrics[index] ?? string.Empty).ToArray();
+        // Every source line occupies at least one line-height. This bounds the
+        // number of lines considered per page without measuring an entire TXT
+        // repeatedly. Actual wrapping is still checked by WPF below.
+        var lineCapacity = subtitle
+            ? 2 * (int)(height / (2 * font * 1.5))
+            : (int)(height / (font * 1.5));
+        lineCapacity = Math.Max(1, lineCapacity);
+
+        void AddPage(string[] pageLines, int[] pageIndices) =>
+            pages.Add(new SelectedLyricsLayoutPage(
+                ScripturePage.ForSelectedLyrics(pageLines, font, logicalSize, width, subtitle), pageIndices));
+
+        for (var start = 0; start < lines.Length;)
+        {
+            var low = 1;
+            var high = Math.Min(lineCapacity, lines.Length - start);
+            var best = 0;
+            while (low <= high)
+            {
+                var middle = (low + high) / 2;
+                if (SelectedLyricsFit(lines[start..(start + middle)], width, height, font, subtitle))
+                {
+                    best = middle;
+                    low = middle + 1;
+                }
+                else high = middle - 1;
+            }
+
+            if (best > 0)
+            {
+                AddPage(lines[start..(start + best)], indices[start..(start + best)]);
+                start += best;
+                continue;
+            }
+
+            // An individual source line can exceed the screen at the
+            // requested size. Split it without losing text, at Unicode text
+            // element boundaries. Each fragment retains the source index.
+            var remaining = lines[start];
+            var index = indices[start++];
+            do
+            {
+                var boundaries = StringInfo.ParseCombiningCharacters(remaining);
+                if (boundaries.Length == 0)
+                {
+                    AddPage([remaining], [index]);
+                    break;
+                }
+                low = 1;
+                high = boundaries.Length;
+                best = 0;
+                while (low <= high)
+                {
+                    var middle = (low + high) / 2;
+                    var end = middle == boundaries.Length ? remaining.Length : boundaries[middle];
+                    if (SelectedLyricsFit([remaining[..end]], width, height, font, subtitle))
+                    {
+                        best = middle;
+                        low = middle + 1;
+                    }
+                    else high = middle - 1;
+                }
+
+                // If even one text element is unusually large, keep it rather
+                // than looping forever; the Viewbox protects against clipping.
+                var count = Math.Max(1, best);
+                var split = count == boundaries.Length ? remaining.Length : boundaries[count];
+                AddPage([remaining[..split]], [index]);
+                remaining = remaining[split..];
+            } while (remaining.Length > 0);
+        }
+
+        return pages;
+    }
+
+    private static bool SelectedLyricsFit(IReadOnlyList<string> lines, double width, double height, double font, bool subtitle)
+    {
+        var groups = subtitle
+            ? new[] { lines.Take((lines.Count + 1) / 2).ToArray(), lines.Skip((lines.Count + 1) / 2).ToArray() }
+            : new[] { lines.ToArray() };
+        var availableHeight = subtitle ? height / 2 : height;
+        return groups.All(group =>
+        {
+            var panel = CreateSelectedLyricsGroup(group, width, font, Brushes.White, false);
+            panel.Measure(new Size(width, double.PositiveInfinity));
+            return panel.DesiredSize.Height <= availableHeight;
+        });
+    }
+
     public static ScripturePage BuildImagePage(ProjectionPage source, Size logicalSize) =>
         ScripturePage.ForImage(source.ImageData, source.ImageViewMode, source.ImageZoom, logicalSize, logicalSize.Width);
 
@@ -232,6 +377,10 @@ public static class ScriptureLayoutEngine
 
     private static FrameworkElement CreateLyricsVisual(ScripturePage page, Brush foreground, bool topAligned)
     {
+        if (page.IsSelectedLyrics)
+        {
+            return CreateSelectedLyricsVisual(page, foreground);
+        }
         var panel = new StackPanel
         {
             Width = page.ContentWidth,
@@ -257,6 +406,66 @@ public static class ScriptureLayoutEngine
                         index % 2 == 0 ? page.ContentWidth * 0.10 : 0, 32)
             };
             panel.Children.Add(line);
+        }
+        return panel;
+    }
+
+    private static FrameworkElement CreateSelectedLyricsVisual(ScripturePage page, Brush foreground)
+    {
+        var height = ContentHeight(page.LogicalSize);
+        var grid = new Grid { Width = page.ContentWidth, Height = height };
+        if (!page.IsLyricsSubtitle)
+        {
+            grid.Children.Add(FitLyricsGroup(page.Lyrics, page.ContentWidth, height, page.BodyFontSize, foreground, false));
+            return grid;
+        }
+
+        grid.RowDefinitions.Add(new RowDefinition());
+        grid.RowDefinitions.Add(new RowDefinition());
+        var split = (page.Lyrics.Count + 1) / 2;
+        var first = FitLyricsGroup(page.Lyrics.Take(split), page.ContentWidth, height / 2, page.BodyFontSize, foreground, false);
+        first.VerticalAlignment = VerticalAlignment.Top;
+        grid.Children.Add(first);
+        var second = FitLyricsGroup(page.Lyrics.Skip(split), page.ContentWidth, height / 2, page.BodyFontSize, foreground, true);
+        second.VerticalAlignment = VerticalAlignment.Bottom;
+        Grid.SetRow(second, 1);
+        grid.Children.Add(second);
+        return grid;
+    }
+
+    private static Viewbox FitLyricsGroup(IEnumerable<string> lines, double width, double maxHeight, double font, Brush foreground, bool right)
+    {
+        // The Viewbox is a final safeguard for unusually large selections.
+        // It preserves the complete text instead of clipping at the edge.
+        var panel = CreateSelectedLyricsGroup(lines, width, font, foreground, right);
+        panel.Measure(new Size(width, double.PositiveInfinity));
+        return new Viewbox
+        {
+            Width = width,
+            Height = Math.Min(maxHeight, panel.DesiredSize.Height),
+            Stretch = Stretch.Uniform,
+            StretchDirection = StretchDirection.DownOnly,
+            Child = panel
+        };
+    }
+
+    private static StackPanel CreateSelectedLyricsGroup(IEnumerable<string> lines, double width, double font, Brush foreground, bool right)
+    {
+        var panel = new StackPanel { Width = width };
+        var group = lines.ToArray();
+        if (group.Length > 0)
+        {
+            panel.Children.Add(new TextBlock
+            {
+                Text = string.Join("\n", group),
+                FontSize = font,
+                LineHeight = font * 1.5,
+                MinHeight = font * 1.5 * group.Length,
+                TextWrapping = TextWrapping.Wrap,
+                Foreground = foreground,
+                FontWeight = FontWeights.SemiBold,
+                TextAlignment = right ? TextAlignment.Right : TextAlignment.Left
+            });
         }
         return panel;
     }
@@ -526,6 +735,8 @@ public static class ScriptureLayoutEngine
     private sealed record VerseAtom(PassageRow SourceRow, BibleVerse Verse);
 }
 
+public sealed record SelectedLyricsLayoutPage(ScripturePage Page, IReadOnlyList<int> SourceIndices);
+
 public sealed class ScripturePage
 {
     public ScripturePage(
@@ -581,6 +792,10 @@ public sealed class ScripturePage
 
     public bool IsLyrics => Lyrics.Count > 0;
 
+    public bool IsSelectedLyrics { get; private init; }
+
+    public bool IsLyricsSubtitle { get; private init; }
+
     public bool IsImage => ImageData.Length > 0;
 
     public double BodyFontSize { get; }
@@ -596,6 +811,9 @@ public sealed class ScripturePage
 
     public static ScripturePage ForLyrics(IReadOnlyList<string> lyrics, double bodyFontSize, Size logicalSize, double contentWidth) =>
         new(lyrics, bodyFontSize, logicalSize, contentWidth);
+
+    public static ScripturePage ForSelectedLyrics(IReadOnlyList<string> lyrics, double bodyFontSize, Size logicalSize, double contentWidth, bool subtitle) =>
+        new(lyrics, bodyFontSize, logicalSize, contentWidth) { IsSelectedLyrics = true, IsLyricsSubtitle = subtitle };
 
     public static ScripturePage ForImage(byte[] imageData, ImageViewMode imageViewMode, double imageZoom, Size logicalSize, double contentWidth) =>
         new(imageData, imageViewMode, imageZoom, logicalSize, contentWidth);

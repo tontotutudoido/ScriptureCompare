@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
+using System.Windows.Interop;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -31,6 +33,7 @@ public partial class MainWindow : Window
     private readonly Dictionary<Guid, int> _editSmallPagePositions = [];
     private readonly Dictionary<Guid, double> _editScrollPositions = [];
     private bool _syncingPageSelection;
+    private bool _syncingLyricsSelection;
     private bool _hasUnsynchronizedChanges;
     private bool _hasUnsavedSessionChanges;
     private bool _allowClose;
@@ -39,6 +42,10 @@ public partial class MainWindow : Window
     private LivePreviewState? _livePreviewState;
     private bool _isBlackout;
     private int _previewWheelDeltaRemainder;
+    private double _effectiveUiScale = 0.95;
+    private Drawing.Rectangle? _normalWindowBounds;
+    private bool _trackWindowPlacement;
+    private bool _lastRestorableMaximized;
 
     public MainWindow(
         SpbBible bible,
@@ -67,6 +74,155 @@ public partial class MainWindow : Window
         ApplyColors();
         RefreshPages();
         UpdateProjectionStatus();
+    }
+
+    private void Window_SourceInitialized(object? sender, EventArgs e)
+    {
+        var workArea = UiScaleService.GetWorkArea(this);
+        var initial = WindowSizeOptions.ChooseInitial(workArea.Width, workArea.Height);
+        UiScaleService.FitToWorkArea(this, initial.Width, initial.Height, 400, 300);
+        Loaded += MainWindow_Loaded;
+        LocationChanged += (_, _) => CaptureNormalWindowBounds();
+        SizeChanged += (_, _) =>
+        {
+            CaptureNormalWindowBounds();
+            UpdateUiContentSize(UiViewport.ViewportWidth, UiViewport.ViewportHeight);
+        };
+        StateChanged += (_, _) =>
+        {
+            if (WindowState != WindowState.Minimized)
+                _lastRestorableMaximized = WindowState == WindowState.Maximized;
+        };
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NativePoint { public int X; public int Y; }
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr MonitorFromPoint(NativePoint point, uint flags);
+
+    [DllImport("shcore.dll")]
+    private static extern int GetDpiForMonitor(IntPtr monitor, int dpiType, out uint dpiX, out uint dpiY);
+
+    private static bool MonitorDpiMatches(Forms.Screen screen, double dpiX, double dpiY)
+    {
+        try
+        {
+            var point = new NativePoint { X = screen.Bounds.Left + screen.Bounds.Width / 2, Y = screen.Bounds.Top + screen.Bounds.Height / 2 };
+            var monitor = MonitorFromPoint(point, 2);
+            return monitor != IntPtr.Zero && GetDpiForMonitor(monitor, 0, out var x, out var y) == 0 &&
+                Math.Abs(x / 96d - dpiX) < 0.01 && Math.Abs(y / 96d - dpiY) < 0.01;
+        }
+        catch (Exception exception) when (exception is DllNotFoundException or EntryPointNotFoundException)
+        {
+            return false;
+        }
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NativeRect { public int Left; public int Top; public int Right; public int Bottom; }
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetWindowRect(IntPtr handle, out NativeRect bounds);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool SetWindowPos(IntPtr handle, IntPtr after, int x, int y, int width, int height, uint flags);
+
+    private void MainWindow_Loaded(object sender, RoutedEventArgs e)
+    {
+        RestoreWindowPlacement();
+        _trackWindowPlacement = true;
+        CaptureNormalWindowBounds();
+    }
+
+    private void RestoreWindowPlacement()
+    {
+        var saved = _settings.MainWindowPlacement;
+        if (saved is null || !double.IsFinite(saved.Left) || !double.IsFinite(saved.Top) ||
+            !double.IsFinite(saved.Width) || !double.IsFinite(saved.Height) || saved.Width <= 0 || saved.Height <= 0 ||
+            Math.Abs(saved.Left) > int.MaxValue / 2 || Math.Abs(saved.Top) > int.MaxValue / 2 ||
+            saved.Width > int.MaxValue / 2 || saved.Height > int.MaxValue / 2) return;
+        var dpi = VisualTreeHelper.GetDpi(this);
+        var screen = Forms.Screen.AllScreens.FirstOrDefault(item => item.DeviceName == saved.ScreenDeviceName);
+        // A changed display or DPI needs a safe centered fallback. If just
+        // the taskbar/work area changed, retain the previous placement and
+        // clamp it into the currently available area.
+        if (screen is null || Math.Abs(dpi.DpiScaleX - saved.DpiScaleX) > 0.01 ||
+            Math.Abs(dpi.DpiScaleY - saved.DpiScaleY) > 0.01 || !MonitorDpiMatches(screen, dpi.DpiScaleX, dpi.DpiScaleY) ||
+            screen.WorkingArea.Width <= 0 || screen.WorkingArea.Height <= 0) return;
+        var area = screen.WorkingArea;
+        var width = Math.Clamp((int)saved.Width, 1, area.Width);
+        var height = Math.Clamp((int)saved.Height, 1, area.Height);
+        var savedBounds = new Drawing.Rectangle((int)saved.Left, (int)saved.Top, width, height);
+        var x = Math.Clamp(savedBounds.Left, area.Left, area.Right - width);
+        var y = Math.Clamp(savedBounds.Top, area.Top, area.Bottom - height);
+        var handle = new WindowInteropHelper(this).Handle;
+        if (!SetWindowPos(handle, IntPtr.Zero, x, y, width, height, 0x0004 | 0x0010)) return;
+        _normalWindowBounds = new Drawing.Rectangle(x, y, width, height);
+        if (saved.Maximized) WindowState = WindowState.Maximized;
+    }
+
+    private void CaptureNormalWindowBounds()
+    {
+        if (!_trackWindowPlacement || WindowState != WindowState.Normal || !IsVisible) return;
+        var handle = new WindowInteropHelper(this).Handle;
+        if (GetWindowRect(handle, out var rect) && rect.Right > rect.Left && rect.Bottom > rect.Top)
+            _normalWindowBounds = Drawing.Rectangle.FromLTRB(rect.Left, rect.Top, rect.Right, rect.Bottom);
+    }
+
+    private void SaveWindowPlacement()
+    {
+        CaptureNormalWindowBounds();
+        if (_normalWindowBounds is not { } bounds) return;
+        var screen = Forms.Screen.FromRectangle(bounds);
+        if (!screen.WorkingArea.IntersectsWith(bounds)) return;
+        var dpi = VisualTreeHelper.GetDpi(this);
+        _settings.MainWindowPlacement = new WindowPlacementSettings
+        {
+            Left = bounds.Left, Top = bounds.Top, Width = bounds.Width, Height = bounds.Height,
+            Maximized = WindowState == WindowState.Maximized ||
+                (WindowState == WindowState.Minimized && _lastRestorableMaximized),
+            ScreenDeviceName = screen.DeviceName,
+            DpiScaleX = dpi.DpiScaleX, DpiScaleY = dpi.DpiScaleY,
+            WorkLeft = screen.WorkingArea.Left, WorkTop = screen.WorkingArea.Top,
+            WorkWidth = screen.WorkingArea.Width, WorkHeight = screen.WorkingArea.Height
+        };
+        _store.SaveSettings(_settings);
+    }
+
+    private void UiViewport_ScrollChanged(object sender, ScrollChangedEventArgs e)
+    {
+        // ScrollChanged bubbles from the passage and lyric lists as well.
+        // Their smaller viewports must not resize the entire application.
+        if (ReferenceEquals(e.OriginalSource, UiViewport) &&
+            (e.ViewportWidthChange != 0 || e.ViewportHeightChange != 0))
+            UpdateUiContentSize(e.ViewportWidth, e.ViewportHeight);
+    }
+
+    private void UpdateUiContentSize(double viewportWidth, double viewportHeight)
+    {
+        if (!double.IsFinite(viewportWidth) || !double.IsFinite(viewportHeight) ||
+            viewportWidth <= 38 || viewportHeight <= 38) return;
+        // Prefer scaling with either window dimension, but never enlarge the
+        // three-column layout beyond the space available in either direction.
+        // The 18 DIP margin may be measured inside or outside the transform;
+        // reserve the larger of the two possibilities and a little rounding room.
+        var widthRatio = viewportWidth / 1200d;
+        var heightRatio = viewportHeight / 800d;
+        var preferredScale = Math.Min(0.95 * Math.Sqrt(widthRatio * heightRatio), 2.0);
+        var widthLimit = Math.Min((viewportWidth - 38) / 1120, viewportWidth / 1156);
+        var heightLimit = Math.Min((viewportHeight - 38) / 700, viewportHeight / 736);
+        var scale = Math.Min(preferredScale, Math.Min(widthLimit, heightLimit)) * 0.999;
+        if (!double.IsFinite(scale) || scale < 0.0001) return;
+        _effectiveUiScale = scale;
+        UiScaleService.Apply(UiContent, scale);
+        var reservedMargin = 36 * Math.Max(1, scale) + 2;
+        var width = Math.Clamp((viewportWidth - reservedMargin) / scale, 1120, 10000);
+        var height = Math.Clamp((viewportHeight - reservedMargin) / scale, 700, 10000);
+        if (Math.Abs(UiContent.Width - width) > 0.5) UiContent.Width = width;
+        if (Math.Abs(UiContent.Height - height) > 0.5) UiContent.Height = height;
     }
 
     public SpbBible Bible => _bible;
@@ -481,6 +637,7 @@ public partial class MainWindow : Window
         if (sender is not FrameworkElement { Tag: ProjectionPage page } element) return;
         e.Handled = true;
         var menu = new ContextMenu { FontSize = 16 };
+        UiScaleService.Apply(menu, _effectiveUiScale);
         var copy = new MenuItem { Header = "复制此页" };
         copy.Click += (_, _) => _copiedPage = page.DuplicateForEditing();
         var pasteBefore = new MenuItem { Header = "粘贴到此页前", IsEnabled = _copiedPage is not null };
@@ -694,6 +851,8 @@ public partial class MainWindow : Window
     private static PageDisplayMode EffectiveMode(ProjectionPage page) =>
         page.ContentType == PageContentType.HymnImage
             ? PageDisplayMode.Scroll
+            : page.ContentType == PageContentType.Lyrics && page.LyricsSelectionEnabled
+                ? PageDisplayMode.Paginated
             : page.DisplayMode;
 
     private void TextColor_Click(object sender, RoutedEventArgs e)
@@ -713,6 +872,7 @@ public partial class MainWindow : Window
         }
 
         menu.PlacementTarget = button;
+        UiScaleService.Apply(menu, _effectiveUiScale);
         menu.IsOpen = true;
     }
 
@@ -777,11 +937,13 @@ public partial class MainWindow : Window
 
     private void PreviousPage_Click(object sender, RoutedEventArgs e)
     {
+        if ((_projectionWindow is null || _currentPage.Id != _livePageId) && MoveEditingLyricsSelection(false)) return;
         if (_projectionWindow is not null) _projectionWindow.NavigateLeft(); else SelectAdjacentEditingPage(-1);
     }
 
     private void NextPage_Click(object sender, RoutedEventArgs e)
     {
+        if ((_projectionWindow is null || _currentPage.Id != _livePageId) && MoveEditingLyricsSelection(true)) return;
         if (_projectionWindow is not null) _projectionWindow.NavigateRight(); else SelectAdjacentEditingPage(1);
     }
 
@@ -799,6 +961,21 @@ public partial class MainWindow : Window
     {
         if (Keyboard.FocusedElement is TextBox)
         {
+            return;
+        }
+
+        if (_currentPage.ContentType == PageContentType.Lyrics &&
+            e.Key == Key.A && Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
+        {
+            SetLyricsSelection(LyricsSelection.SelectAll(_currentPage.Lyrics, _currentPage.LyricsIncludeBlankLines));
+            e.Handled = true;
+            return;
+        }
+
+        if ((_projectionWindow is null || _currentPage.Id != _livePageId) && (e.Key == Key.Left || e.Key == Key.Right) &&
+            MoveEditingLyricsSelection(e.Key == Key.Right))
+        {
+            e.Handled = true;
             return;
         }
 
@@ -867,6 +1044,7 @@ public partial class MainWindow : Window
         if (!_hasUnsavedSessionChanges)
         {
             _allowClose = true;
+            SaveWindowPlacement();
             return;
         }
 
@@ -886,6 +1064,7 @@ public partial class MainWindow : Window
             return;
         }
         _allowClose = true;
+        SaveWindowPlacement();
     }
 
     private void OpenProjection(bool singleScreen)
@@ -989,9 +1168,7 @@ public partial class MainWindow : Window
         if (lyrics)
         {
             LyricsTitleText.Text = _currentPage.Title;
-            var smallPages = (_currentPage.Lyrics.Count + 1) / 2;
-            LyricsCountText.Text = $"共 {_currentPage.Lyrics.Count} 句 · 分页模式 {smallPages} 个小页";
-            LyricsLinesList.ItemsSource = _currentPage.Lyrics.Select((text, index) => new LyricLineRow(index + 1, text)).ToArray();
+            RefreshLyricsSelection();
             PassagesList.ItemsSource = Array.Empty<PassageRow>();
             EmptyPassagesPanel.Visibility = Visibility.Collapsed;
             RefreshPreview([]);
@@ -1004,6 +1181,176 @@ public partial class MainWindow : Window
         PassagesList.ItemsSource = rows;
         EmptyPassagesPanel.Visibility = rows.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         RefreshPreview(rows);
+    }
+
+    private void RefreshLyricsSelection()
+    {
+        _syncingLyricsSelection = true;
+        try
+        {
+            LyricsIncludeBlankCheck.IsChecked = _currentPage.LyricsIncludeBlankLines;
+            LyricsNormalRadio.IsChecked = _currentPage.LyricsPresentation == LyricsPresentation.Normal;
+            LyricsSubtitleRadio.IsChecked = _currentPage.LyricsPresentation == LyricsPresentation.Subtitle;
+            var selected = _currentPage.LyricsSelectedIndices.ToHashSet();
+            var lines = _currentPage.Lyrics.Select((line, index) => new LyricLineRow(
+                index + 1,
+                string.IsNullOrWhiteSpace(line) ? "（空行）" : line,
+                _currentPage.LyricsIncludeBlankLines || !string.IsNullOrWhiteSpace(line))).ToArray();
+            // WPF can preserve equal items as selected when replacing the source.
+            // Clear the visual selection before restoring the model's current selection.
+            LyricsLinesList.SelectedItems.Clear();
+            LyricsLinesList.ItemsSource = lines;
+            if (_currentPage.LyricsSelectionEnabled)
+            {
+                foreach (var index in selected.Where(index => index >= 0 && index < lines.Length))
+                {
+                    if (lines[index].Selectable) LyricsLinesList.SelectedItems.Add(lines[index]);
+                }
+                if (selected.Count > 0)
+                {
+                    var first = selected.Min();
+                    if (first >= 0 && first < lines.Length) LyricsLinesList.ScrollIntoView(lines[first]);
+                }
+            }
+            UpdateLyricsCount();
+        }
+        finally
+        {
+            _syncingLyricsSelection = false;
+        }
+    }
+
+    private void UpdateLyricsCount()
+    {
+        LyricsCountText.Text = _currentPage.LyricsSelectionEnabled
+            ? $"共 {_currentPage.Lyrics.Count} 行 · 已选 {_currentPage.LyricsSelectedIndices.Count} 行"
+            : $"共 {_currentPage.Lyrics.Count} 行 · 点击任意行开始选择";
+        LyricsClearSelectionButton.IsEnabled = _currentPage.LyricsSelectionEnabled && _currentPage.LyricsSelectedIndices.Count > 0;
+    }
+
+    private void LyricsClearSelection_Click(object sender, RoutedEventArgs e)
+    {
+        if (_currentPage.ContentType != PageContentType.Lyrics || !_currentPage.LyricsSelectionEnabled ||
+            _currentPage.LyricsSelectedIndices.Count == 0) return;
+        SetLyricsSelection([]);
+    }
+
+    private void LyricsLinesList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_syncingLyricsSelection || _currentPage.ContentType != PageContentType.Lyrics) return;
+        var newlyEnabled = !_currentPage.LyricsSelectionEnabled;
+        _currentPage.LyricsSelectionEnabled = true;
+        _currentPage.LyricsSelectedIndices.Clear();
+        _currentPage.LyricsSelectedIndices.AddRange(LyricsLinesList.SelectedItems.Cast<LyricLineRow>()
+            .Select(row => row.Position - 1).OrderBy(index => index));
+        _currentPage.LyricsPageSize = _currentPage.LyricsSelectedIndices.Count;
+        _editSmallPagePositions[_currentPage.Id] = 0;
+        if (newlyEnabled) RefreshPages(selectionOnly: true);
+        ApplyLyricsChange();
+    }
+
+    private void LyricsOptions_Click(object sender, RoutedEventArgs e)
+    {
+        if (_syncingLyricsSelection || _currentPage.ContentType != PageContentType.Lyrics) return;
+        var newlyEnabled = !_currentPage.LyricsSelectionEnabled;
+        if (!_currentPage.LyricsSelectionEnabled && _currentPage.LyricsSelectedIndices.Count == 0)
+        {
+            // Preserve the lines being shown when a legacy lyrics page enters selection mode.
+            var oldPageIndex = _currentPage.Id == _livePageId && _livePreviewState is LivePreviewState live
+                ? live.SmallPageIndex : _editSmallPagePositions.GetValueOrDefault(_currentPage.Id);
+            var start = _currentPage.DisplayMode == PageDisplayMode.Paginated ? oldPageIndex * 2 : 0;
+            _currentPage.LyricsSelectedIndices.AddRange(Enumerable.Range(start, Math.Max(0, Math.Min(2, _currentPage.Lyrics.Count - start))));
+        }
+        _currentPage.LyricsSelectionEnabled = true;
+        _currentPage.LyricsIncludeBlankLines = LyricsIncludeBlankCheck.IsChecked == true;
+        _currentPage.LyricsPresentation = LyricsSubtitleRadio.IsChecked == true
+            ? LyricsPresentation.Subtitle : LyricsPresentation.Normal;
+        var previousSelectedCount = _currentPage.LyricsSelectedIndices.Count;
+        if (!_currentPage.LyricsIncludeBlankLines)
+        {
+            _currentPage.LyricsSelectedIndices.RemoveAll(index => index < 0 || index >= _currentPage.Lyrics.Count ||
+                string.IsNullOrWhiteSpace(_currentPage.Lyrics[index]));
+        }
+        if (newlyEnabled || previousSelectedCount != _currentPage.LyricsSelectedIndices.Count)
+            _currentPage.LyricsPageSize = _currentPage.LyricsSelectedIndices.Count;
+        _editSmallPagePositions[_currentPage.Id] = 0;
+        RefreshLyricsSelection();
+        if (newlyEnabled) RefreshPages(selectionOnly: true);
+        ApplyLyricsChange();
+    }
+
+    private void SetLyricsSelection(IReadOnlyList<int> indices, bool resetPageSize = true, bool showLastPage = false)
+    {
+        var selected = indices.ToArray();
+        var newlyEnabled = !_currentPage.LyricsSelectionEnabled;
+        _currentPage.LyricsSelectionEnabled = true;
+        _currentPage.LyricsSelectedIndices.Clear();
+        _currentPage.LyricsSelectedIndices.AddRange(selected);
+        if (resetPageSize) _currentPage.LyricsPageSize = selected.Length;
+        _editSmallPagePositions[_currentPage.Id] = showLastPage ? int.MaxValue : 0;
+        RefreshLyricsSelection();
+        if (newlyEnabled) RefreshPages(selectionOnly: true);
+        ApplyLyricsChange();
+    }
+
+    private bool MoveEditingLyricsSelection(bool forward)
+    {
+        if (_currentPage.ContentType != PageContentType.Lyrics || !_currentPage.LyricsSelectionEnabled) return false;
+        var screen = PreferredProjectionScreen();
+        var logicalSize = ScriptureLayoutEngine.LogicalSizeForPixels(screen.Bounds.Width, screen.Bounds.Height);
+        var pages = ScriptureLayoutEngine.BuildSelectedLyricsPages(_currentPage, logicalSize);
+        var current = Math.Clamp(_editSmallPagePositions.GetValueOrDefault(_currentPage.Id), 0, pages.Count - 1);
+        var destination = current + (forward ? 1 : -1);
+        if (destination >= 0 && destination < pages.Count)
+        {
+            _editSmallPagePositions[_currentPage.Id] = destination;
+            // Reuse this navigation's measured layout. Never retain it across
+            // selection, font, display mode or output-size changes.
+            RenderPreviewPage(pages[destination].Page, PageDisplayMode.Paginated, destination, pages.Count,
+                0, _settings.TextColor, _settings.BackgroundColor);
+            UpdatePreviewControls();
+            UpdateProjectionStatus();
+            return true;
+        }
+        if (_currentPage.LyricsPageSize <= 0)
+            _currentPage.LyricsPageSize = _currentPage.LyricsSelectedIndices.Count;
+        var indices = LyricsSelection.Move(_currentPage.Lyrics, _currentPage.LyricsSelectedIndices,
+            forward, _currentPage.LyricsIncludeBlankLines, _currentPage.LyricsPageSize);
+        if (!indices.SequenceEqual(_currentPage.LyricsSelectedIndices))
+            SetLyricsSelection(indices, resetPageSize: false, showLastPage: !forward);
+        return true;
+    }
+
+    private void ApplyLyricsChange()
+    {
+        SavePageMetadata();
+        UpdateLyricsCount();
+        if (_projectionWindow is not null && _currentPage.Id == _livePageId)
+        {
+            if (!_projectionWindow.TryApplyLyricsSelection(_currentPage))
+            {
+                _hasUnsynchronizedChanges = true;
+                StatusText.Text = "歌词内容与投影快照不同，请重新投放本页";
+            }
+        }
+        else if (_projectionWindow is not null)
+        {
+            _hasUnsynchronizedChanges = true;
+        }
+        RefreshPreview([]);
+        UpdateProjectionStatus();
+    }
+
+    public void OnLiveLyricsSelectionChanged(Guid pageId, IReadOnlyList<string> snapshotLines, IReadOnlyList<int> selectedIndices, int pageSize)
+    {
+        var page = FindPage(pageId);
+        if (page is null || page.ContentType != PageContentType.Lyrics || !page.Lyrics.SequenceEqual(snapshotLines)) return;
+        if (page.LyricsSelectedIndices.SequenceEqual(selectedIndices) && page.LyricsPageSize == pageSize) return;
+        page.LyricsSelectedIndices.Clear();
+        page.LyricsSelectedIndices.AddRange(selectedIndices);
+        page.LyricsPageSize = pageSize;
+        SavePageMetadata();
+        if (page.Id == _currentPage.Id) RefreshLyricsSelection();
     }
 
     private void RefreshPreview(IEnumerable<PassageRow> rows)
@@ -1032,7 +1379,14 @@ public partial class MainWindow : Window
         }
         if (_currentPage.ContentType == PageContentType.Lyrics)
         {
-            if (_currentPage.DisplayMode == PageDisplayMode.Scroll)
+            if (_currentPage.LyricsSelectionEnabled)
+            {
+                var lyricPages = ScriptureLayoutEngine.BuildSelectedLyricsPages(_currentPage, logicalSize);
+                var index = Math.Clamp(_editSmallPagePositions.GetValueOrDefault(_currentPage.Id), 0, lyricPages.Count - 1);
+                _editSmallPagePositions[_currentPage.Id] = index;
+                RenderPreviewPage(lyricPages[index].Page, PageDisplayMode.Paginated, index, lyricPages.Count, 0, _settings.TextColor, _settings.BackgroundColor);
+            }
+            else if (_currentPage.DisplayMode == PageDisplayMode.Scroll)
             {
                 var lyricPage = ScriptureLayoutEngine.BuildLyricsScrollPage(_currentPage.Lyrics, logicalSize, _currentPage.FontAdjustment);
                 var position = Math.Clamp(_editScrollPositions.GetValueOrDefault(_currentPage.Id), 0,
@@ -1150,7 +1504,17 @@ public partial class MainWindow : Window
         }
         else
         {
+            var screen = PreferredProjectionScreen();
+            var logicalSize = ScriptureLayoutEngine.LogicalSizeForPixels(screen.Bounds.Width, screen.Bounds.Height);
+            var before = _currentPage.ContentType == PageContentType.Lyrics && _currentPage.LyricsSelectionEnabled
+                ? ScriptureLayoutEngine.BuildSelectedLyricsPages(_currentPage, logicalSize) : null;
+            var oldIndex = _editSmallPagePositions.GetValueOrDefault(_currentPage.Id);
             _currentPage.FontAdjustment = fontAdjustment;
+            if (before is not null)
+            {
+                var after = ScriptureLayoutEngine.BuildSelectedLyricsPages(_currentPage, logicalSize);
+                _editSmallPagePositions[_currentPage.Id] = LyricsPageNavigation.FindAnchor(before, after, oldIndex);
+            }
             SavePlanWithoutChangingProjectionState();
             RefreshPassages();
             if (_projectionWindow is not null)
@@ -1365,6 +1729,8 @@ public partial class MainWindow : Window
 
     private void UpdateProjectionStatus()
     {
+        UpdateLyricsOperationStatus();
+        UpdateNavigationLabels();
         if (_projectionWindow is null)
         {
             PreviewStatusText.Text = "尚未开始投影";
@@ -1394,11 +1760,35 @@ public partial class MainWindow : Window
 
     private void UpdateNavigationLabels()
     {
+        if (_currentPage.ContentType == PageContentType.Lyrics && _currentPage.LyricsSelectionEnabled)
+        {
+            var effect = _projectionWindow is null
+                ? "尚未开始投影"
+                : _currentPage.Id == _livePageId ? "即时更新二屏" : "仅调整准备页，不改变二屏";
+            PreviousPrimaryButton.ToolTip = $"上一小页或上一组歌词 · {effect}";
+            NextPrimaryButton.ToolTip = $"下一小页或下一组歌词 · {effect}";
+        }
+        else
+        {
+            var primaryScroll = _projectionWindow?.CurrentMode == PageDisplayMode.Scroll;
+            PreviousPrimaryButton.ToolTip = primaryScroll ? "上一大页" : "上一小页";
+            NextPrimaryButton.ToolTip = primaryScroll ? "下一大页" : "下一小页";
+        }
         var scroll = _projectionWindow?.CurrentMode == PageDisplayMode.Scroll;
-        PreviousPrimaryButton.ToolTip = scroll ? "上一大页" : "上一小页";
-        NextPrimaryButton.ToolTip = scroll ? "下一大页" : "下一小页";
         PreviousLargePageButton.ToolTip = scroll ? "向上滚动" : "上一大页";
         NextLargePageButton.ToolTip = scroll ? "向下滚动" : "下一大页";
+    }
+
+    private void UpdateLyricsOperationStatus()
+    {
+        if (_currentPage.ContentType != PageContentType.Lyrics) return;
+        LyricsOperationStatus.Text = !_currentPage.LyricsSelectionEnabled
+            ? "点选歌词后可按选中行翻页"
+            : _projectionWindow is null
+                ? "正在准备：尚未开始投影"
+                : _currentPage.Id == _livePageId
+                    ? "正在投影：翻页即时改变二屏"
+                    : "正在准备：翻页不改变二屏";
     }
 
     private void SaveAndApplyColors()
@@ -1458,7 +1848,7 @@ public partial class MainWindow : Window
         string BackgroundColor,
         double FontAdjustment);
 
-    private sealed record LyricLineRow(int Position, string Text);
+    private sealed record LyricLineRow(int Position, string Text, bool Selectable);
 
     private sealed record ProjectionTheme(string TextColor, string BackgroundColor);
 }

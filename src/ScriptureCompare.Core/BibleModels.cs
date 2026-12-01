@@ -19,6 +19,12 @@ public enum PageContentType
     HymnImage
 }
 
+public enum LyricsPresentation
+{
+    Normal,
+    Subtitle
+}
+
 public enum ImageViewMode
 {
     FitHeight,
@@ -93,6 +99,19 @@ public sealed class ProjectionPage
 
     public List<string> Lyrics { get; init; } = [];
 
+    // Older meeting files have no selection state and retain their original paging behavior.
+    public bool LyricsSelectionEnabled { get; set; }
+
+    public List<int> LyricsSelectedIndices { get; init; } = [];
+
+    // The intended number of lines per page stays unchanged on a short end page.
+    // Zero is the backwards-compatible fallback to the current selection count.
+    public int LyricsPageSize { get; set; }
+
+    public bool LyricsIncludeBlankLines { get; set; }
+
+    public LyricsPresentation LyricsPresentation { get; set; }
+
     public string ImageFileName { get; set; } = string.Empty;
 
     public string ImageMimeType { get; set; } = string.Empty;
@@ -116,6 +135,11 @@ public sealed class ProjectionPage
         FontAdjustment = FontAdjustment,
         Passages = Passages.Select(block => block.Clone()).ToList(),
         Lyrics = Lyrics.ToList(),
+        LyricsSelectionEnabled = LyricsSelectionEnabled,
+        LyricsSelectedIndices = LyricsSelectedIndices.ToList(),
+        LyricsPageSize = LyricsPageSize,
+        LyricsIncludeBlankLines = LyricsIncludeBlankLines,
+        LyricsPresentation = LyricsPresentation,
         ImageFileName = ImageFileName,
         ImageMimeType = ImageMimeType,
         ImageData = ImageData.ToArray(),
@@ -141,6 +165,11 @@ public sealed class ProjectionPage
             EndVerse = block.EndVerse
         }).ToList(),
         Lyrics = Lyrics.ToList(),
+        LyricsSelectionEnabled = LyricsSelectionEnabled,
+        LyricsSelectedIndices = LyricsSelectedIndices.ToList(),
+        LyricsPageSize = LyricsPageSize,
+        LyricsIncludeBlankLines = LyricsIncludeBlankLines,
+        LyricsPresentation = LyricsPresentation,
         ImageFileName = ImageFileName,
         ImageMimeType = ImageMimeType,
         ImageData = ImageData.ToArray(),

@@ -11,6 +11,27 @@ public sealed class DisplaySettings
     public string? BiblePath { get; set; }
 
     public Guid? LastPlanId { get; set; }
+
+    // Null means that the user has not yet chosen a size.
+    public string? UiScale { get; set; }
+
+    public WindowPlacementSettings? MainWindowPlacement { get; set; }
+}
+
+public sealed class WindowPlacementSettings
+{
+    public double Left { get; set; }
+    public double Top { get; set; }
+    public double Width { get; set; }
+    public double Height { get; set; }
+    public bool Maximized { get; set; }
+    public string? ScreenDeviceName { get; set; }
+    public double DpiScaleX { get; set; }
+    public double DpiScaleY { get; set; }
+    public int WorkLeft { get; set; }
+    public int WorkTop { get; set; }
+    public int WorkWidth { get; set; }
+    public int WorkHeight { get; set; }
 }
 
 public sealed class LocalDataStore

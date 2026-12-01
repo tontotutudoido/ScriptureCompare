@@ -11,6 +11,9 @@ if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
 
 Write-Host "Running core tests..."
 dotnet run --project (Join-Path $projectRoot "tests\ScriptureCompare.Core.Tests\ScriptureCompare.Core.Tests.csproj") -c Release
+if ($LASTEXITCODE -ne 0) {
+    throw "Core tests failed. Publishing has been stopped."
+}
 
 if (Test-Path $publishRoot) {
     Remove-Item $publishRoot -Recurse -Force
@@ -28,6 +31,9 @@ dotnet publish (Join-Path $projectRoot "src\ScriptureCompare.App\ScriptureCompar
     -p:DebugType=None `
     -p:DebugSymbols=false `
     -o $publishRoot
+if ($LASTEXITCODE -ne 0) {
+    throw "The Windows publish command failed. No release ZIP was generated."
+}
 
 $publishedBible = Join-Path $publishRoot "CHI_US_corrected.spb"
 if (-not (Test-Path $publishedBible)) {

@@ -19,6 +19,10 @@ public partial class SingleScreenPassagePickerWindow : Window
     public SingleScreenPassagePickerWindow(SpbBible bible, PassageBlock? existing = null)
     {
         InitializeComponent();
+        SourceInitialized += (_, _) =>
+        {
+            DialogResizeScaling.FitAndAttach(this, ContentScroll, ContentRoot, 1240, 680);
+        };
         _bible = bible;
         if (existing is not null)
         {

@@ -10,8 +10,10 @@ public sealed class SermonFileService
 {
     public const string FileExtension = ".scsermon";
     private const string FormatName = "ScriptureCompare.Sermon";
-    // v0.8 only adds optional image fields, so v0.7 page files remain readable.
-    private const int CurrentFormatVersion = 3;
+    // Version 4 adds lyrics selections. Older applications must reject it rather
+    // than silently discard the new state when re-saving a document.
+    private const int CurrentFormatVersion = 4;
+    private const int PreviousFormatVersion = 3;
     private const long MaximumFileBytes = 150 * 1024 * 1024;
     private const int MaximumPages = 1000;
     private const int MaximumPassages = 5000;
@@ -31,8 +33,8 @@ public sealed class SermonFileService
         var document = new SermonDocument
         {
             Format = FormatName,
-            FormatVersion = CurrentFormatVersion,
-            CreatedWith = "ScriptureCompare 0.8",
+            FormatVersion = plan.Pages.Any(UsesNewLyricsFeatures) ? CurrentFormatVersion : PreviousFormatVersion,
+            CreatedWith = "ScriptureCompare 0.9",
             Title = string.IsNullOrWhiteSpace(plan.Name) ? "当前聚会" : plan.Name.Trim(),
             ExportedAt = DateTimeOffset.Now,
             Pages = plan.Pages.Select(ToDocument).ToList()
@@ -46,6 +48,11 @@ public sealed class SermonFileService
         File.WriteAllText(temporaryPath, JsonSerializer.Serialize(document, JsonOptions));
         File.Move(temporaryPath, fullPath, true);
     }
+
+    private static bool UsesNewLyricsFeatures(ProjectionPage page) =>
+        page.LyricsSelectionEnabled || page.LyricsSelectedIndices.Count > 0 || page.LyricsPageSize > 0 || page.LyricsIncludeBlankLines ||
+        page.LyricsPresentation != LyricsPresentation.Normal ||
+        page.Lyrics.Any(string.IsNullOrWhiteSpace);
 
     public SermonImportResult Import(string path, SpbBible bible)
     {
@@ -83,9 +90,14 @@ public sealed class SermonFileService
             ImageMimeType = source.ImageMimeType,
             ImageData = source.ImageData.ToArray(),
             ImageViewMode = source.ImageViewMode,
-            ImageZoom = source.ImageZoom
+            ImageZoom = source.ImageZoom,
+            LyricsSelectionEnabled = source.LyricsSelectionEnabled,
+            LyricsPageSize = source.LyricsPageSize,
+            LyricsIncludeBlankLines = source.LyricsIncludeBlankLines,
+            LyricsPresentation = source.LyricsPresentation
         };
         page.Lyrics.AddRange(source.Lyrics);
+        page.LyricsSelectedIndices.AddRange(source.LyricsSelectedIndices);
         page.Passages.AddRange(source.Passages.Select(passage => new PassageBlock
         {
             BookId = passage.BookId,
@@ -103,6 +115,11 @@ public sealed class SermonFileService
         DisplayMode = page.DisplayMode,
         FontAdjustment = page.FontAdjustment,
         Lyrics = page.Lyrics.ToList(),
+        LyricsSelectionEnabled = page.LyricsSelectionEnabled,
+        LyricsSelectedIndices = page.LyricsSelectedIndices.ToList(),
+        LyricsPageSize = page.LyricsPageSize,
+        LyricsIncludeBlankLines = page.LyricsIncludeBlankLines,
+        LyricsPresentation = page.LyricsPresentation,
         ImageFileName = page.ImageFileName,
         ImageMimeType = page.ImageMimeType,
         ImageData = page.ImageData.ToArray(),
@@ -119,8 +136,9 @@ public sealed class SermonFileService
 
     private static void ValidateDocument(SermonDocument document, SpbBible bible)
     {
-        if (!string.Equals(document.Format, FormatName, StringComparison.Ordinal) || document.FormatVersion != CurrentFormatVersion)
-            throw new InvalidDataException("这不是受支持的 v0.7/v0.8 圣经投影文件。");
+        if (!string.Equals(document.Format, FormatName, StringComparison.Ordinal) ||
+            document.FormatVersion is not (PreviousFormatVersion or CurrentFormatVersion))
+            throw new InvalidDataException("这不是受支持的圣经投影文件版本。");
         if (string.IsNullOrWhiteSpace(document.Title) || document.Title.Length > 120)
             throw new InvalidDataException("名称为空或过长。");
         if (document.Pages is null || document.Pages.Count is < 1 or > MaximumPages)
@@ -131,7 +149,7 @@ public sealed class SermonFileService
         long imageBytes = 0;
         foreach (var page in document.Pages)
         {
-            if (page is null || page.Passages is null || page.Lyrics is null || page.ImageData is null)
+            if (page is null || page.Passages is null || page.Lyrics is null || page.LyricsSelectedIndices is null || page.ImageData is null)
                 throw new InvalidDataException("投影页面结构不完整。");
             if (!Enum.IsDefined(page.ContentType) || !Enum.IsDefined(page.DisplayMode))
                 throw new InvalidDataException("投影页面包含不支持的类型或显示模式。");
@@ -162,8 +180,13 @@ public sealed class SermonFileService
                 if (page.Lyrics.Count is < 1 or > 5000) throw new InvalidDataException("歌词行数异常。");
                 lyricCount += page.Lyrics.Count;
                 if (lyricCount > MaximumLyrics) throw new InvalidDataException("歌词总行数异常。");
-                if (page.Lyrics.Any(line => string.IsNullOrWhiteSpace(line) || line.Length > 500))
-                    throw new InvalidDataException("歌词包含空行或过长的句子。");
+                if (page.Lyrics.Any(line => line is null || line.Length > 500) || !page.Lyrics.Any(line => !string.IsNullOrWhiteSpace(line)))
+                    throw new InvalidDataException("歌词没有非空内容或包含过长的句子。");
+                if (!Enum.IsDefined(page.LyricsPresentation) || page.LyricsPageSize < 0 || page.LyricsPageSize > page.Lyrics.Count ||
+                    page.LyricsSelectedIndices.Count > page.Lyrics.Count ||
+                    page.LyricsSelectedIndices.Any(index => index < 0 || index >= page.Lyrics.Count) ||
+                    page.LyricsSelectedIndices.Distinct().Count() != page.LyricsSelectedIndices.Count)
+                    throw new InvalidDataException("歌词选择或显示方式无效。");
             }
             else
             {
@@ -210,6 +233,11 @@ public sealed class SermonFileService
         public PageDisplayMode DisplayMode { get; set; }
         public double FontAdjustment { get; set; }
         public List<string> Lyrics { get; set; } = [];
+        public bool LyricsSelectionEnabled { get; set; }
+        public List<int> LyricsSelectedIndices { get; set; } = [];
+        public int LyricsPageSize { get; set; }
+        public bool LyricsIncludeBlankLines { get; set; }
+        public LyricsPresentation LyricsPresentation { get; set; }
         public string ImageFileName { get; set; } = string.Empty;
         public string ImageMimeType { get; set; } = string.Empty;
         public byte[] ImageData { get; set; } = [];
