@@ -36,3 +36,14 @@ artifacts/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Local preserved versions and historical backups
+历史归档/
+ScriptureCompare-Native-Source-v0.8/
+
+# Local meeting files and credentials
+*.scsermon
+.env
+.env.*
+*.pem
+*.key
