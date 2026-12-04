@@ -10,26 +10,30 @@ namespace ScriptureCompare.App;
 
 public partial class SingleScreenPassagePickerWindow : Window
 {
-    private readonly SpbBible _bible;
+    private readonly IBible _bible;
     private Testament? _testament;
     private BookInfo? _book;
     private int? _chapter;
     private int? _startVerse;
 
-    public SingleScreenPassagePickerWindow(SpbBible bible, PassageBlock? existing = null)
+    public SingleScreenPassagePickerWindow(IBible bible, PassageBlock? existing = null)
     {
         InitializeComponent();
+        UiText.ApplyDirection(this);
         SourceInitialized += (_, _) =>
         {
             DialogResizeScaling.FitAndAttach(this, ContentScroll, ContentRoot, 1240, 680);
         };
         _bible = bible;
+        Title = UiText.F("选择经文 — {0}", bible.Title);
+        existing = PassagePickerSeed.ForBible(bible, existing);
         if (existing is not null)
         {
             _book = bible.GetBook(existing.BookId);
             _testament = _book.Testament;
             _chapter = existing.Chapter;
-            _startVerse = existing.StartVerse;
+            _startVerse = bible.GetChapter(existing.BookId, existing.Chapter)
+                .First(verse => verse.Number <= existing.StartVerse && verse.EndNumber >= existing.StartVerse).Number;
         }
 
         RenderAll();
@@ -50,8 +54,12 @@ public partial class SingleScreenPassagePickerWindow : Window
     private void RenderTestaments()
     {
         TestamentPanel.Children.Clear();
-        TestamentPanel.Children.Add(ChoiceButton("旧约", () => SelectTestament(Testament.Old), _testament == Testament.Old, 120));
-        TestamentPanel.Children.Add(ChoiceButton("新约", () => SelectTestament(Testament.New), _testament == Testament.New, 120));
+        if (_bible.GetBooks(Testament.Old).Count > 0)
+            TestamentPanel.Children.Add(ChoiceButton(UiText.T("旧约"), () => SelectTestament(Testament.Old), _testament == Testament.Old, 120));
+        if (_bible.GetBooks(Testament.New).Count > 0)
+            TestamentPanel.Children.Add(ChoiceButton(UiText.T("新约"), () => SelectTestament(Testament.New), _testament == Testament.New, 120));
+        if (_bible.GetBooks(Testament.Other).Count > 0)
+            TestamentPanel.Children.Add(ChoiceButton(UiText.T("其他书卷"), () => SelectTestament(Testament.Other), _testament == Testament.Other, 120));
     }
 
     private void RenderBooks()
@@ -59,14 +67,14 @@ public partial class SingleScreenPassagePickerWindow : Window
         BookPanel.Children.Clear();
         if (_testament is null)
         {
-            AddPlaceholder(BookPanel, "请先点击新约或旧约");
+            AddPlaceholder(BookPanel, UiText.T("请先选择书卷分组"));
             return;
         }
 
         foreach (var book in _bible.GetBooks(_testament.Value))
         {
             var selectedBook = book;
-            BookPanel.Children.Add(ChoiceButton(book.Name, () => SelectBook(selectedBook), _book?.Id == book.Id, 118));
+            BookPanel.Children.Add(ChoiceButton(BookChoiceName(book), () => SelectBook(selectedBook), _book?.Id == book.Id, 118));
         }
     }
 
@@ -75,11 +83,11 @@ public partial class SingleScreenPassagePickerWindow : Window
         ChapterPanel.Children.Clear();
         if (_book is null)
         {
-            AddPlaceholder(ChapterPanel, "请先选择书卷");
+            AddPlaceholder(ChapterPanel, UiText.T("请先选择书卷"));
             return;
         }
 
-        for (var chapter = 1; chapter <= _book.ChapterCount; chapter++)
+        foreach (var chapter in _bible.GetChapterNumbers(_book.Id))
         {
             var selectedChapter = chapter;
             ChapterPanel.Children.Add(ChoiceButton($"{chapter}", () => SelectChapter(selectedChapter), _chapter == chapter, 58));
@@ -92,14 +100,14 @@ public partial class SingleScreenPassagePickerWindow : Window
         WholeChapterButton.Visibility = _chapter is null ? Visibility.Collapsed : Visibility.Visible;
         if (_book is null || _chapter is null)
         {
-            AddPlaceholder(StartVersePanel, "请先选择章");
+            AddPlaceholder(StartVersePanel, UiText.T("请先选择章"));
             return;
         }
 
         foreach (var verse in _bible.GetChapter(_book.Id, _chapter.Value))
         {
             var selectedVerse = verse.Number;
-            StartVersePanel.Children.Add(ChoiceButton($"{selectedVerse}", () => SelectStartVerse(selectedVerse), _startVerse == selectedVerse, 58));
+            StartVersePanel.Children.Add(ChoiceButton(verse.Label, () => SelectStartVerse(selectedVerse), _startVerse == selectedVerse, 58));
         }
     }
 
@@ -109,14 +117,14 @@ public partial class SingleScreenPassagePickerWindow : Window
         SingleVerseButton.Visibility = _startVerse is null ? Visibility.Collapsed : Visibility.Visible;
         if (_book is null || _chapter is null || _startVerse is null)
         {
-            AddPlaceholder(EndVersePanel, "请先选择起始节");
+            AddPlaceholder(EndVersePanel, UiText.T("请先选择起始节"));
             return;
         }
 
         foreach (var verse in _bible.GetChapter(_book.Id, _chapter.Value).Where(verse => verse.Number > _startVerse.Value))
         {
-            var selectedVerse = verse.Number;
-            EndVersePanel.Children.Add(ChoiceButton($"{selectedVerse}", () => Complete(_startVerse.Value, selectedVerse), false, 58));
+            var selectedVerse = verse.EndNumber;
+            EndVersePanel.Children.Add(ChoiceButton(verse.Label, () => Complete(_startVerse.Value, selectedVerse), false, 58));
         }
     }
 
@@ -153,10 +161,14 @@ public partial class SingleScreenPassagePickerWindow : Window
     private void WholeChapter_Click(object sender, RoutedEventArgs e)
     {
         var verses = _bible.GetChapter(_book!.Id, _chapter!.Value);
-        Complete(verses[0].Number, verses[^1].Number);
+        Complete(verses[0].Number, verses[^1].EndNumber);
     }
 
-    private void SingleVerse_Click(object sender, RoutedEventArgs e) => Complete(_startVerse!.Value, _startVerse.Value);
+    private void SingleVerse_Click(object sender, RoutedEventArgs e)
+    {
+        var verse = _bible.GetChapter(_book!.Id, _chapter!.Value).First(item => item.Number == _startVerse);
+        Complete(verse.Number, verse.EndNumber);
+    }
 
     private void Complete(int startVerse, int endVerse)
     {
@@ -167,6 +179,7 @@ public partial class SingleScreenPassagePickerWindow : Window
             StartVerse = startVerse,
             EndVerse = endVerse
         };
+        Result.Capture(_bible);
         DialogResult = true;
     }
 
@@ -176,6 +189,7 @@ public partial class SingleScreenPassagePickerWindow : Window
         {
             Content = text,
             MinWidth = minWidth,
+            MaxWidth = minWidth == 120 ? 120 : 180,
             Style = (Style)FindResource("PinnedChoiceButton")
         };
         if (selected)
@@ -201,14 +215,26 @@ public partial class SingleScreenPassagePickerWindow : Window
     {
         var parts = new[]
         {
-            _testament is null ? null : _testament == Testament.Old ? "旧约" : "新约",
+            _testament is null ? null : TestamentName(_testament.Value),
             _book?.Name,
-            _chapter is null ? null : $"第{_chapter}章",
-            _startVerse is null ? null : $"第{_startVerse}节"
+            _chapter is null ? null : UiText.F("第{0}章", _chapter),
+            _startVerse is null ? null : UiText.F("第{0}节", _startVerse)
         };
         var selected = parts.OfType<string>().ToArray();
-        return selected.Length > 0 ? string.Join("  ›  ", selected) : "请先选择新约或旧约";
+        return selected.Length > 0 ? string.Join("  ›  ", selected) : UiText.T("请先选择书卷分组");
     }
+
+    private string BookChoiceName(BookInfo book) => _bible.Books.Count(other =>
+        string.Equals(other.Name, book.Name, StringComparison.OrdinalIgnoreCase)) > 1
+        ? $"{book.Name}（{(string.IsNullOrWhiteSpace(book.Code) ? book.Id.ToString() : book.Code)}）"
+        : book.Name;
+
+    private static string TestamentName(Testament testament) => testament switch
+    {
+        Testament.Old => UiText.T("旧约"),
+        Testament.New => UiText.T("新约"),
+        _ => UiText.T("其他书卷")
+    };
 
     private void Cancel_Click(object sender, RoutedEventArgs e) => DialogResult = false;
 

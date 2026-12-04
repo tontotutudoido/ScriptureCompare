@@ -1,0 +1,2 @@
+a312c9ece153b72b03b1ce60938113bdb6db15f0c8621d3d33a4f33378bb153e  ScriptureCompare-1.0.0-Setup.exe
+7c3b9a9ea72573d6b408dcb00e0dfa4da23a31b2c6b71e7e28fbd67416f6e910  ScriptureCompare-1.0.0-Windows-x64.zip

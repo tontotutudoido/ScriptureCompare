@@ -1,0 +1,41 @@
+{
+  "scope": "Query-only microbenchmark; not an overall application speed guarantee.",
+  "results": [
+    {
+      "name": "cmn-usfm",
+      "iterations": 20000,
+      "sourceAndCompleteDataHashUnchanged": true,
+      "beforeMedianMilliseconds": 41.511,
+      "afterMedianMilliseconds": 6.7004,
+      "beforeMedianAllocatedBytes": 13932872,
+      "afterMedianAllocatedBytes": 2400040
+    },
+    {
+      "name": "dra-usfm",
+      "iterations": 20000,
+      "sourceAndCompleteDataHashUnchanged": true,
+      "beforeMedianMilliseconds": 45.9715,
+      "afterMedianMilliseconds": 8.2511,
+      "beforeMedianAllocatedBytes": 13968376,
+      "afterMedianAllocatedBytes": 2400040
+    },
+    {
+      "name": "dra-vpl",
+      "iterations": 20000,
+      "sourceAndCompleteDataHashUnchanged": true,
+      "beforeMedianMilliseconds": 152.9331,
+      "afterMedianMilliseconds": 5.8079,
+      "beforeMedianAllocatedBytes": 13968376,
+      "afterMedianAllocatedBytes": 2400040
+    },
+    {
+      "name": "dra-usfx",
+      "iterations": 20000,
+      "sourceAndCompleteDataHashUnchanged": true,
+      "beforeMedianMilliseconds": 235.4705,
+      "afterMedianMilliseconds": 6.893,
+      "beforeMedianAllocatedBytes": 13968376,
+      "afterMedianAllocatedBytes": 2400040
+    }
+  ]
+}

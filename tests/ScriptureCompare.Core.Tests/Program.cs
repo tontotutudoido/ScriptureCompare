@@ -4,6 +4,28 @@ var repositoryRoot = FindRepositoryRoot(AppContext.BaseDirectory);
 var biblePath = Path.Combine(repositoryRoot, "data", "CHI_US_corrected.spb");
 var tests = new (string Name, Action Run)[]
 {
+    ("经文查询和投影文件验证支持通用经文来源", () =>
+    {
+        var source = new TrackingBible(SpbBible.Load(biblePath));
+        var parser = new PassageReferenceParser(source);
+        True(parser.TryParseMany("约3:16", out var passages, out var error), error);
+        True(source.SelectCount > 0, "快速输入未使用提供的经文来源");
+
+        var path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.scsermon");
+        try
+        {
+            var service = new SermonFileService();
+            var plan = new ComparisonPlan { Name = "测试" };
+            var page = new ProjectionPage();
+            page.Passages.Add(passages.Single());
+            plan.Pages.Add(page);
+            service.Export(path, plan);
+            var before = source.SelectCount;
+            Equal(1, service.Import(path, source).Pages.Count);
+            True(source.SelectCount > before, "投影文件未使用提供的经文来源验证");
+        }
+        finally { if (File.Exists(path)) File.Delete(path); }
+    }),
     ("读取完整66卷", () =>
     {
         var bible = SpbBible.Load(biblePath);
@@ -614,8 +636,9 @@ var tests = new (string Name, Action Run)[]
     })
 };
 
+var allTests = tests.Concat(UsfmTests.All()).Concat(VplImportTests.All()).Concat(XmlImportTests.All()).Concat(SwordImportTests.All()).Concat(BibleImportReportTests.All()).Concat(PassageSnapshotTests.All()).Concat(BibleLibraryTests.All()).Concat(BibleNamingTests.All()).Concat(BibleLibraryRenameTests.All()).Concat(BibleLibraryDeleteTests.All()).Concat(SourceBooksTests.All()).Concat(FlexibleReferenceTests.All()).Concat(SourceBookPersistenceTests.All()).Concat(AdditionalBookImportTests.All()).Concat(ReportPresentationTests.All()).Concat(UiLanguageSettingsTests.All()).Concat(BibleQueryIndexTests.All()).ToArray();
 var failures = 0;
-foreach (var test in tests)
+foreach (var test in allTests)
 {
     try
     {
@@ -629,7 +652,7 @@ foreach (var test in tests)
     }
 }
 
-Console.WriteLine($"{tests.Length - failures}/{tests.Length} tests passed");
+Console.WriteLine($"{allTests.Length - failures}/{allTests.Length} tests passed");
 return failures == 0 ? 0 : 1;
 
 static string FindRepositoryRoot(string start)
@@ -716,4 +739,21 @@ static byte[] SyntheticScreenshot(int width, int height)
         }
     }
     return pixels;
+}
+
+sealed class TrackingBible(IBible inner) : IBible
+{
+    public int SelectCount { get; private set; }
+    public string Title => inner.Title;
+    public string Abbreviation => inner.Abbreviation;
+    public IReadOnlyList<BookInfo> Books => inner.Books;
+    public IReadOnlyList<BookInfo> GetBooks(Testament testament) => inner.GetBooks(testament);
+    public BookInfo GetBook(int bookId) => inner.GetBook(bookId);
+    public IReadOnlyList<BibleVerse> GetChapter(int bookId, int chapter) => inner.GetChapter(bookId, chapter);
+    public PassageSelection Select(int bookId, int chapter, int startVerse, int? endVerse = null)
+    {
+        SelectCount++;
+        return inner.Select(bookId, chapter, startVerse, endVerse);
+    }
+    public PassageSelection Resolve(PassageBlock block) => inner.Resolve(block);
 }

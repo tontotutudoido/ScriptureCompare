@@ -1,0 +1,91 @@
+{
+  "root": "D:\\圣经投影",
+  "applied": true,
+  "bytes": 2520492983,
+  "targets": [
+    {
+      "path": "installer\\__pycache__",
+      "bytes": 6941
+    },
+    {
+      "path": "obj",
+      "bytes": 1088322715
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-build-logs",
+      "bytes": 5065
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-BUILD-RESULTS.json",
+      "bytes": 863
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-INSTALL-MANIFEST.json",
+      "bytes": 160408
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-PACKAGE-VERIFICATION.json",
+      "bytes": 926
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-PIPELINE-RESULTS.json",
+      "bytes": 3239
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-PORTABLE-VERIFICATION.json",
+      "bytes": 478
+    },
+    {
+      "path": "release\\ScriptureCompare-Installer-Payload",
+      "bytes": 520937618
+    },
+    {
+      "path": "src\\ScriptureCompare.App\\bin",
+      "bytes": 504790115
+    },
+    {
+      "path": "src\\ScriptureCompare.App\\obj",
+      "bytes": 5885094
+    },
+    {
+      "path": "src\\ScriptureCompare.Core\\bin",
+      "bytes": 333168
+    },
+    {
+      "path": "src\\ScriptureCompare.Core\\obj",
+      "bytes": 623235
+    },
+    {
+      "path": "tests\\ScriptureCompare.App.Tests\\bin",
+      "bytes": 177722071
+    },
+    {
+      "path": "tests\\ScriptureCompare.App.Tests\\obj",
+      "bytes": 2513367
+    },
+    {
+      "path": "tests\\ScriptureCompare.Core.Tests\\bin",
+      "bytes": 49761462
+    },
+    {
+      "path": "tests\\ScriptureCompare.Core.Tests\\obj",
+      "bytes": 788941
+    },
+    {
+      "path": "tests\\ScriptureCompare.Entry.Tests\\bin",
+      "bytes": 74981245
+    },
+    {
+      "path": "tests\\ScriptureCompare.Entry.Tests\\obj",
+      "bytes": 531864
+    },
+    {
+      "path": "tools\\sword\\SwordExport\\bin",
+      "bytes": 83394487
+    },
+    {
+      "path": "tools\\sword\\SwordExport\\obj",
+      "bytes": 9729681
+    }
+  ]
+}

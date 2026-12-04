@@ -1,0 +1,23 @@
+{
+  "original_bytes": 17368884403,
+  "final_bytes": 1068591207,
+  "original_gib": 16.18,
+  "final_gib": 0.995,
+  "directories": {
+    "release": 625013107,
+    "tools": 290759961,
+    "local-data": 130450374,
+    ".git": 10316404,
+    "data": 4966761,
+    "src": 2677790,
+    "third-party": 2207821,
+    "(根目录文件)": 1421010,
+    "tests": 387847,
+    "docs": 298247,
+    "installer": 91885
+  },
+  "development_inputs_preserved": 341,
+  "post_clean_solution_projects": 5,
+  "post_clean_build_warnings": 0,
+  "post_clean_build_errors": 0
+}

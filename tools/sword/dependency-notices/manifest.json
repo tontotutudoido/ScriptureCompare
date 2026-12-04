@@ -1,0 +1,648 @@
+{
+  "schemaVersion": 1,
+  "buildNixpkgsRevision": "bc8e9ffe4761ebbf49687016413b92dce94b732f",
+  "sourceArchiveBytes": 187155134,
+  "components": [
+    {
+      "name": "ICU",
+      "version": "78.3",
+      "dlls": [
+        "icudt78.dll",
+        "icuin78.dll",
+        "icuuc78.dll"
+      ],
+      "license": "Unicode-3.0 and bundled third-party terms",
+      "noticeFiles": [
+        "licenses/ICU-LICENSE.txt"
+      ],
+      "source": null
+    },
+    {
+      "name": "Brotli",
+      "version": "1.2.0",
+      "dlls": [
+        "libbrotlicommon.dll",
+        "libbrotlidec.dll"
+      ],
+      "license": "MIT",
+      "noticeFiles": [
+        "licenses/brotli-LICENSE.txt"
+      ],
+      "source": null
+    },
+    {
+      "name": "bzip2",
+      "version": "1.0.8",
+      "dlls": [
+        "libbz2-1.dll"
+      ],
+      "license": "bzip2-1.0.6 license",
+      "noticeFiles": [
+        "licenses/bzip2-1.0.8/LICENSE"
+      ],
+      "source": "sources/bzip2-1.0.8.tar.gz"
+    },
+    {
+      "name": "curl",
+      "version": "8.22.0",
+      "dlls": [
+        "libcurl-4.dll"
+      ],
+      "license": "curl license",
+      "noticeFiles": [
+        "licenses/curl-COPYING.txt"
+      ],
+      "source": null
+    },
+    {
+      "name": "GCC runtime",
+      "version": "16.2.0",
+      "dlls": [
+        "libgcc_s_seh-1.dll",
+        "libstdc++-6.dll"
+      ],
+      "license": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "noticeFiles": [
+        "licenses/GCC-GPL-3.0.txt",
+        "licenses/GCC-RUNTIME-EXCEPTION.txt"
+      ],
+      "source": "sources/gcc-16.2.0.tar.xz"
+    },
+    {
+      "name": "GNU libiconv",
+      "version": "1.19",
+      "dlls": [
+        "libiconv-2.dll"
+      ],
+      "license": "LGPL-2.1-or-later (library)",
+      "noticeFiles": [
+        "licenses/libiconv-1.19/COPYING.LIB",
+        "licenses/libiconv-1.19/COPYING"
+      ],
+      "source": "sources/libiconv-1.19.tar.gz"
+    },
+    {
+      "name": "GNU libidn2",
+      "version": "2.3.8",
+      "dlls": [
+        "libidn2-0.dll"
+      ],
+      "license": "LGPL-3.0-or-later OR GPL-2.0-or-later (library); Unicode data terms",
+      "noticeFiles": [
+        "licenses/libidn2-2.3.8/COPYING.LESSERv3",
+        "licenses/libidn2-2.3.8/COPYING",
+        "licenses/libidn2-2.3.8/COPYINGv2",
+        "licenses/libidn2-2.3.8/COPYING.unicode"
+      ],
+      "source": "sources/libidn2-2.3.8.tar.gz"
+    },
+    {
+      "name": "XZ liblzma",
+      "version": "5.8.4",
+      "dlls": [
+        "liblzma-5.dll"
+      ],
+      "license": "0BSD (liblzma, not the separately licensed XZ command-line tools)",
+      "noticeFiles": [
+        "licenses/xz-COPYING.txt",
+        "licenses/xz-COPYING.0BSD.txt"
+      ],
+      "source": null
+    },
+    {
+      "name": "MCF Gthread",
+      "version": "2.5.1",
+      "dlls": [
+        "libmcfgthread-2.dll"
+      ],
+      "license": "LGPL-3.0-or-later WITH GCC-exception-3.1; upstream header permission",
+      "noticeFiles": [
+        "licenses/mcfgthread-2.5.1/LICENSE.md",
+        "licenses/mcfgthread-2.5.1/gpl-3.0.txt",
+        "licenses/mcfgthread-2.5.1/lgpl-3.0.txt",
+        "licenses/mcfgthread-2.5.1/gcc-exception-3.1.txt"
+      ],
+      "source": "sources/mcfgthread-2.5.1.tar.gz"
+    },
+    {
+      "name": "nghttp2",
+      "version": "1.70.0",
+      "dlls": [
+        "libnghttp2-14.dll"
+      ],
+      "license": "MIT",
+      "noticeFiles": [
+        "licenses/nghttp2-COPYING.txt"
+      ],
+      "source": null
+    },
+    {
+      "name": "nghttp3",
+      "version": "1.18.0",
+      "dlls": [
+        "libnghttp3.dll"
+      ],
+      "license": "MIT",
+      "noticeFiles": [
+        "licenses/nghttp3-COPYING.txt"
+      ],
+      "source": null
+    },
+    {
+      "name": "ngtcp2",
+      "version": "1.23.0",
+      "dlls": [
+        "libngtcp2.dll",
+        "libngtcp2_crypto_ossl.dll"
+      ],
+      "license": "MIT",
+      "noticeFiles": [
+        "licenses/ngtcp2-COPYING.txt"
+      ],
+      "source": null
+    },
+    {
+      "name": "libssh2",
+      "version": "1.11.1",
+      "dlls": [
+        "libssh2-1.dll"
+      ],
+      "license": "BSD-3-Clause",
+      "noticeFiles": [
+        "licenses/libssh2-COPYING.txt"
+      ],
+      "source": null
+    },
+    {
+      "name": "OpenSSL",
+      "version": "3.5.9",
+      "dlls": [
+        "libcrypto-3-x64.dll",
+        "libssl-3-x64.dll"
+      ],
+      "license": "Apache-2.0",
+      "noticeFiles": [
+        "licenses/OpenSSL-LICENSE.txt"
+      ],
+      "source": null
+    },
+    {
+      "name": "GNU libunistring",
+      "version": "1.4.2",
+      "dlls": [
+        "libunistring-5.dll"
+      ],
+      "license": "LGPL-3.0-or-later",
+      "noticeFiles": [
+        "licenses/libunistring-1.4.2/COPYING.LIB",
+        "licenses/libunistring-1.4.2/COPYING"
+      ],
+      "source": "sources/libunistring-1.4.2.tar.gz"
+    },
+    {
+      "name": "Zstandard",
+      "version": "1.5.7",
+      "dlls": [
+        "libzstd.dll"
+      ],
+      "license": "BSD-3-Clause option",
+      "noticeFiles": [
+        "licenses/zstd-LICENSE.txt"
+      ],
+      "source": null
+    },
+    {
+      "name": "zlib",
+      "version": "1.3.2",
+      "dlls": [],
+      "license": "Zlib; statically present in SWORD/curl/libssh2",
+      "noticeFiles": [
+        "licenses/zlib-LICENSE.txt"
+      ],
+      "source": null
+    },
+    {
+      "name": "MinGW-w64",
+      "version": "14.0.0",
+      "dlls": [],
+      "license": "ZPL-2.1 / MIT / LGPL-2.1-or-later header subsets; see individual files",
+      "noticeFiles": [
+        "licenses/mingw-w64-14.0.0/COPYING",
+        "licenses/mingw-w64-14.0.0/DISCLAIMER",
+        "licenses/mingw-w64-14.0.0/DISCLAIMER.PD",
+        "licenses/mingw-w64-14.0.0/COPYING.MinGW-w64/COPYING.MinGW-w64.txt",
+        "licenses/mingw-w64-14.0.0/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt",
+        "licenses/mingw-w64-14.0.0/mingw-w64-tools/gendef/COPYING",
+        "licenses/mingw-w64-14.0.0/mingw-w64-tools/genidl/COPYING",
+        "licenses/mingw-w64-14.0.0/mingw-w64-tools/genpeimg/COPYING",
+        "licenses/mingw-w64-14.0.0/mingw-w64-libraries/libmangle/COPYING",
+        "licenses/mingw-w64-14.0.0/mingw-w64-libraries/pseh/COPYING",
+        "licenses/mingw-w64-14.0.0/mingw-w64-libraries/winpthreads/COPYING",
+        "licenses/mingw-w64-14.0.0/mingw-w64-libraries/winstorecompat/COPYING",
+        "licenses/mingw-w64-14.0.0/mingw-w64-crt/profile/COPYING"
+      ],
+      "source": "sources/mingw-w64-v14.0.0.tar.bz2"
+    }
+  ],
+  "sources": [
+    {
+      "file": "sources/gcc-16.2.0.tar.xz",
+      "url": "https://gcc.gnu.org/pub/gcc/releases/gcc-16.2.0/gcc-16.2.0.tar.xz",
+      "bytes": 107200820,
+      "sha256": "e6738e29597f733270731aa90600f37ffdc045079dfc27ec7e8192cc81085c3e",
+      "pinnedNixSourceHashMatched": true
+    },
+    {
+      "file": "sources/libiconv-1.19.tar.gz",
+      "url": "https://ftp.gnu.org/gnu/libiconv/libiconv-1.19.tar.gz",
+      "bytes": 5921103,
+      "sha256": "88dd96a8c0464eca144fc791ae60cd31cd8ee78321e67397e25fc095c4a19aa6",
+      "pinnedNixSourceHashMatched": true
+    },
+    {
+      "file": "sources/libidn2-2.3.8.tar.gz",
+      "url": "https://ftp.gnu.org/gnu/libidn/libidn2-2.3.8.tar.gz",
+      "bytes": 2234804,
+      "sha256": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a",
+      "pinnedNixSourceHashMatched": true
+    },
+    {
+      "file": "sources/libunistring-1.4.2.tar.gz",
+      "url": "https://ftp.gnu.org/gnu/libunistring/libunistring-1.4.2.tar.gz",
+      "bytes": 5046603,
+      "sha256": "e82664b170064e62331962126b259d452d53b227bb4a93ab20040d846fec01d8",
+      "pinnedNixSourceHashMatched": true
+    },
+    {
+      "file": "sources/mcfgthread-2.5.1.tar.gz",
+      "url": "https://github.com/lhmouse/mcfgthread/archive/refs/tags/v2.5-ga.1.tar.gz",
+      "bytes": 369075,
+      "sha256": "07e494ce2fa4f19bb5c639cdecbfcf79f9299c58bd045aec99e165ab1efe3ce8",
+      "pinnedNixSourceHashMatched": false
+    },
+    {
+      "file": "sources/bzip2-1.0.8.tar.gz",
+      "url": "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz",
+      "bytes": 810029,
+      "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+      "pinnedNixSourceHashMatched": false
+    },
+    {
+      "file": "sources/nixpkgs-bc8e9ffe.tar.gz",
+      "url": "https://codeload.github.com/NixOS/nixpkgs/tar.gz/bc8e9ffe4761ebbf49687016413b92dce94b732f",
+      "bytes": 54409408,
+      "sha256": "6606b17889737cfe2c9e3f679bd165f84795e503fa5751ed96fcea632dd7150d",
+      "pinnedNixSourceHashMatched": false
+    },
+    {
+      "file": "sources/mingw-w64-v14.0.0.tar.bz2",
+      "url": "https://downloads.sourceforge.net/project/mingw-w64/mingw-w64/mingw-w64-release/mingw-w64-v14.0.0.tar.bz2",
+      "bytes": 11163292,
+      "sha256": "6eaf921d9eb987d3820b364ea9775bc19b965ec81490b6fdd716526c28e1995c",
+      "pinnedNixSourceHashMatched": true
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "licenses/brotli-LICENSE.txt",
+      "bytes": 1084,
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
+    },
+    {
+      "file": "licenses/bzip2-1.0.8/LICENSE",
+      "bytes": 1896,
+      "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3"
+    },
+    {
+      "file": "licenses/curl-COPYING.txt",
+      "bytes": 1088,
+      "sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681"
+    },
+    {
+      "file": "licenses/GCC-GPL-3.0.txt",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "file": "licenses/GCC-RUNTIME-EXCEPTION.txt",
+      "bytes": 3324,
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+    },
+    {
+      "file": "licenses/ICU-LICENSE.txt",
+      "bytes": 27718,
+      "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af"
+    },
+    {
+      "file": "licenses/libiconv-1.19/COPYING",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "file": "licenses/libiconv-1.19/COPYING.LIB",
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+    },
+    {
+      "file": "licenses/libidn2-2.3.8/COPYING",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "file": "licenses/libidn2-2.3.8/COPYING.LESSERv3",
+      "bytes": 7652,
+      "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+    },
+    {
+      "file": "licenses/libidn2-2.3.8/COPYING.unicode",
+      "bytes": 8782,
+      "sha256": "01d621eef165cf4d3d3dbb737aa0699178d94c6f18cf87e9dde6db3ca7790f46"
+    },
+    {
+      "file": "licenses/libidn2-2.3.8/COPYINGv2",
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    {
+      "file": "licenses/libssh2-COPYING.txt",
+      "bytes": 1959,
+      "sha256": "f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe"
+    },
+    {
+      "file": "licenses/libunistring-1.4.2/COPYING",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "file": "licenses/libunistring-1.4.2/COPYING.LIB",
+      "bytes": 7639,
+      "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+    },
+    {
+      "file": "licenses/mcfgthread-2.5.1/gcc-exception-3.1.txt",
+      "bytes": 3324,
+      "sha256": "1e8b98826c58780f056d2cb084fa948111594b4bbb393c82f2837fe469327fd8"
+    },
+    {
+      "file": "licenses/mcfgthread-2.5.1/gpl-3.0.txt",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "file": "licenses/mcfgthread-2.5.1/lgpl-3.0.txt",
+      "bytes": 7652,
+      "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+    },
+    {
+      "file": "licenses/mcfgthread-2.5.1/LICENSE.md",
+      "bytes": 2643,
+      "sha256": "b60ab7b18b65b8919a63f34d9cd21eaa5275efe1c5fe120ddeeaeef116959693"
+    },
+    {
+      "file": "licenses/mingw-w64-14.0.0/COPYING",
+      "bytes": 2326,
+      "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+    },
+    {
+      "file": "licenses/mingw-w64-14.0.0/COPYING.MinGW-w64/COPYING.MinGW-w64.txt",
+      "bytes": 5905,
+      "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+    },
+    {
+      "file": "licenses/mingw-w64-14.0.0/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt",
+      "bytes": 12155,
+      "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+    },
+    {
+      "file": "licenses/mingw-w64-14.0.0/DISCLAIMER",
+      "bytes": 2245,
+      "sha256": "039ed6b4f31bb7fb97e733170b58cc435335352e4745734fcfd113877fdaf340"
+    },
+    {
+      "file": "licenses/mingw-w64-14.0.0/DISCLAIMER.PD",
+      "bytes": 454,
+      "sha256": "87f33608570312a0f2a9745edcb2527275df813b13982e8c3b3f893d88a4141a"
+    },
+    {
+      "file": "licenses/mingw-w64-14.0.0/mingw-w64-crt/profile/COPYING",
+      "bytes": 18007,
+      "sha256": "dcc100d4161cc0b7177545ab6e47216f84857cda3843847c792a25289852dcaa"
+    },
+    {
+      "file": "licenses/mingw-w64-14.0.0/mingw-w64-libraries/libmangle/COPYING",
+      "bytes": 1109,
+      "sha256": "ae7a4090983e6ea0780c60c454016fd5e93b414b0de26ad041608ec66fbb54bb"
+    },
+    {
+      "file": "licenses/mingw-w64-14.0.0/mingw-w64-libraries/pseh/COPYING",
+      "bytes": 1062,
+      "sha256": "5ece225da0c7f0dba84dc64d773b5231075e8fee61cbeceb9f774e939918e638"
+    },
+    {
+      "file": "licenses/mingw-w64-14.0.0/mingw-w64-libraries/winpthreads/COPYING",
+      "bytes": 2883,
+      "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+    },
+    {
+      "file": "licenses/mingw-w64-14.0.0/mingw-w64-libraries/winstorecompat/COPYING",
+      "bytes": 1099,
+      "sha256": "fa7368d1f93d890c173177475d8ec7aff265a7d08f1f364d66f74d138978ce36"
+    },
+    {
+      "file": "licenses/mingw-w64-14.0.0/mingw-w64-tools/gendef/COPYING",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "file": "licenses/mingw-w64-14.0.0/mingw-w64-tools/genidl/COPYING",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "file": "licenses/mingw-w64-14.0.0/mingw-w64-tools/genpeimg/COPYING",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "file": "licenses/nghttp2-COPYING.txt",
+      "bytes": 1156,
+      "sha256": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a"
+    },
+    {
+      "file": "licenses/nghttp3-COPYING.txt",
+      "bytes": 1081,
+      "sha256": "58cc3fc8c6d6cb2485ab35eb5918e849b5bf1e56522974e106d7a39a88d61dcd"
+    },
+    {
+      "file": "licenses/ngtcp2-COPYING.txt",
+      "bytes": 1080,
+      "sha256": "542dd526d2ea23565f0571cc68df6f05ed11248a90ff0f32de19d8ba589db513"
+    },
+    {
+      "file": "licenses/nixpkgs-bc8e9ffe/COPYING",
+      "bytes": 1097,
+      "sha256": "c9cf0650a6820b589f96a92060e0eb937102b808f48cd5e3f35dcba449ea0a41"
+    },
+    {
+      "file": "licenses/OpenSSL-LICENSE.txt",
+      "bytes": 10175,
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
+    },
+    {
+      "file": "licenses/xz-COPYING.0BSD.txt",
+      "bytes": 607,
+      "sha256": "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1"
+    },
+    {
+      "file": "licenses/xz-COPYING.txt",
+      "bytes": 3119,
+      "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8"
+    },
+    {
+      "file": "licenses/zlib-LICENSE.txt",
+      "bytes": 1002,
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    {
+      "file": "licenses/zstd-LICENSE.txt",
+      "bytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+    },
+    {
+      "file": "build-metadata/libstdc-fix-compilation-in-freestanding-win32.patch.mail",
+      "bytes": 6892,
+      "sha256": "a67785099e19e35e3d43cdb598f1441e0930a48520428d5b5ae8d4a81cd8ee73"
+    },
+    {
+      "file": "build-metadata/nixpkgs-curlminimal.nix",
+      "bytes": 11014,
+      "sha256": "4d279e25f2c7ace38f87a7b414019c3b45a8b5f9caf9a6aef57cda6cf1542c9e"
+    },
+    {
+      "file": "build-metadata/nixpkgs-gcc-patches.nix",
+      "bytes": 7798,
+      "sha256": "17c09580976cef271e75c122981ced44d3b5ba4c13b82c9d166647e1f1d05015"
+    },
+    {
+      "file": "build-metadata/nixpkgs-headers.nix",
+      "bytes": 1266,
+      "sha256": "2c4b06cecf80c4c2d044a11ca13f153ded2463a9eaafdd09959a41f4eb9a3b6f"
+    },
+    {
+      "file": "build-metadata/nixpkgs-icu-make.nix",
+      "bytes": 5466,
+      "sha256": "a4e6bd47290c3cd48701af5bbc8c5a9ce35241e5abe80da1d753afa3a29e1e73"
+    },
+    {
+      "file": "build-metadata/nixpkgs-mingw-headers.nix",
+      "bytes": 1266,
+      "sha256": "2c4b06cecf80c4c2d044a11ca13f153ded2463a9eaafdd09959a41f4eb9a3b6f"
+    },
+    {
+      "file": "build-metadata/nixpkgs-zlib.nix",
+      "bytes": 5934,
+      "sha256": "303fe6b3967916d92486d65b1b5b20b0ca7b731c3aca13d0ad002b0d84fcd28f"
+    },
+    {
+      "file": "build-metadata/pkgs/by-name/br/brotli/package.nix",
+      "bytes": 2586,
+      "sha256": "0e598bee3b9b7129de9a662159e11078a5980474a2dc40865d3760bc13055b60"
+    },
+    {
+      "file": "build-metadata/pkgs/by-name/bz/bzip2/package.nix",
+      "bytes": 2353,
+      "sha256": "188accc2772409e56a836f1ebb4d91966f7253000b2cab3be51e14feba551ec4"
+    },
+    {
+      "file": "build-metadata/pkgs/by-name/cu/curl/package.nix",
+      "bytes": 226,
+      "sha256": "8e05dcf9727774c75633031058be3b917591933b06152e7cff307d4fda62c637"
+    },
+    {
+      "file": "build-metadata/pkgs/by-name/li/libssh2/package.nix",
+      "bytes": 5194,
+      "sha256": "e76f49fbc41637663e93b5df0a79c6d666408ca33894935543d13e01c68a1b1c"
+    },
+    {
+      "file": "build-metadata/pkgs/by-name/ng/nghttp2/package.nix",
+      "bytes": 3816,
+      "sha256": "69f95456d3e6e89a71e6250669167024a560966b732b15cb9cac660a2654e77f"
+    },
+    {
+      "file": "build-metadata/pkgs/by-name/ng/nghttp3/package.nix",
+      "bytes": 1168,
+      "sha256": "44cb877649ad4e442ac6a03778159c839fa613705b2c2dbc8ec4c3e0206596c3"
+    },
+    {
+      "file": "build-metadata/pkgs/by-name/ng/ngtcp2/package.nix",
+      "bytes": 1768,
+      "sha256": "303317cae8016fdaed6b640257ea5d0f105f06e5480136f413baa3ec362cf3a5"
+    },
+    {
+      "file": "build-metadata/pkgs/by-name/xz/xz/package.nix",
+      "bytes": 3261,
+      "sha256": "e8030c092811fca1d3a89c0fd58daafee67b338b894b6652b869158a22dc5d14"
+    },
+    {
+      "file": "build-metadata/pkgs/by-name/zs/zstd/package.nix",
+      "bytes": 5173,
+      "sha256": "15fa4b562f4082c5d7b636ad1ab07c8f10f24b99587f60ac9ef968a80f8fdd16"
+    },
+    {
+      "file": "build-metadata/pkgs/development/compilers/gcc/default.nix",
+      "bytes": 12994,
+      "sha256": "369d644a19ddb26550b23ecfb2ba0ef3213ab186d035aa8436f0b586d640d0b5"
+    },
+    {
+      "file": "build-metadata/pkgs/development/compilers/gcc/versions.nix",
+      "bytes": 825,
+      "sha256": "6500ce3568f4d3abe9231e5bee9a81de2c8a623d67020447fe088c6ddd3b3ae4"
+    },
+    {
+      "file": "build-metadata/pkgs/development/libraries/icu/default.nix",
+      "bytes": 2267,
+      "sha256": "894568744e97e06f8d9285e763e80a206716f1086d53385ce4424e3be461c1bc"
+    },
+    {
+      "file": "build-metadata/pkgs/development/libraries/libiconv/default.nix",
+      "bytes": 4485,
+      "sha256": "1dd81bffe687528a9a418c1b47dece6180d25ba0f1a28d314dd594c2a364b2c7"
+    },
+    {
+      "file": "build-metadata/pkgs/development/libraries/libidn2/default.nix",
+      "bytes": 1958,
+      "sha256": "ae5980338f984a01778625f91c37b9f81a246dc5f3bcfbaf6a99336afb53b81c"
+    },
+    {
+      "file": "build-metadata/pkgs/development/libraries/libunistring/default.nix",
+      "bytes": 3032,
+      "sha256": "a0fab20a81ecf1c249570dce8fdc2f69fe41b9dc48c4f7eafdbd54f117837fb7"
+    },
+    {
+      "file": "build-metadata/pkgs/development/libraries/openssl/default.nix",
+      "bytes": 17302,
+      "sha256": "b114c74f6067b2c1324298f41c5075482f5e124059d8dffa7ad366a8f06b6780"
+    },
+    {
+      "file": "build-metadata/pkgs/os-specific/windows/mcfgthreads/default.nix",
+      "bytes": 1325,
+      "sha256": "593e6fff6e6a7fc751c76165c19e60717f57c6855966351ec3bf5d137ab2031a"
+    },
+    {
+      "file": "build-metadata/pkgs/os-specific/windows/mingw-w64/default.nix",
+      "bytes": 1055,
+      "sha256": "5b9f3415dd677a5f5db1fe2f6077838fbbeb489c1edf16a87e730fb58060d3a7"
+    },
+    {
+      "file": "build-metadata/pkgs/top-level/all-packages.nix",
+      "bytes": 311141,
+      "sha256": "28ccf9257fd0091a53764d6a6d39dc2def4bcd65c3f98c0ffa4a889c429319b9"
+    }
+  ],
+  "externalPatch": {
+    "file": "build-metadata/libstdc-fix-compilation-in-freestanding-win32.patch.mail",
+    "url": "https://inbox.sourceware.org/gcc-patches/20250922182808.2599390-2-corngood@gmail.com/raw",
+    "sha256": "a67785099e19e35e3d43cdb598f1441e0930a48520428d5b5ae8d4a81cd8ee73"
+  },
+  "swordOwnSource": "SWORD source and license are supplied separately in ../source and ../licenses; see ../README.txt"
+}

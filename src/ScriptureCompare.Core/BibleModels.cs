@@ -3,7 +3,8 @@ namespace ScriptureCompare.Core;
 public enum Testament
 {
     Old,
-    New
+    New,
+    Other
 }
 
 public enum PageDisplayMode
@@ -33,10 +34,18 @@ public enum ImageViewMode
 
 public sealed record BookInfo(int Id, string Name, int ChapterCount)
 {
-    public Testament Testament => Id <= 39 ? Testament.Old : Testament.New;
+    public string Code { get; init; } = string.Empty;
+
+    public Testament Testament { get; init; } = Id is >= 1 and <= 39 ? Testament.Old
+        : Id is >= 40 and <= 66 ? Testament.New : Testament.Other;
 }
 
-public sealed record BibleVerse(int Number, string Text);
+// A USFM verse bridge is one indivisible piece of text (for example 6-8).
+public sealed record BibleVerse(int Number, string Text, int? LastNumber = null)
+{
+    public int EndNumber => LastNumber ?? Number;
+    public string Label => EndNumber == Number ? Number.ToString() : $"{Number}-{EndNumber}";
+}
 
 public sealed record PassageSelection(
     BookInfo Book,
@@ -52,6 +61,13 @@ public sealed record PassageSelection(
         : $"{Book.Name} {Chapter}:{StartVerse}-{EndVerse}";
 }
 
+/// <summary>The selected text remains independent of later active translation changes.</summary>
+public sealed record PassageSnapshot(string BibleTitle, string BibleAbbreviation, PassageSelection Selection)
+{
+    public PassageSnapshot DeepClone() => new(BibleTitle, BibleAbbreviation,
+        Selection with { Book = Selection.Book with { }, Verses = Selection.Verses.Select(verse => verse with { }).ToArray() });
+}
+
 public sealed class PassageBlock
 {
     public Guid Id { get; init; } = Guid.NewGuid();
@@ -64,13 +80,34 @@ public sealed class PassageBlock
 
     public int EndVerse { get; set; }
 
+    public PassageSnapshot? Snapshot { get; set; }
+
+    public PassageSelection Resolve(IBible fallback) => Snapshot?.Selection ?? fallback.Resolve(this);
+
+    // Only new selections capture the active translation. Existing selections keep their source text.
+    public void Capture(IBible bible)
+    {
+        ArgumentNullException.ThrowIfNull(bible);
+        Snapshot ??= new PassageSnapshot(bible.Title, bible.Abbreviation, bible.Resolve(this)).DeepClone();
+    }
+
     public PassageBlock Clone() => new()
     {
         Id = Id,
         BookId = BookId,
         Chapter = Chapter,
         StartVerse = StartVerse,
-        EndVerse = EndVerse
+        EndVerse = EndVerse,
+        Snapshot = Snapshot?.DeepClone()
+    };
+
+    public PassageBlock DuplicateForEditing() => new()
+    {
+        BookId = BookId,
+        Chapter = Chapter,
+        StartVerse = StartVerse,
+        EndVerse = EndVerse,
+        Snapshot = Snapshot?.DeepClone()
     };
 }
 
@@ -157,13 +194,7 @@ public sealed class ProjectionPage
         Title = Title,
         DisplayMode = DisplayMode,
         FontAdjustment = FontAdjustment,
-        Passages = Passages.Select(block => new PassageBlock
-        {
-            BookId = block.BookId,
-            Chapter = block.Chapter,
-            StartVerse = block.StartVerse,
-            EndVerse = block.EndVerse
-        }).ToList(),
+        Passages = Passages.Select(block => block.DuplicateForEditing()).ToList(),
         Lyrics = Lyrics.ToList(),
         LyricsSelectionEnabled = LyricsSelectionEnabled,
         LyricsSelectedIndices = LyricsSelectedIndices.ToList(),

@@ -3,6 +3,21 @@
 **/obj/
 release/
 TestResults/
+local-data/
+
+# Bible archives are supplied locally and may have different distribution terms.
+/*.zip
+/*.xml
+/*.usx
+/*.osis
+/*.usfm
+/*.sfm
+/*.vpl
+/*_vpl.txt
+
+# Native SWORD runtime and the exporter are reproducible build dependencies.
+tools/sword/runtime/
+tools/sword/dependency-notices/sources/
 
 # Visual Studio and editor state
 .vs/
@@ -16,6 +31,8 @@ TestResults/
 # Local packages and generated artifacts
 packages/
 artifacts/
+__pycache__/
+*.py[cod]
 *.nupkg
 *.snupkg
 

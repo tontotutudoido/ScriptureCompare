@@ -15,6 +15,9 @@ public sealed class DisplaySettings
     // Null means that the user has not yet chosen a size.
     public string? UiScale { get; set; }
 
+    // Missing in older settings. The app then chooses a supported system UI language.
+    public string? UiLanguage { get; set; }
+
     public WindowPlacementSettings? MainWindowPlacement { get; set; }
 }
 

@@ -27,9 +27,9 @@ internal sealed class SingleInstanceCoordinator : IDisposable
     private bool _ownsMutex;
     private bool _disposed;
 
-    public SingleInstanceCoordinator()
+    public SingleInstanceCoordinator(string? profileScope = null)
     {
-        var identity = BuildIdentity();
+        var identity = BuildIdentity(profileScope);
         _pipeName = $"ScriptureCompare.SingleInstance.{identity}";
         _mutex = new Mutex(false, $"Local\\ScriptureCompare.SingleInstance.{identity}");
 
@@ -135,7 +135,7 @@ internal sealed class SingleInstanceCoordinator : IDisposable
         return true;
     }
 
-    private static string BuildIdentity()
+    private static string BuildIdentity(string? profileScope)
     {
         string userIdentity;
         try
@@ -148,6 +148,11 @@ internal sealed class SingleInstanceCoordinator : IDisposable
         }
 
         var sessionIdentity = $"{userIdentity}|{Process.GetCurrentProcess().SessionId}";
+        if (profileScope is not null)
+        {
+            var scope = Path.TrimEndingDirectorySeparator(Path.GetFullPath(profileScope)).ToUpperInvariant();
+            sessionIdentity += "|profile:" + scope;
+        }
         return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(sessionIdentity)))[..24];
     }
 

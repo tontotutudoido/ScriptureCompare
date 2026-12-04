@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-04",
+  "root": "D:\\圣经投影",
+  "bytes": 1073338912,
+  "gib": 1.0,
+  "directories": {
+    "release": 625057231,
+    "tools": 290759961,
+    "local-data": 132818017,
+    ".git": 12051661,
+    "data": 4966761,
+    "src": 2705538,
+    "third-party": 2207821,
+    "(root files)": 1421785,
+    "docs": 746406,
+    "tests": 496250,
+    "installer": 107481
+  },
+  "measurement": "After generated-file cleanup; before writing this small record",
+  "generated_bytes_removed": 2520492983,
+  "artifact_checksums_verified": {
+    "ScriptureCompare-1.0.0-Setup.exe": "a312c9ece153b72b03b1ce60938113bdb6db15f0c8621d3d33a4f33378bb153e",
+    "ScriptureCompare-1.0.0-Windows-x64.zip": "7c3b9a9ea72573d6b408dcb00e0dfa4da23a31b2c6b71e7e28fbd67416f6e910"
+  },
+  "source_files_verified": 121,
+  "installer_executed": false,
+  "installed_program_overwritten": false,
+  "github_pushed": false
+}

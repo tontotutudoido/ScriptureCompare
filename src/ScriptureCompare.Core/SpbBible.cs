@@ -3,7 +3,7 @@ using System.Text;
 
 namespace ScriptureCompare.Core;
 
-public sealed class SpbBible
+public sealed class SpbBible : IBible
 {
     private readonly Dictionary<(int BookId, int Chapter), SortedDictionary<int, string>> _chapters = [];
     private readonly Dictionary<int, BookInfo> _booksById = [];

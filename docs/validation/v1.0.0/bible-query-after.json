@@ -1,0 +1,106 @@
+[
+  {
+    "name": "cmn-usfm",
+    "bookCount": 66,
+    "chapterCount": 1189,
+    "verseCount": 31021,
+    "iterations": 20000,
+    "sourceSha256": "28A26D8503E9622D96260557EB77E4751DE57F542098E4C2DF0B20E5A96FD92F",
+    "dataSha256": "16B6F182B23A74A5D7D34779563444395E2BB8A3A3C8025FB0C06332A4352138",
+    "samples": [
+      {
+        "milliseconds": 7.0175,
+        "allocatedBytes": 2400040,
+        "checksum": 1221478
+      },
+      {
+        "milliseconds": 5.687,
+        "allocatedBytes": 2400040,
+        "checksum": 1221478
+      },
+      {
+        "milliseconds": 6.7004,
+        "allocatedBytes": 2400040,
+        "checksum": 1221478
+      }
+    ]
+  },
+  {
+    "name": "dra-usfm",
+    "bookCount": 73,
+    "chapterCount": 1334,
+    "verseCount": 35811,
+    "iterations": 20000,
+    "sourceSha256": "28147740343E44CEDE8C86CFFB91973F934DDD892A887F621F4DF816FFC86834",
+    "dataSha256": "AFD9DB0F7E1FADC97E6C4C1F29D57D3A5FBE6F934EB7B13C2E395D3383D52F5C",
+    "samples": [
+      {
+        "milliseconds": 6.8878,
+        "allocatedBytes": 2400040,
+        "checksum": 47695906
+      },
+      {
+        "milliseconds": 8.2511,
+        "allocatedBytes": 2402600,
+        "checksum": 47695906
+      },
+      {
+        "milliseconds": 22.237,
+        "allocatedBytes": 2400040,
+        "checksum": 47695906
+      }
+    ]
+  },
+  {
+    "name": "dra-vpl",
+    "bookCount": 73,
+    "chapterCount": 1334,
+    "verseCount": 35811,
+    "iterations": 20000,
+    "sourceSha256": "4B7DDCAEC6BCF1D973D483A14E6495657DABA94056B3A9678D0002315E7E57DD",
+    "dataSha256": "78D182ADC36BAD4DE044EA6B2C2D9AA141D29C8B6FACD5559DAD39607EF60F4D",
+    "samples": [
+      {
+        "milliseconds": 6.5385,
+        "allocatedBytes": 2400040,
+        "checksum": 47695906
+      },
+      {
+        "milliseconds": 5.8079,
+        "allocatedBytes": 2400040,
+        "checksum": 47695906
+      },
+      {
+        "milliseconds": 5.7525,
+        "allocatedBytes": 2400040,
+        "checksum": 47695906
+      }
+    ]
+  },
+  {
+    "name": "dra-usfx",
+    "bookCount": 73,
+    "chapterCount": 1334,
+    "verseCount": 35811,
+    "iterations": 20000,
+    "sourceSha256": "3B0D0553235595BF2C12DA76B42ADF760E679F7C1AF54D177785E97D3111E147",
+    "dataSha256": "AFD9DB0F7E1FADC97E6C4C1F29D57D3A5FBE6F934EB7B13C2E395D3383D52F5C",
+    "samples": [
+      {
+        "milliseconds": 6.893,
+        "allocatedBytes": 2400040,
+        "checksum": 47695906
+      },
+      {
+        "milliseconds": 7.5135,
+        "allocatedBytes": 2400040,
+        "checksum": 47695906
+      },
+      {
+        "milliseconds": 6.7575,
+        "allocatedBytes": 2400040,
+        "checksum": 47695906
+      }
+    ]
+  }
+]

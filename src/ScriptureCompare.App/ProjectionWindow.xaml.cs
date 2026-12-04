@@ -48,6 +48,7 @@ public partial class ProjectionWindow : Window
         InitializeComponent();
         _controller = controller;
         _singleScreen = singleScreen;
+        RefreshInterfaceLanguage();
         if (!singleScreen)
         {
             Owner = controller;
@@ -75,6 +76,23 @@ public partial class ProjectionWindow : Window
     public PageDisplayMode CurrentMode => _livePages.Count == 0
         ? PageDisplayMode.Paginated
         : EffectiveMode(_livePages[_bigPageIndex].Source);
+
+    internal void RefreshInterfaceLanguage()
+    {
+        UiText.ApplyDirection(this);
+        // Refresh operator labels without rebuilding or mirroring the live
+        // content, moving its scroll position, or notifying the controller.
+        RootGrid.FlowDirection = FlowDirection.LeftToRight;
+        ProjectionSurface.FlowDirection = FlowDirection.LeftToRight;
+        Title = UiText.T("圣经投影");
+        ReturnButton.Content = UiText.T("返回控制台");
+        BlackoutHint.Text = UiText.T("已黑屏 · 右键可恢复");
+        UiText.ApplyDirection(ReturnButton);
+        UiText.ApplyDirection(BlackoutHint);
+        UiText.ApplyDirection(PageIndicator);
+        if (_bigPageIndex >= 0 && _bigPageIndex < _livePages.Count)
+            UpdatePageIndicator(_livePages[_bigPageIndex]);
+    }
 
     public void ShowOnTargetScreen()
     {
@@ -256,8 +274,9 @@ public partial class ProjectionWindow : Window
                 ScriptureLayoutEngine.MaximumScrollOffset(scrollLyrics, scrollLyricsHeight));
         }
 
+        foreach (var block in source.Passages) block.Capture(_controller.Bible);
         var rows = source.Passages
-            .Select((block, index) => new PassageRow(block, _controller.Bible.Resolve(block), index + 1))
+            .Select((block, index) => new PassageRow(block, block.Resolve(_controller.Bible), index + 1))
             .ToArray();
         var scrollDocument = ScriptureLayoutEngine.BuildScrollPage(rows, _logicalSize, source.FontAdjustment);
         var scrollContentHeight = ScriptureLayoutEngine.MeasureVisualHeight(scrollDocument);
@@ -570,21 +589,21 @@ public partial class ProjectionWindow : Window
             var percent = maximum <= 0 ? 100 : (int)Math.Round(position / maximum * 100);
             if (page.Source.ContentType == PageContentType.HymnImage)
             {
-                var mode = page.Source.ImageViewMode == ImageViewMode.FitHeight ? "适合高度" : "适合宽度";
+                var mode = page.Source.ImageViewMode == ImageViewMode.FitHeight ? UiText.T("适合高度") : UiText.T("适合宽度");
                 PageIndicator.Text = maximum <= 0
-                    ? $"歌篇 · {mode} {page.Source.ImageZoom:P0}"
-                    : $"歌篇 · {mode} {page.Source.ImageZoom:P0} · 滚动 {percent}%";
+                    ? UiText.F("歌篇 · {0} {1:P0}", mode, page.Source.ImageZoom)
+                    : UiText.F("歌篇 · {0} {1:P0} · 滚动 {2}%", mode, page.Source.ImageZoom, percent);
             }
             else
             {
-                PageIndicator.Text = $"大页 {_bigPageIndex + 1}/{_livePages.Count} · 滚动 {percent}%";
+                PageIndicator.Text = UiText.F("大页 {0}/{1} · 滚动 {2}%", _bigPageIndex + 1, _livePages.Count, percent);
             }
         }
         else
         {
             PageIndicator.Text = page.Source.ContentType == PageContentType.Lyrics && page.Source.LyricsSelectionEnabled
-                ? $"大页 {_bigPageIndex + 1}/{_livePages.Count} · 已选 {page.Source.LyricsSelectedIndices.Count} 行 · 小页 {CurrentSmallPage(page) + 1}/{page.Paginated.Count}"
-                : $"大页 {_bigPageIndex + 1}/{_livePages.Count} · 小页 {CurrentSmallPage(page) + 1}/{page.Paginated.Count}";
+                ? UiText.F("大页 {0}/{1} · 已选 {2} 行 · 小页 {3}/{4}", _bigPageIndex + 1, _livePages.Count, page.Source.LyricsSelectedIndices.Count, CurrentSmallPage(page) + 1, page.Paginated.Count)
+                : UiText.F("大页 {0}/{1} · 小页 {2}/{3}", _bigPageIndex + 1, _livePages.Count, CurrentSmallPage(page) + 1, page.Paginated.Count);
         }
     }
 
@@ -665,7 +684,7 @@ public partial class ProjectionWindow : Window
     private ContextMenu BuildPassageMenu(PassageRow row)
     {
         var menu = new ContextMenu { FontSize = 17 };
-        menu.Items.Add(new MenuItem { Header = $"当前经文：{row.Reference}", IsEnabled = false, FontWeight = FontWeights.Bold });
+        menu.Items.Add(new MenuItem { Header = UiText.F("当前经文：{0}", row.Reference), IsEnabled = false, FontWeight = FontWeights.Bold });
         menu.Items.Add(new Separator());
         menu.Items.Add(BuildReferencePickerMenu("修改这条经文", block => _controller.ReplacePassage(row.Block.Id, block), row.Block));
         menu.Items.Add(BuildReferencePickerMenu("在这条经文上方添加", block => AddRelative(row.Block, block, before: true)));
@@ -702,6 +721,12 @@ public partial class ProjectionWindow : Window
     {
         Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(() =>
         {
+            if (_controller.Bible.Books.Count == 0)
+            {
+                MessageBox.Show(this, UiText.T("请返回控制台，通过“导入 → 圣经译本”添加译本。"), UiText.T("尚未导入译本"),
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
             var picker = new SingleScreenPassagePickerWindow(_controller.Bible, existing) { Owner = this };
             if (picker.ShowDialog() == true && picker.Result is PassageBlock result)
             {
@@ -712,7 +737,7 @@ public partial class ProjectionWindow : Window
 
     private static MenuItem MenuNode(string header) => new()
     {
-        Header = header,
+        Header = UiText.T(header),
         MinHeight = 40,
         Padding = new Thickness(12, 6, 18, 6)
     };
@@ -737,8 +762,8 @@ public partial class ProjectionWindow : Window
 
     private void DeletePassage(PassageBlock target)
     {
-        var reference = _controller.Bible.Resolve(target).Reference;
-        if (MessageBox.Show(this, $"确定删除“{reference}”吗？", "删除经文", MessageBoxButton.OKCancel, MessageBoxImage.Question) == MessageBoxResult.OK)
+        var reference = target.Resolve(_controller.Bible).Reference;
+        if (MessageBox.Show(this, UiText.F("确定删除“{0}”吗？", reference), UiText.T("删除经文"), MessageBoxButton.OKCancel, MessageBoxImage.Question) == MessageBoxResult.OK)
         {
             _controller.RemovePassage(target.Id);
         }
@@ -791,7 +816,7 @@ public partial class ProjectionWindow : Window
     private void ClearAllPassages()
     {
         var sourcePage = CurrentSourcePage();
-        if (MessageBox.Show(this, "确定清空当前大页中的全部经文吗？", "清空本页经文", MessageBoxButton.OKCancel, MessageBoxImage.Warning) == MessageBoxResult.OK)
+        if (MessageBox.Show(this, UiText.T("确定清空当前大页中的全部经文吗？"), UiText.T("清空本页经文"), MessageBoxButton.OKCancel, MessageBoxImage.Warning) == MessageBoxResult.OK)
         {
             _controller.ClearPagePassages(sourcePage.Id);
         }
@@ -834,6 +859,7 @@ public partial class ProjectionWindow : Window
     private void PrepareMenu(ContextMenu menu)
     {
         UiScaleService.Apply(menu, UiScaleService.CurrentKey);
+        UiText.ApplyDirection(menu);
         Cursor = Cursors.Arrow;
     }
 

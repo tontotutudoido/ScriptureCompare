@@ -1,23 +1,22 @@
+using System.ComponentModel;
 using System.Linq;
 using System.Windows.Media;
 using ScriptureCompare.Core;
 
 namespace ScriptureCompare.App;
 
-public sealed class ProjectionPageRow
+public sealed class ProjectionPageRow : INotifyPropertyChanged
 {
-    public ProjectionPageRow(ProjectionPage page, int number, SpbBible bible, bool isLive)
+    private readonly string _scriptureReferences;
+
+    public ProjectionPageRow(ProjectionPage page, int number, IBible bible, bool isLive)
     {
         Page = page;
         Number = number;
-        Summary = page.ContentType == PageContentType.Lyrics
-            ? $"{page.Title} · {page.Lyrics.Count}句"
-            : page.ContentType == PageContentType.HymnImage
-                ? $"{page.Title} · {(page.ImageViewMode == ImageViewMode.FitHeight ? "适合高度" : "适合宽度")} · {page.ImageZoom:P0}"
-            : page.Passages.Count == 0
-                ? "空白页"
-                : string.Join("；", page.Passages.Take(2).Select(block => bible.Resolve(block).Reference)) +
-                  (page.Passages.Count > 2 ? $" 等{page.Passages.Count}处" : string.Empty);
+        _scriptureReferences = page.ContentType == PageContentType.Scripture
+            ? string.Join("；", page.Passages.Take(2).Select(block => block.Resolve(bible).Reference))
+            : string.Empty;
+        Summary = CreateSummary();
         IsLive = isLive;
     }
 
@@ -25,16 +24,36 @@ public sealed class ProjectionPageRow
 
     public int Number { get; }
 
-    public string Title => $"第 {Number} 页";
+    public string Title => UiText.F("第 {0} 页", Number);
 
-    public string Summary { get; }
+    public string Summary { get; private set; }
 
-    public string ContentLabel => Page.ContentType == PageContentType.Lyrics ? "歌词"
-        : Page.ContentType == PageContentType.HymnImage ? "歌篇" : string.Empty;
+    public event PropertyChangedEventHandler? PropertyChanged;
 
-    public string PaginatedLabel => Page.ContentType == PageContentType.HymnImage ? "适高" : "分页";
+    public void RefreshLanguage()
+    {
+        // Keep the row, source references and page objects in place so language
+        // changes cannot disturb list selection or resolve a different Bible.
+        Summary = CreateSummary();
+        foreach (var property in new[] { nameof(Title), nameof(Summary), nameof(ContentLabel),
+                     nameof(PaginatedLabel), nameof(ScrollLabel), nameof(LiveLabel) })
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property));
+    }
 
-    public string ScrollLabel => Page.ContentType == PageContentType.HymnImage ? "适宽" : "滚动";
+    private string CreateSummary() => Page.ContentType == PageContentType.Lyrics
+        ? UiText.F("{0} · {1}句", Page.Title, Page.Lyrics.Count)
+        : Page.ContentType == PageContentType.HymnImage
+            ? $"{Page.Title} · {(Page.ImageViewMode == ImageViewMode.FitHeight ? UiText.T("适合高度") : UiText.T("适合宽度"))} · {Page.ImageZoom:P0}"
+        : Page.Passages.Count == 0
+            ? UiText.T("空白页")
+            : _scriptureReferences + (Page.Passages.Count > 2 ? UiText.F(" 等{0}处", Page.Passages.Count) : string.Empty);
+
+    public string ContentLabel => Page.ContentType == PageContentType.Lyrics ? UiText.T("歌词")
+        : Page.ContentType == PageContentType.HymnImage ? UiText.T("歌篇") : string.Empty;
+
+    public string PaginatedLabel => Page.ContentType == PageContentType.HymnImage ? UiText.T("适高") : UiText.T("分页");
+
+    public string ScrollLabel => Page.ContentType == PageContentType.HymnImage ? UiText.T("适宽") : UiText.T("滚动");
 
     public System.Windows.Visibility ModeSwitchVisibility => Page.ContentType == PageContentType.HymnImage ||
         (Page.ContentType == PageContentType.Lyrics && Page.LyricsSelectionEnabled)
@@ -59,5 +78,5 @@ public sealed class ProjectionPageRow
 
     public bool IsLive { get; }
 
-    public string LiveLabel => IsLive ? "● 二屏正在显示" : string.Empty;
+    public string LiveLabel => IsLive ? UiText.T("● 二屏正在显示") : string.Empty;
 }

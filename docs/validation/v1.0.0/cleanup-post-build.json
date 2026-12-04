@@ -1,0 +1,47 @@
+{
+  "root": "D:\\圣经投影",
+  "applied": true,
+  "bytes": 485254347,
+  "targets": [
+    {
+      "path": "src\\ScriptureCompare.App\\bin",
+      "bytes": 177216718
+    },
+    {
+      "path": "src\\ScriptureCompare.App\\obj",
+      "bytes": 2864133
+    },
+    {
+      "path": "src\\ScriptureCompare.Core\\bin",
+      "bytes": 325256
+    },
+    {
+      "path": "src\\ScriptureCompare.Core\\obj",
+      "bytes": 612251
+    },
+    {
+      "path": "tests\\ScriptureCompare.App.Tests\\bin",
+      "bytes": 177647847
+    },
+    {
+      "path": "tests\\ScriptureCompare.App.Tests\\obj",
+      "bytes": 709088
+    },
+    {
+      "path": "tests\\ScriptureCompare.Core.Tests\\bin",
+      "bytes": 49734686
+    },
+    {
+      "path": "tests\\ScriptureCompare.Core.Tests\\obj",
+      "bytes": 750427
+    },
+    {
+      "path": "tests\\ScriptureCompare.Entry.Tests\\bin",
+      "bytes": 74921289
+    },
+    {
+      "path": "tests\\ScriptureCompare.Entry.Tests\\obj",
+      "bytes": 472652
+    }
+  ]
+}

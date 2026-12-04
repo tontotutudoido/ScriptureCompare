@@ -841,12 +841,12 @@ public sealed class DisplayPassage
             }
 
             var start = Verses[0].Number;
-            var end = Verses[^1].Number;
+            var end = Verses[^1].EndNumber;
             return start == end
                 ? $"{SourceRow.Selection.Book.Name} {SourceRow.Selection.Chapter}:{start}"
                 : $"{SourceRow.Selection.Book.Name} {SourceRow.Selection.Chapter}:{start}-{end}";
         }
     }
 
-    public string Body => string.Join(" ", Verses.Select(verse => $"{verse.Number} {verse.Text}"));
+    public string Body => string.Join(" ", Verses.Select(verse => $"{verse.Label} {verse.Text}"));
 }

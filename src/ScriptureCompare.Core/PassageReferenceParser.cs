@@ -6,10 +6,6 @@ namespace ScriptureCompare.Core;
 
 public sealed class PassageReferenceParser
 {
-    private static readonly Regex ReferencePattern = new(
-        @"(?<book>[\p{L}]+?)(?<chapter>\d+):(?<start>\d+)(?:-(?<end>\d+))?",
-        RegexOptions.Compiled | RegexOptions.CultureInvariant);
-
     private static readonly string[] ShortNames =
     [
         "创", "出", "利", "民", "申", "书", "士", "得", "撒上", "撒下", "王上", "王下", "代上", "代下", "拉", "尼", "斯", "伯",
@@ -18,20 +14,32 @@ public sealed class PassageReferenceParser
         "来", "雅", "彼前", "彼后", "约一", "约二", "约三", "犹", "启"
     ];
 
-    private readonly SpbBible _bible;
+    private readonly IBible _bible;
     private readonly Dictionary<string, BookInfo> _books;
+    private readonly HashSet<string> _ambiguousBooks = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Regex _referencePattern;
 
-    public PassageReferenceParser(SpbBible bible)
+    public PassageReferenceParser(IBible bible)
     {
         _bible = bible;
         _books = new Dictionary<string, BookInfo>(StringComparer.OrdinalIgnoreCase);
         foreach (var book in bible.Books)
         {
-            _books[book.Name] = book;
-            _books[ShortNames[book.Id - 1]] = book;
+            AddAlias(book.Name, book);
+            AddAlias(book.Code, book);
+            if (book.Id is >= 1 and <= 66)
+            {
+                AddAlias(ShortNames[book.Id - 1], book);
+                AddAlias(BibleBookCatalog.GetCode(book.Id), book);
+            }
         }
 
         AddCommonAliases();
+        // Match the actual source's book names, including spaces, accents and
+        // leading digits (e.g. "1 Corinthians 13:4"), plus Chinese aliases.
+        var names = _books.Keys.OrderByDescending(name => name.Length).Select(Regex.Escape);
+        _referencePattern = new Regex($@"(?<book>{(_books.Count == 0 ? "(?!)" : string.Join("|", names))})\s*(?<chapter>\d+):(?<start>\d+)(?:-(?<end>\d+))?",
+            RegexOptions.Compiled | RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
     }
 
     public bool TryParseMany(string input, out IReadOnlyList<PassageBlock> passages, out string error)
@@ -47,7 +55,7 @@ public sealed class PassageReferenceParser
 
         var results = new List<PassageBlock>();
         var cursor = 0;
-        foreach (Match match in ReferencePattern.Matches(normalized))
+        foreach (Match match in _referencePattern.Matches(normalized))
         {
             if (!IsSeparator(normalized[cursor..match.Index]))
             {
@@ -56,6 +64,11 @@ public sealed class PassageReferenceParser
             }
 
             var bookText = match.Groups["book"].Value;
+            if (_ambiguousBooks.Contains(bookText))
+            {
+                error = $"书卷名称“{bookText}”有歧义，当前译本中不止一卷使用此名称或简称。请改用唯一的书卷代码，或通过选经菜单选择。";
+                return false;
+            }
             if (!_books.TryGetValue(bookText, out var book))
             {
                 error = $"无法识别书卷：{bookText}";
@@ -119,7 +132,24 @@ public sealed class PassageReferenceParser
         AddAlias("诗篇", 19);
     }
 
-    private void AddAlias(string alias, int bookId) => _books[alias] = _bible.GetBook(bookId);
+    private void AddAlias(string alias, int bookId)
+    {
+        var book = _bible.Books.FirstOrDefault(item => item.Id == bookId);
+        if (book is not null)
+        {
+            AddAlias(alias, book);
+        }
+    }
+
+    private void AddAlias(string? alias, BookInfo book)
+    {
+        if (string.IsNullOrWhiteSpace(alias)) return;
+        var name = alias.Trim();
+        if (_books.TryGetValue(name, out var existing) && existing.Id != book.Id)
+            _ambiguousBooks.Add(name);
+        else
+            _books[name] = book;
+    }
 
     private static string Normalize(string input)
     {

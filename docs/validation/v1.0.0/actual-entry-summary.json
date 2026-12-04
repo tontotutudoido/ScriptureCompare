@@ -1,0 +1,60 @@
+{
+  "executable": "D:\\\u5723\u7ECF\u6295\u5F71\\obj\\installer-verification\\ef8b8dd087a490fb71924d55\\ScriptureCompare.exe",
+  "mode": "full",
+  "cases": [
+    {
+      "language": "en",
+      "format": "USFM",
+      "source": "D:\\\u5723\u7ECF\u6295\u5F71\\cmn-cu89s_usfm.zip",
+      "executable": "D:\\\u5723\u7ECF\u6295\u5F71\\obj\\installer-verification\\ef8b8dd087a490fb71924d55\\ScriptureCompare.exe",
+      "profile": "D:\\\u5723\u7ECF\u6295\u5F71\\obj\\entry-tests\\runs\\52dff50ccb49473a803d0699aa9b0461\\en-USFM",
+      "title": "Bible Projection \u2014 QA en USFM 4a50210c",
+      "startupSeconds": 3.0694921,
+      "exitCode": 0,
+      "actualMainWindowVerified": true,
+      "savedLanguageVerified": true,
+      "mainActionsVisible": true,
+      "windowSettingsPersisted": true
+    },
+    {
+      "language": "ar",
+      "format": "USFM",
+      "source": "D:\\\u5723\u7ECF\u6295\u5F71\\local-data\\bibles\\engDRA_usfm.zip",
+      "executable": "D:\\\u5723\u7ECF\u6295\u5F71\\obj\\installer-verification\\ef8b8dd087a490fb71924d55\\ScriptureCompare.exe",
+      "profile": "D:\\\u5723\u7ECF\u6295\u5F71\\obj\\entry-tests\\runs\\52dff50ccb49473a803d0699aa9b0461\\ar-USFM",
+      "title": "\u0639\u0631\u0636 \u0627\u0644\u0643\u062A\u0627\u0628 \u0627\u0644\u0645\u0642\u062F\u0633 \u2014 QA ar USFM 89c9c650",
+      "startupSeconds": 10.1114004,
+      "exitCode": 0,
+      "actualMainWindowVerified": true,
+      "savedLanguageVerified": true,
+      "mainActionsVisible": true,
+      "windowSettingsPersisted": true
+    },
+    {
+      "language": "en",
+      "format": "SWORD",
+      "source": "D:\\\u5723\u7ECF\u6295\u5F71\\local-data\\bibles\\engDRA1899eb.zip",
+      "executable": "D:\\\u5723\u7ECF\u6295\u5F71\\obj\\installer-verification\\ef8b8dd087a490fb71924d55\\ScriptureCompare.exe",
+      "profile": "D:\\\u5723\u7ECF\u6295\u5F71\\obj\\entry-tests\\runs\\52dff50ccb49473a803d0699aa9b0461\\en-SWORD",
+      "title": "Bible Projection \u2014 QA en SWORD a4b60ea0",
+      "startupSeconds": 6.2397496,
+      "exitCode": 0,
+      "actualMainWindowVerified": true,
+      "savedLanguageVerified": true,
+      "mainActionsVisible": true,
+      "windowSettingsPersisted": true
+    }
+  ],
+  "regularApplicationDataUnchanged": true,
+  "regularHymnDataUnchanged": true,
+  "installerExecuted": false,
+  "installedOrUninstalled": false,
+  "projectionStarted": false,
+  "notVerified": [
+    "Installer execution and uninstallation",
+    "Installed shortcuts and registry entries",
+    "Interactive first-import and file chooser",
+    "Dual-screen projection",
+    "Clean Windows without developer tools"
+  ]
+}

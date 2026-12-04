@@ -1,0 +1,30 @@
+{
+  "release": "2026-11-03-17",
+  "url": "https://src.thehellings.com/greg/mingw-sword-build/releases/download/2026-11-03-17/sword-ucrt.tar.xz",
+  "archive_sha256": "2efee88fba6703dfaa8f0576865cc9de6ec164126a0afb09edb009f498a6b13e",
+  "dll_sha256": {
+    "icudt78.dll": "82fc34bddc0b1f33f634ea47b71f8b717eb4d633ce897dc2d0367e8f9bc1e178",
+    "icuin78.dll": "e3749d56348d83a09dbf76dde24a260fbe2dcb9842f623fa2fee8dc279bad77a",
+    "icuuc78.dll": "476255713fce2b13ffe3940af57ed5216ca9151df19793ae7f02515e8f46b30b",
+    "libbrotlicommon.dll": "961dccfb2bf3143a23ce175cdbd53838e362c1a60a372f943fc25cfcb94e3956",
+    "libbrotlidec.dll": "1fc64246b8d3179ccc64dc381364d3f6eaed3accb047f0c1b8a62fc973fd4b6e",
+    "libbz2-1.dll": "9e301b5fa9597ad3621eaed44d2f018e1f461185f11e683b97732a05609b4a17",
+    "libcrypto-3-x64.dll": "4baed57a5d7aab6ffae7ff8c54a92859666b4bc4ec1b9092965403904c133c13",
+    "libcurl-4.dll": "979c6983eb76e5502975e83f194ec3951c75725aba181c232109a797c34d139f",
+    "libgcc_s_seh-1.dll": "b069d4e4368201c89a18c3fc1d54920e76b7027fcabf747af70aeffe1aebc2fd",
+    "libiconv-2.dll": "d9a3094a8310614e468963d59ecb016902a7be0e43482ec152015998489d3d26",
+    "libidn2-0.dll": "ccd1857048cc618360c1491dceaeba82f7e336c75ff530e0a2d1336520a5156a",
+    "liblzma-5.dll": "780fc97873bf0c8b332a1f3f06c48384ebf886017804bb9ea49c062177bfc960",
+    "libmcfgthread-2.dll": "2b8f36577a88559dd6b9dd250ee6526b9060abb839d384633e20d019da930b8f",
+    "libnghttp2-14.dll": "216b78f76b18115449aba58c4f0669aec90281d627ff892dfad17c9f2d354f81",
+    "libnghttp3.dll": "af6e766c85558134ed90b0ff538c0ccd8b53cbce1d475ce93797fe91e16ff0c5",
+    "libngtcp2.dll": "50dab382ec17d91876d7fb3eb237cb2ba0141fa0a0e67317d94093b9d062bbfe",
+    "libngtcp2_crypto_ossl.dll": "9bf6e4a40ac0381141735f404376a161e6b23b5ba3e15011b8edc4a0ed0052e7",
+    "libssh2-1.dll": "dd20183b77cdf570565280d4da3b07796c35fe26c8460c7af7cbf48728a59841",
+    "libssl-3-x64.dll": "5e21940d6dbc842c1da7b3ed628fdbd23378e7a1afbaf78c42b8e02fbc0a023b",
+    "libstdc++-6.dll": "ef83d9b73f0c21a5f8af373c60f180add66f571571ac83b496095c8d3337ae3d",
+    "libsword-1-9-0.dll": "3722d927f38071f1abb79532e2426ae452fd97cd3a0808ae1f414ff2e921350f",
+    "libunistring-5.dll": "528deebb22652cb25778e06e512eccef3d986d7d114d71c727bb96b44d4ff45f",
+    "libzstd.dll": "ccde2d4764b226b480290f8720931ec7b044d633dad6ba413eee75e8e9b0dc02"
+  }
+}

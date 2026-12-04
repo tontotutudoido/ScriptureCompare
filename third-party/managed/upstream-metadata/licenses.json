@@ -1,0 +1,106 @@
+[
+  {
+    "component": "CSharp-WinRT",
+    "repository": "https://github.com/microsoft/CsWinRT",
+    "commit": "55da400ceaad30fc59385221b8ce43c4ea7b740d",
+    "source_url": "https://raw.githubusercontent.com/microsoft/CsWinRT/55da400ceaad30fc59385221b8ce43c4ea7b740d/LICENSE",
+    "file": "licenses/CSharp-WinRT/LICENSE.txt",
+    "sha256": "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b"
+  },
+  {
+    "component": "CaseExtensions",
+    "repository": "https://github.com/vad3x/case-extensions",
+    "commit": "e95c3ca20146d9096f6c850cd01d379091f38786",
+    "source_url": "https://raw.githubusercontent.com/vad3x/case-extensions/e95c3ca20146d9096f6c850cd01d379091f38786/LICENSE",
+    "file": "licenses/CaseExtensions/LICENSE.txt",
+    "sha256": "06028b08dd52f9cc23426cc141838fe08afac8d24f4c4258513c42bae65270be"
+  },
+  {
+    "component": "Markdig.Signed",
+    "repository": "https://github.com/xoofx/markdig",
+    "commit": "1a1bbecc467a800dd6b39e68825df50309f6065c",
+    "source_url": "https://raw.githubusercontent.com/xoofx/markdig/1a1bbecc467a800dd6b39e68825df50309f6065c/license.txt",
+    "file": "licenses/Markdig.Signed/LICENSE.txt",
+    "sha256": "ae543293657b6782e3d4a76257dc4157210ce88a352ef8392065d3f04dcd88d1"
+  },
+  {
+    "component": "Microsoft-System-10",
+    "repository": "https://github.com/dotnet/dotnet",
+    "commit": "c2435c3e0f46de784341ac3ed62863ce77e117b4",
+    "source_url": "https://raw.githubusercontent.com/dotnet/dotnet/c2435c3e0f46de784341ac3ed62863ce77e117b4/src/runtime/LICENSE.TXT",
+    "file": "licenses/Microsoft-System-10/LICENSE.txt",
+    "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310"
+  },
+  {
+    "component": "Mono.Unix",
+    "repository": "https://github.com/mono/mono.posix",
+    "commit": "58686c26e7f5b6234a87ccd05ca0448015933564",
+    "source_url": "https://raw.githubusercontent.com/mono/mono.posix/58686c26e7f5b6234a87ccd05ca0448015933564/LICENSE",
+    "file": "licenses/Mono.Unix/LICENSE.txt",
+    "sha256": "7059ffc1a74528b3d0b1e11ebd9d5cebcf9b3ce8f4ae3491002f60f8ae5bef3a"
+  },
+  {
+    "component": "Nito.AsyncEx",
+    "repository": "https://github.com/StephenCleary/AsyncEx",
+    "commit": "0361015459938f2eb8f3c1ad1021d19ee01c93a4",
+    "source_url": "https://raw.githubusercontent.com/StephenCleary/AsyncEx/0361015459938f2eb8f3c1ad1021d19ee01c93a4/LICENSE",
+    "file": "licenses/Nito.AsyncEx/LICENSE.txt",
+    "sha256": "d2dbd34ed3c7cb4ce75f998b46b9c490a817c489b7c606fde16cfabd02543c01"
+  },
+  {
+    "component": "Nito.Cancellation",
+    "repository": "https://github.com/StephenCleary/Cancellation",
+    "commit": "3f41c18da9f9bd71a17de6329aaea2bf7388d0d7",
+    "source_url": "https://raw.githubusercontent.com/StephenCleary/Cancellation/3f41c18da9f9bd71a17de6329aaea2bf7388d0d7/LICENSE",
+    "file": "licenses/Nito.Cancellation/LICENSE.txt",
+    "sha256": "77e1e288c2f378ad62efb54f2567eb7aa2a4f4c91af342bb869c2ea09037d638"
+  },
+  {
+    "component": "Nito.Collections.Deque",
+    "repository": "https://github.com/StephenCleary/Deque",
+    "commit": "fb12d9918339a9affd11f6d5f82a29bb7e26c4a0",
+    "source_url": "https://raw.githubusercontent.com/StephenCleary/Deque/fb12d9918339a9affd11f6d5f82a29bb7e26c4a0/LICENSE",
+    "file": "licenses/Nito.Collections.Deque/LICENSE.txt",
+    "sha256": "77e1e288c2f378ad62efb54f2567eb7aa2a4f4c91af342bb869c2ea09037d638"
+  },
+  {
+    "component": "Nito.Disposables",
+    "repository": "https://github.com/StephenCleary/Disposables",
+    "commit": "421e8c3af9e9baf1c885671887671971aa2d7a29",
+    "source_url": "https://raw.githubusercontent.com/StephenCleary/Disposables/421e8c3af9e9baf1c885671887671971aa2d7a29/LICENSE",
+    "file": "licenses/Nito.Disposables/LICENSE.txt",
+    "sha256": "e0a3659f911080603af1a8c4ce974758954f501474c6168add6dbd4106585901"
+  },
+  {
+    "component": "PCRE.NET",
+    "repository": "https://github.com/ltrzesniewski/pcre-net",
+    "commit": "09639d45d4c03a8269fa2cde6edc7a7383bbc18c",
+    "source_url": "https://raw.githubusercontent.com/ltrzesniewski/pcre-net/09639d45d4c03a8269fa2cde6edc7a7383bbc18c/LICENCE.md",
+    "file": "licenses/PCRE.NET/LICENSE.txt",
+    "sha256": "3157582eed57cb05a1e4b46d56d7abca32f1c7e65709981aa21dc7bd44aa32f4"
+  },
+  {
+    "component": "SIL.Core-and-SIL.Scripture",
+    "repository": "https://github.com/sillsdev/libpalaso",
+    "commit": "a76d787283281d7806ed06c0ca6a048b77ad22cb",
+    "source_url": "https://raw.githubusercontent.com/sillsdev/libpalaso/a76d787283281d7806ed06c0ca6a048b77ad22cb/LICENSE",
+    "file": "licenses/SIL.Core-and-SIL.Scripture/LICENSE.txt",
+    "sha256": "b1f6bf8b2490437784c3c29b7e6f9997fd05e6a3dfd87353b65b47e1f18ff2fc"
+  },
+  {
+    "component": "SIL.Machine",
+    "repository": "https://github.com/sillsdev/machine",
+    "commit": "74ee09bf8521a6e0765949ea8ba7c4ec74236602",
+    "source_url": "https://raw.githubusercontent.com/sillsdev/machine/74ee09bf8521a6e0765949ea8ba7c4ec74236602/LICENSE",
+    "file": "licenses/SIL.Machine/LICENSE.txt",
+    "sha256": "bd4d45281d9b6463d413fbff5e8dadcf0835b8f7b661c3e170f41e975fc0b0bc"
+  },
+  {
+    "component": "Sandwych.QuickGraph.Core",
+    "repository": "https://github.com/oldrev/Sandwych.QuickGraph",
+    "commit": "46fc1f64f09f9906e48729469c5dc22596066b01",
+    "source_url": "https://raw.githubusercontent.com/oldrev/Sandwych.QuickGraph/46fc1f64f09f9906e48729469c5dc22596066b01/LICENSE.md",
+    "file": "licenses/Sandwych.QuickGraph.Core/LICENSE.txt",
+    "sha256": "d3e64b2ceb2c2d626295484c930b687f39a8bf399297ff327d6e6cacf883334c"
+  }
+]

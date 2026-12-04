@@ -1,0 +1,35 @@
+{
+  "root": "D:\\圣经投影",
+  "applied": true,
+  "bytes": 1052330515,
+  "targets": [
+    {
+      "path": "installer\\__pycache__",
+      "bytes": 36214
+    },
+    {
+      "path": "obj",
+      "bytes": 531217116
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-build-logs",
+      "bytes": 528
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-BUILD-RESULTS.json",
+      "bytes": 863
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-INSTALL-MANIFEST.json",
+      "bytes": 160408
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-PACKAGE-VERIFICATION.json",
+      "bytes": 926
+    },
+    {
+      "path": "release\\ScriptureCompare-Installer-Payload",
+      "bytes": 520914460
+    }
+  ]
+}

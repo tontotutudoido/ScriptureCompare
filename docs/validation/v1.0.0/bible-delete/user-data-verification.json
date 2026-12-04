@@ -1,0 +1,17 @@
+{
+  "root": "C:\\Users\\Administrator\\AppData\\Local\\ScriptureCompare",
+  "baseline_files": 19,
+  "current_files": 19,
+  "earlier_baseline_all_hashes_match": false,
+  "earlier_baseline_differences": [
+    {
+      "path": "settings.json",
+      "before": "424be50827438832d4f7f4e36b8e368ab8bfcbc8d99f0a1e13430aa991c2ba1e",
+      "after": "2a94e8682bcfb53bfee4e8674ab06355fe90bb61b2636d67c83b3a2bbcc6935b",
+      "modified_local": "2026-12-04T18:57:58.109073"
+    }
+  ],
+  "unchanged_during_final_actual_entry_checks": true,
+  "baseline": "local-data/live-language-user-data-baseline.json",
+  "note": "Earlier baseline comparison and final entry before/after comparison have distinct scopes. settings.json differs at a time preceding the current final build; it was retained without reset or attribution."
+}

@@ -1,0 +1,172 @@
+Third-party managed/runtime component notices
+=============================================
+
+Versions below are the packages whose bytes were matched to the published Windows x64 files.
+This inventory records upstream notices and does not select or interpret the main application's license.
+Native SWORD components have their own notices in tools/sword.
+
+CaseExtensions 1.1.0
+  License: MIT
+  Authors: Vadim Orekhov
+  Copyright: Vadim Orekhov
+  Package: https://www.nuget.org/packages/CaseExtensions/1.1.0
+  Notices: licenses/CaseExtensions/LICENSE.txt
+
+Markdig.Signed 0.37.0
+  License: BSD-2-Clause
+  Authors: Alexandre Mutel
+  Copyright: Alexandre Mutel
+  Package: https://www.nuget.org/packages/Markdig.Signed/0.37.0
+  Notices: licenses/Markdig.Signed/LICENSE.txt
+
+Microsoft.NETCore.App.Runtime.win-x64 8.0.29
+  License: MIT
+  Authors: Microsoft
+  Copyright: © Microsoft Corporation. All rights reserved.
+  Package: https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/8.0.29
+  Notices: licenses/Microsoft.NETCore.App.Runtime.win-x64/LICENSE.TXT, licenses/Microsoft.NETCore.App.Runtime.win-x64/THIRD-PARTY-NOTICES.TXT
+
+Microsoft.Windows.SDK.NET.Ref 10.0.19041.56
+  License: Microsoft Windows SDK terms linked by nuspec; accompanying C#/WinRT upstream MIT notice.
+  Authors: Microsoft
+  Copyright: © Microsoft Corporation. All rights reserved.
+  Package: https://www.nuget.org/packages/Microsoft.Windows.SDK.NET.Ref/10.0.19041.56
+  Notices: licenses/CSharp-WinRT/LICENSE.txt, licenses/Windows-SDK-LICENSE.rtf
+
+Microsoft.WindowsDesktop.App.Runtime.win-x64 8.0.29
+  License: MIT
+  Authors: Microsoft
+  Copyright: © Microsoft Corporation. All rights reserved.
+  Package: https://www.nuget.org/packages/Microsoft.WindowsDesktop.App.Runtime.win-x64/8.0.29
+  Notices: licenses/Microsoft.WindowsDesktop.App.Runtime.win-x64/LICENSE
+
+Mono.Unix 7.1.0-final.1.21458.1
+  License: MIT
+  Authors: Microsoft
+  Copyright: © Microsoft Corporation. All rights reserved.
+  Package: https://www.nuget.org/packages/Mono.Unix/7.1.0-final.1.21458.1
+  Notices: licenses/Mono.Unix/LICENSE.txt
+
+Newtonsoft.Json 13.0.4
+  License: MIT
+  Authors: James Newton-King
+  Copyright: Copyright © James Newton-King 2008
+  Package: https://www.nuget.org/packages/Newtonsoft.Json/13.0.4
+  Notices: licenses/Newtonsoft.Json/LICENSE.md
+
+Nito.AsyncEx.Context 5.1.2
+  License: MIT
+  Authors: Stephen Cleary
+  Copyright: See original notices
+  Package: https://www.nuget.org/packages/Nito.AsyncEx.Context/5.1.2
+  Notices: licenses/Nito.AsyncEx/LICENSE.txt
+
+Nito.AsyncEx.Coordination 5.1.2
+  License: MIT
+  Authors: Stephen Cleary
+  Copyright: See original notices
+  Package: https://www.nuget.org/packages/Nito.AsyncEx.Coordination/5.1.2
+  Notices: licenses/Nito.AsyncEx/LICENSE.txt
+
+Nito.AsyncEx.Interop.WaitHandles 5.1.2
+  License: MIT
+  Authors: Stephen Cleary
+  Copyright: See original notices
+  Package: https://www.nuget.org/packages/Nito.AsyncEx.Interop.WaitHandles/5.1.2
+  Notices: licenses/Nito.AsyncEx/LICENSE.txt
+
+Nito.AsyncEx.Oop 5.1.2
+  License: MIT
+  Authors: Stephen Cleary
+  Copyright: See original notices
+  Package: https://www.nuget.org/packages/Nito.AsyncEx.Oop/5.1.2
+  Notices: licenses/Nito.AsyncEx/LICENSE.txt
+
+Nito.AsyncEx.Tasks 5.1.2
+  License: MIT
+  Authors: Stephen Cleary
+  Copyright: See original notices
+  Package: https://www.nuget.org/packages/Nito.AsyncEx.Tasks/5.1.2
+  Notices: licenses/Nito.AsyncEx/LICENSE.txt
+
+Nito.Cancellation 1.1.2
+  License: MIT
+  Authors: Stephen Cleary
+  Copyright: See original notices
+  Package: https://www.nuget.org/packages/Nito.Cancellation/1.1.2
+  Notices: licenses/Nito.Cancellation/LICENSE.txt
+
+Nito.Collections.Deque 1.1.1
+  License: MIT
+  Authors: Stephen Cleary
+  Copyright: See original notices
+  Package: https://www.nuget.org/packages/Nito.Collections.Deque/1.1.1
+  Notices: licenses/Nito.Collections.Deque/LICENSE.txt
+
+Nito.Disposables 2.2.1
+  License: MIT
+  Authors: Stephen Cleary
+  Copyright: See original notices
+  Package: https://www.nuget.org/packages/Nito.Disposables/2.2.1
+  Notices: licenses/Nito.Disposables/LICENSE.txt
+
+PCRE.NET 1.6.0
+  License: BSD-3-Clause
+  Authors: Lucas Trzesniewski
+  Copyright: Copyright © Lucas Trzesniewski 2014-2026
+  Package: https://www.nuget.org/packages/PCRE.NET/1.6.0
+  Notices: licenses/PCRE.NET/LICENSE.txt, licenses/PCRE.NET/SLJIT-LICENSE.txt
+
+Sandwych.QuickGraph.Core 1.0.0
+  License: MS-PL
+  Authors: Peli de Halleux, Wei Li
+  Copyright: Copyright (C) Jonathan "Peli" de Halleux
+  Package: https://www.nuget.org/packages/Sandwych.QuickGraph.Core/1.0.0
+  Notices: licenses/Sandwych.QuickGraph.Core/LICENSE.txt
+
+SIL.Core 17.0.0
+  License: MIT
+  Authors: SIL Global
+  Copyright: Copyright © 2010-2025 SIL Global
+  Package: https://www.nuget.org/packages/SIL.Core/17.0.0
+  Notices: licenses/SIL.Core-and-SIL.Scripture/LICENSE.txt
+
+SIL.Machine 3.9.6
+  License: MIT
+  Authors: SIL Global
+  Copyright: Copyright © SIL Global 2026
+  Package: https://www.nuget.org/packages/SIL.Machine/3.9.6
+  Notices: licenses/SIL.Machine/LICENSE.txt
+
+SIL.Scripture 17.0.0
+  License: MIT
+  Authors: SIL Global
+  Copyright: Copyright © 2010-2025 SIL Global
+  Package: https://www.nuget.org/packages/SIL.Scripture/17.0.0
+  Notices: licenses/SIL.Core-and-SIL.Scripture/LICENSE.txt
+
+System.Text.Encoding.CodePages 10.0.3
+  License: MIT
+  Authors: Microsoft
+  Copyright: © Microsoft Corporation. All rights reserved.
+  Package: https://www.nuget.org/packages/System.Text.Encoding.CodePages/10.0.3
+  Notices: licenses/Microsoft-System-10/LICENSE.txt, licenses/System.Text.Encoding.CodePages/THIRD-PARTY-NOTICES.TXT
+
+System.Threading.Tasks.Dataflow 10.0.3
+  License: MIT
+  Authors: Microsoft
+  Copyright: © Microsoft Corporation. All rights reserved.
+  Package: https://www.nuget.org/packages/System.Threading.Tasks.Dataflow/10.0.3
+  Notices: licenses/Microsoft-System-10/LICENSE.txt, licenses/System.Threading.Tasks.Dataflow/THIRD-PARTY-NOTICES.TXT
+
+TagLibSharp 2.3.0
+  License: LGPL-2.1-only
+  Authors: Brian Nickel, Gabriel Burt, Stephen Shaw, etc
+  Copyright: Copyright (c) 2006-2007 Brian Nickel.  Copyright (c) 2009-2020 Other contributors
+  Package: https://www.nuget.org/packages/TagLibSharp/2.3.0
+  Notices: licenses/TagLibSharp/AUTHORS, licenses/TagLibSharp/COPYING, licenses/TagLibSharp/README.md, sources/TagLibSharp-source.json
+
+TagLibSharp: the original NuGet DLL is supplied without modification as a separate DLL.
+The included library source archive preserves the upstream library and build inputs byte for byte.
+Only non-source test media and their sample README were omitted; detailed retained hashes and omissions are in sources/TagLibSharp-source.json.
+See the original LGPL-2.1 terms in licenses/TagLibSharp/COPYING and the source build instructions in README.md.

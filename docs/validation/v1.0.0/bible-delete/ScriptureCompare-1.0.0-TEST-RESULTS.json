@@ -1,0 +1,240 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-04",
+  "features": [
+    "Immediate interface-language switching",
+    "Delete imported translations without deleting original downloads or existing meeting/live content"
+  ],
+  "core_tests": "163/163",
+  "interface_checks": "80/80",
+  "installer_directory_checks": "14/14",
+  "interface_coverage": "All eight languages at 400x300 in three prepared/live contexts; deletion confirmation/cancellation, inactive/active/last translation, meeting/preview/live preservation and library layout",
+  "core_delete_coverage": "Atomic catalog commit, inactive/active/last removal, original and other files retained, partial cleanup, legacy StorageId/report cleanup, no following filesystem links",
+  "actual_extracted_entry_cases": [
+    {
+      "language": "en",
+      "format": "USFM",
+      "source": "D:\\圣经投影\\cmn-cu89s_usfm.zip",
+      "executable": "D:\\圣经投影\\obj\\installer-verification\\a312c9ece153b72b03b1ce60\\ScriptureCompare.exe",
+      "profile": "D:\\圣经投影\\obj\\entry-tests\\runs\\d52265fc256c431e84b054366c109585\\en-USFM",
+      "title": "Bible Projection — QA en USFM 10d0f8f8",
+      "startupSeconds": 2.5761719,
+      "exitCode": 0,
+      "actualMainWindowVerified": true,
+      "savedLanguageVerified": true,
+      "mainActionsVisible": true,
+      "windowSettingsPersisted": true,
+      "liveLanguageSwitchVerified": true,
+      "liveLanguageSwitches": [
+        {
+          "language": "ar",
+          "languageButtonName": "اللغة ▾",
+          "goLiveButtonName": "عرض على الشاشة الثانية",
+          "importButtonName": "استيراد ▾",
+          "bibleHeader": "الترجمة الحالية: QA en USFM 10d0f8f8",
+          "title": "عرض الكتاب المقدس — QA en USFM 10d0f8f8",
+          "processId": 14008,
+          "mainWindowHandle": 10160638,
+          "sameProcessAndWindow": true,
+          "savedImmediately": true,
+          "languageMenuDismissed": true
+        },
+        {
+          "language": "en",
+          "languageButtonName": "Language ▾",
+          "goLiveButtonName": "Present to second screen",
+          "importButtonName": "Import ▾",
+          "bibleHeader": "Current Bible: QA en USFM 10d0f8f8",
+          "title": "Bible Projection — QA en USFM 10d0f8f8",
+          "processId": 14008,
+          "mainWindowHandle": 10160638,
+          "sameProcessAndWindow": true,
+          "savedImmediately": true,
+          "languageMenuDismissed": true
+        }
+      ]
+    },
+    {
+      "language": "ar",
+      "format": "USFM",
+      "source": "D:\\圣经投影\\local-data\\bibles\\engDRA_usfm.zip",
+      "executable": "D:\\圣经投影\\obj\\installer-verification\\a312c9ece153b72b03b1ce60\\ScriptureCompare.exe",
+      "profile": "D:\\圣经投影\\obj\\entry-tests\\runs\\d52265fc256c431e84b054366c109585\\ar-USFM",
+      "title": "عرض الكتاب المقدس — QA ar USFM 22a41242",
+      "startupSeconds": 7.3085468,
+      "exitCode": 0,
+      "actualMainWindowVerified": true,
+      "savedLanguageVerified": true,
+      "mainActionsVisible": true,
+      "windowSettingsPersisted": true,
+      "liveLanguageSwitchVerified": false,
+      "liveLanguageSwitches": []
+    },
+    {
+      "language": "en",
+      "format": "SWORD",
+      "source": "D:\\圣经投影\\local-data\\bibles\\engDRA1899eb.zip",
+      "executable": "D:\\圣经投影\\obj\\installer-verification\\a312c9ece153b72b03b1ce60\\ScriptureCompare.exe",
+      "profile": "D:\\圣经投影\\obj\\entry-tests\\runs\\d52265fc256c431e84b054366c109585\\en-SWORD",
+      "title": "Bible Projection — QA en SWORD 282e9055",
+      "startupSeconds": 5.9330017,
+      "exitCode": 0,
+      "actualMainWindowVerified": true,
+      "savedLanguageVerified": true,
+      "mainActionsVisible": true,
+      "windowSettingsPersisted": true,
+      "liveLanguageSwitchVerified": false,
+      "liveLanguageSwitches": []
+    }
+  ],
+  "all_actual_entry_cases_passed": true,
+  "liveLanguageSwitchVerified": true,
+  "actual_live_language_switch": "English -> Arabic -> English in the same process and native window; actual action labels changed, popup closed and preference saved",
+  "actualBibleDeletionVerified": true,
+  "actual_bible_deletion_case": {
+    "language": "en",
+    "format": "USFM",
+    "source": "D:\\圣经投影\\cmn-cu89s_usfm.zip",
+    "executable": "D:\\圣经投影\\obj\\installer-verification\\a312c9ece153b72b03b1ce60\\ScriptureCompare.exe",
+    "profile": "D:\\圣经投影\\obj\\entry-tests\\runs\\d52265fc256c431e84b054366c109585\\en-USFM-delete-last",
+    "marker": "QA DELETE fbb2fe8b",
+    "entryId": "0f4ef26d-ed47-43b8-9705-4764db60b3a0",
+    "managedSource": "D:\\圣经投影\\obj\\entry-tests\\runs\\d52265fc256c431e84b054366c109585\\en-USFM-delete-last\\bible-library\\entries\\0f4ef26ded4743b897054764db60b3a0\\cmn-cu89s_usfm.zip",
+    "managedReport": "D:\\圣经投影\\obj\\entry-tests\\runs\\d52265fc256c431e84b054366c109585\\en-USFM-delete-last\\bible-library\\entries\\0f4ef26ded4743b897054764db60b3a0\\report.json",
+    "deletion": {
+      "processId": 5740,
+      "mainWindowHandle": 12126028,
+      "listWindowHandle": 2492886,
+      "nativeNoButtonId": "7",
+      "nativeNoButtonName": "否(N)",
+      "cancellationKeptTranslationAndFiles": true,
+      "nativeYesButtonId": "6",
+      "nativeYesButtonName": "是(Y)",
+      "lastTranslationRemoved": true,
+      "emptyCatalogRetained": true,
+      "activeEntryCleared": true,
+      "managedCopyAndReportDeleted": true,
+      "emptyActions": {
+        "quickReferenceEnabled": false,
+        "importEnabled": true,
+        "hymnLibraryEnabled": true,
+        "importButtonName": "Import ▾",
+        "hymnLibraryButtonName": "Hymn library",
+        "bibleHeader": "No Bible imported · Use Import to add one",
+        "deletedMarkerNoLongerActive": true
+      },
+      "title": "Bible Projection",
+      "mainWindowClosedNormally": true
+    },
+    "exitCode": 0,
+    "restart": {
+      "processId": 19628,
+      "mainWindowHandle": 15861538,
+      "title": "Bible Projection",
+      "actions": {
+        "quickReferenceEnabled": false,
+        "importEnabled": true,
+        "hymnLibraryEnabled": true,
+        "importButtonName": "Import ▾",
+        "hymnLibraryButtonName": "Hymn library",
+        "bibleHeader": "No Bible imported · Use Import to add one",
+        "deletedMarkerNoLongerActive": true
+      },
+      "directlyOpenedEmptyMainWindow": true,
+      "firstImportDialogShown": false,
+      "mainWindowClosedNormally": true
+    },
+    "restartExitCode": 0,
+    "actualBibleDeletionVerified": true,
+    "emptyCatalogRetained": true,
+    "sourceDownloadUnchanged": true,
+    "sourceSha256": "28A26D8503E9622D96260557EB77E4751DE57F542098E4C2DF0B20E5A96FD92F",
+    "managedCopyDeleted": true,
+    "managedReportDeleted": true,
+    "restartedWithoutFirstImportDialog": true
+  },
+  "actual_entry_scope": "Three startup cases and a separate native cancellation/deletion/empty-library-restart case; no actual live projection started",
+  "file_versions": {
+    "release\\ScriptureCompare-1.0.0-Setup.exe": "1.0.0.0",
+    "obj\\installer-verification\\a312c9ece153b72b03b1ce60\\ScriptureCompare.exe": "1.0.0.0",
+    "obj\\installer-verification\\a312c9ece153b72b03b1ce60\\ScriptureCompare.dll": "1.0.0.0"
+  },
+  "setup": {
+    "file": "ScriptureCompare-1.0.0-Setup.exe",
+    "bytes": 293683696,
+    "sha256": "a312c9ece153b72b03b1ce60938113bdb6db15f0c8621d3d33a4f33378bb153e"
+  },
+  "portable": {
+    "file": "ScriptureCompare-1.0.0-Windows-x64.zip",
+    "bytes": 331359713,
+    "sha256": "7c3b9a9ea72573d6b408dcb00e0dfa4da23a31b2c6b71e7e28fbd67416f6e910"
+  },
+  "installer_static_verification": {
+    "product": "ScriptureCompare",
+    "version": "1.0.0",
+    "setup": "D:\\圣经投影\\release\\ScriptureCompare-1.0.0-Setup.exe",
+    "setup_sha256": "a312c9ece153b72b03b1ce60938113bdb6db15f0c8621d3d33a4f33378bb153e",
+    "setup_bytes": 293683696,
+    "extract_directory": "D:\\圣经投影\\obj\\installer-verification\\a312c9ece153b72b03b1ce60",
+    "extracted_payload": "D:\\圣经投影\\obj\\installer-verification\\a312c9ece153b72b03b1ce60",
+    "payload_files_verified": 654,
+    "payload_bytes": 520937549,
+    "archive_type": "Nsis",
+    "archive_paths_checked": 659,
+    "all_payload_hashes_match": true,
+    "manifest_bytes_match": true,
+    "managed_packages_verified": 23,
+    "managed_distribution_materials_verified": 52,
+    "installer_executed": false,
+    "uninstaller_executed": false,
+    "installation_and_uninstallation_tested": false,
+    "sevenzip": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\7z.exe"
+  },
+  "portable_static_verification": {
+    "product": "ScriptureCompare",
+    "version": "1.0.0",
+    "zip": "D:\\圣经投影\\release\\ScriptureCompare-1.0.0-Windows-x64.zip",
+    "zip_bytes": 331359713,
+    "zip_sha256": "7c3b9a9ea72573d6b408dcb00e0dfa4da23a31b2c6b71e7e28fbd67416f6e910",
+    "files_verified": 655,
+    "all_crc_checks_passed": true,
+    "all_file_hashes_match": true,
+    "installer_executed": false,
+    "application_executed": false,
+    "checksum_file": "D:\\圣经投影\\release\\SHA256SUMS.txt"
+  },
+  "tests_run_separately_before_pipeline": true,
+  "pipeline_skip_tests_flag_used": true,
+  "real_user_data_verification": {
+    "root": "C:\\Users\\Administrator\\AppData\\Local\\ScriptureCompare",
+    "baseline_files": 19,
+    "current_files": 19,
+    "earlier_baseline_all_hashes_match": false,
+    "earlier_baseline_differences": [
+      {
+        "path": "settings.json",
+        "before": "424be50827438832d4f7f4e36b8e368ab8bfcbc8d99f0a1e13430aa991c2ba1e",
+        "after": "2a94e8682bcfb53bfee4e8674ab06355fe90bb61b2636d67c83b3a2bbcc6935b",
+        "modified_local": "2026-12-04T18:57:58.109073"
+      }
+    ],
+    "unchanged_during_final_actual_entry_checks": true,
+    "baseline": "local-data/live-language-user-data-baseline.json",
+    "note": "Earlier baseline comparison and final entry before/after comparison have distinct scopes. settings.json differs at a time preceding the current final build; it was retained without reset or attribution."
+  },
+  "real_hymn_data_unchanged_during_entry_checks": true,
+  "installer_executed": false,
+  "uninstaller_executed": false,
+  "installed_program_overwritten": false,
+  "github_pushed": false,
+  "not_verified": [
+    "Actual installation, upgrade and uninstallation",
+    "Installed shortcuts and registry entries",
+    "Interactive first-import and system file chooser",
+    "Clean Windows",
+    "Dual-screen live projection",
+    "Native-speaker proofreading"
+  ],
+  "evidence_directory": "docs/validation/v1.0.0/bible-delete",
+  "temporary_paths_note": "Temporary extraction/profile paths record execution-time locations; generated copies may be cleaned after evidence is archived."
+}

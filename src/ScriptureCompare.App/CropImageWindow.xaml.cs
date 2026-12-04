@@ -24,6 +24,8 @@ public partial class CropImageWindow : Window
     public CropImageWindow(ProjectionPage source)
     {
         InitializeComponent();
+        UiText.ApplyDirection(this);
+        ImageStage.FlowDirection = FlowDirection.LeftToRight;
         SourceInitialized += (_, _) =>
         {
             DialogResizeScaling.FitAndAttach(this, ContentScroll, ContentRoot, 1120, 790);
@@ -151,7 +153,7 @@ public partial class CropImageWindow : Window
             (rect.Y - _imageRect.Y) / _imageRect.Height,
             rect.Width / _imageRect.Width,
             rect.Height / _imageRect.Height);
-        SmartCropStatusText.Text = "已手动调整裁剪范围。";
+        SmartCropStatusText.Text = UiText.T("已手动调整裁剪范围。");
         RenderCrop();
         e.Handled = true;
     }
@@ -208,7 +210,7 @@ public partial class CropImageWindow : Window
     private void ResetCrop_Click(object sender, RoutedEventArgs e)
     {
         _normalizedCrop = new Rect(0, 0, 1, 1);
-        SmartCropStatusText.Text = "已恢复整张图片。";
+        SmartCropStatusText.Text = UiText.T("已恢复整张图片。");
         RenderCrop();
     }
 
@@ -240,13 +242,13 @@ public partial class CropImageWindow : Window
             {
                 _normalizedCrop = new Rect(0, 0, 1, 1);
             }
-            SmartCropStatusText.Text = suggestion.Description;
+            SmartCropStatusText.Text = UiText.T(suggestion.Description);
             RenderCrop();
         }
         catch
         {
             _normalizedCrop = new Rect(0, 0, 1, 1);
-            SmartCropStatusText.Text = "智能识别未完成，已安全保留整张图片。";
+            SmartCropStatusText.Text = UiText.T("智能识别未完成，已安全保留整张图片。");
             RenderCrop();
         }
     }
@@ -256,7 +258,7 @@ public partial class CropImageWindow : Window
         var title = NameTextBox.Text.Trim();
         if (string.IsNullOrWhiteSpace(title))
         {
-            MessageBox.Show(this, "请输入歌篇名称。", "尚未命名", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, UiText.T("请输入歌篇名称。"), UiText.T("尚未命名"), MessageBoxButton.OK, MessageBoxImage.Information);
             NameTextBox.Focus();
             return;
         }
@@ -275,8 +277,8 @@ public partial class CropImageWindow : Window
         encoder.Save(output);
         if (output.Length > HymnImageFileService.MaximumFileBytes)
         {
-            MessageBox.Show(this, "裁剪后的图片超过 20MB，请缩小裁剪范围或先在图片软件中压缩。",
-                "图片过大", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, UiText.T("裁剪后的图片超过 20MB，请缩小裁剪范围或先在图片软件中压缩。"),
+                UiText.T("图片过大"), MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         ResultTitle = title;

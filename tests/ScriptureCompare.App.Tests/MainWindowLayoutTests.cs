@@ -14,7 +14,7 @@ internal static class MainWindowLayoutTests
     {
         if (Application.Current is null)
         {
-            var app = new App();
+            var app = new TestApplication();
             app.InitializeComponent();
         }
 
@@ -72,7 +72,7 @@ internal static class MainWindowLayoutTests
                     }
                 }
 
-                foreach (var text in new[] { "歌篇库", "导入", "导出", "主题 ▾", "文字颜色", "背景颜色", "黑屏", "结束投影" })
+                foreach (var text in new[] { "歌篇库", "导入 ▾", "导出", "圣经译本 ▾", "主题 ▾", "文字颜色", "背景颜色", "黑屏", "结束投影" })
                 {
                     var control = Descendants(content).OfType<Button>().FirstOrDefault(b => Equals(b.Content, text));
                     Require(control is not null, $"{label}: missing button {text}.");

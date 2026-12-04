@@ -1,0 +1,95 @@
+{
+  "executable": "D:\\\u5723\u7ECF\u6295\u5F71\\release\\ScriptureCompare-Installer-Payload\\ScriptureCompare.exe",
+  "mode": "full",
+  "cases": [
+    {
+      "language": "en",
+      "format": "USFM",
+      "source": "D:\\\u5723\u7ECF\u6295\u5F71\\cmn-cu89s_usfm.zip",
+      "executable": "D:\\\u5723\u7ECF\u6295\u5F71\\release\\ScriptureCompare-Installer-Payload\\ScriptureCompare.exe",
+      "profile": "D:\\\u5723\u7ECF\u6295\u5F71\\obj\\entry-tests\\runs\\955eed1be9dd46eca8fd88db9c8596ea\\en-USFM",
+      "title": "Bible Projection \u2014 QA en USFM 59845f8e",
+      "startupSeconds": 3.062043,
+      "exitCode": 0,
+      "actualMainWindowVerified": true,
+      "savedLanguageVerified": true,
+      "mainActionsVisible": true,
+      "windowSettingsPersisted": true,
+      "liveLanguageSwitchVerified": true,
+      "liveLanguageSwitches": [
+        {
+          "language": "ar",
+          "languageButtonName": "\u0627\u0644\u0644\u063A\u0629 \u25BE",
+          "goLiveButtonName": "\u0639\u0631\u0636 \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u062B\u0627\u0646\u064A\u0629",
+          "importButtonName": "\u0627\u0633\u062A\u064A\u0631\u0627\u062F \u25BE",
+          "bibleHeader": "\u0627\u0644\u062A\u0631\u062C\u0645\u0629 \u0627\u0644\u062D\u0627\u0644\u064A\u0629: QA en USFM 59845f8e",
+          "title": "\u0639\u0631\u0636 \u0627\u0644\u0643\u062A\u0627\u0628 \u0627\u0644\u0645\u0642\u062F\u0633 \u2014 QA en USFM 59845f8e",
+          "processId": 18216,
+          "mainWindowHandle": 2427300,
+          "sameProcessAndWindow": true,
+          "savedImmediately": true,
+          "languageMenuDismissed": true
+        },
+        {
+          "language": "en",
+          "languageButtonName": "Language \u25BE",
+          "goLiveButtonName": "Present to second screen",
+          "importButtonName": "Import \u25BE",
+          "bibleHeader": "Current Bible: QA en USFM 59845f8e",
+          "title": "Bible Projection \u2014 QA en USFM 59845f8e",
+          "processId": 18216,
+          "mainWindowHandle": 2427300,
+          "sameProcessAndWindow": true,
+          "savedImmediately": true,
+          "languageMenuDismissed": true
+        }
+      ]
+    },
+    {
+      "language": "ar",
+      "format": "USFM",
+      "source": "D:\\\u5723\u7ECF\u6295\u5F71\\local-data\\bibles\\engDRA_usfm.zip",
+      "executable": "D:\\\u5723\u7ECF\u6295\u5F71\\release\\ScriptureCompare-Installer-Payload\\ScriptureCompare.exe",
+      "profile": "D:\\\u5723\u7ECF\u6295\u5F71\\obj\\entry-tests\\runs\\955eed1be9dd46eca8fd88db9c8596ea\\ar-USFM",
+      "title": "\u0639\u0631\u0636 \u0627\u0644\u0643\u062A\u0627\u0628 \u0627\u0644\u0645\u0642\u062F\u0633 \u2014 QA ar USFM 8ad997dd",
+      "startupSeconds": 6.8621452,
+      "exitCode": 0,
+      "actualMainWindowVerified": true,
+      "savedLanguageVerified": true,
+      "mainActionsVisible": true,
+      "windowSettingsPersisted": true,
+      "liveLanguageSwitchVerified": false,
+      "liveLanguageSwitches": []
+    },
+    {
+      "language": "en",
+      "format": "SWORD",
+      "source": "D:\\\u5723\u7ECF\u6295\u5F71\\local-data\\bibles\\engDRA1899eb.zip",
+      "executable": "D:\\\u5723\u7ECF\u6295\u5F71\\release\\ScriptureCompare-Installer-Payload\\ScriptureCompare.exe",
+      "profile": "D:\\\u5723\u7ECF\u6295\u5F71\\obj\\entry-tests\\runs\\955eed1be9dd46eca8fd88db9c8596ea\\en-SWORD",
+      "title": "Bible Projection \u2014 QA en SWORD 9291c121",
+      "startupSeconds": 6.2348683,
+      "exitCode": 0,
+      "actualMainWindowVerified": true,
+      "savedLanguageVerified": true,
+      "mainActionsVisible": true,
+      "windowSettingsPersisted": true,
+      "liveLanguageSwitchVerified": false,
+      "liveLanguageSwitches": []
+    }
+  ],
+  "regularApplicationDataUnchanged": true,
+  "regularHymnDataUnchanged": true,
+  "liveLanguageSwitchVerified": true,
+  "liveLanguageSwitchScope": "First en/USFM case only: UIA menu English -\u003E Arabic -\u003E English in the same process and native main window; no projection started.",
+  "installerExecuted": false,
+  "installedOrUninstalled": false,
+  "projectionStarted": false,
+  "notVerified": [
+    "Installer execution and uninstallation",
+    "Installed shortcuts and registry entries",
+    "Interactive first-import and file chooser",
+    "Dual-screen projection",
+    "Clean Windows without developer tools"
+  ]
+}

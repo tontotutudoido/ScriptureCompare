@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace"><osisText osisIDWork="AdditionalFixture" osisRefWork="Bible.Vulg" xml:lang="en"><header><work osisWork="AdditionalFixture"><title>Synthetic additional book fixture</title><refSystem>Bible.Vulg</refSystem></work></header><div type="book" osisID="Tob"><chapter osisID="Tob.1"><verse osisID="Tob.1.1">Tobit fixture.</verse></chapter></div><div type="book" osisID="Wis"><chapter osisID="Wis.1"><verse osisID="Wis.1.1">Wisdom fixture.</verse></chapter></div></osisText></osis>

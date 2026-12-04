@@ -8,19 +8,37 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <RootNamespace>ScriptureCompare.App</RootNamespace>
     <AssemblyName>ScriptureCompare</AssemblyName>
-    <Version>0.8.0</Version>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>1.0.0</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\ScriptureProjection.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../ScriptureCompare.Core/ScriptureCompare.Core.csproj" />
-    <Content Include="../../data/CHI_US_corrected.spb" Link="CHI_US_corrected.spb">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-    </Content>
   </ItemGroup>
   <ItemGroup>
     <None Remove="Assets\ScriptureProjection.ico" />
     <Resource Include="Assets\ScriptureProjection.ico" />
+    <EmbeddedResource Include="Localization\*.json" LogicalName="ScriptureCompare.App.Localization.%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../../tools/sword/runtime/**/*" Link="tools/sword/runtime/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../../tools/sword/source/**/*" Link="tools/sword/source/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="Never" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../../tools/sword/licenses/**/*" Link="tools/sword/licenses/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="Never" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../../tools/sword/dependency-notices/**/*" Link="tools/sword/dependency-notices/%(RecursiveDir)%(Filename)%(Extension)"
+             Exclude="../../tools/sword/dependency-notices/**/*.download"
+             CopyToOutputDirectory="Never" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../../tools/sword/build-sword.ps1" Link="tools/sword/build-sword.ps1" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../../tools/sword/README.txt" Link="tools/sword/README.txt" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../../tools/sword/native-lock.json" Link="tools/sword/native-lock.json" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../../tools/sword/prepare_runtime.py" Link="tools/sword/prepare_runtime.py" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../../tools/sword/SwordExport/Program.cs" Link="tools/sword/SwordExport/Program.cs" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../../tools/sword/SwordExport/SwordExport.csproj" Link="tools/sword/SwordExport/SwordExport.csproj" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>
 </Project>

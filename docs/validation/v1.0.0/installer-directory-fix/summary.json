@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "setup": "D:\\圣经投影\\release\\ScriptureCompare-1.0.0-Setup.exe",
+  "setup_sha256": "d293e3ce3069847224b402789f76cab5ac8775f9794c1d2ccd851b758f9ee614",
+  "setup_bytes": 293696982,
+  "directory_cases_passed": 14,
+  "directory_cases_total": 14,
+  "old_new_directory_rejection_reproduced": true,
+  "production_nsis_sha256": "a00099419e590f524d00dd2f8e305922a36d4930d50c9854048804eabd95a197",
+  "all_original_application_payload_files_unchanged": true,
+  "portable_zip_unchanged": true,
+  "payload_files_verified": 654,
+  "file_versions": {
+    "release\\ScriptureCompare-1.0.0-Setup.exe": "1.0.0.0",
+    "obj\\installer-verification\\d293e3ce3069847224b40278\\ScriptureCompare.exe": "1.0.0.0",
+    "obj\\installer-verification\\d293e3ce3069847224b40278\\ScriptureCompare.dll": "1.0.0.0"
+  },
+  "reused_application_checks": {
+    "core": "152/152",
+    "interface": "73/73",
+    "actual_application_entry_cases": 3
+  },
+  "installer_executed": false,
+  "uninstaller_executed": false,
+  "installed_program_overwritten": false,
+  "github_pushed": false,
+  "previous_candidate_stopped_reason": "Unconditional last-character removal truncated existing directory names; the 10/14 candidate was cancelled before completion.",
+  "not_verified": [
+    "Actual installation, upgrade and uninstallation",
+    "Installed shortcuts and registry entries",
+    "Clean Windows",
+    "Dual-screen live projection"
+  ]
+}

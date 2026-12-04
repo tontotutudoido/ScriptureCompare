@@ -1,0 +1,9 @@
+{
+  "界面语言 ▾": "Langue ▾",
+  "选择界面语言，立即生效": "Choisir la langue de l’interface ; effet immédiat",
+  "界面语言已切换；经文和歌词保持原样。": "Langue de l’interface modifiée. Les textes bibliques et les paroles restent inchangés.",
+  "圣经投影已经在运行，但原窗口暂时没有响应。请稍候再试。": "Bible Projection est déjà ouvert, mais sa fenêtre ne répond pas. Réessayez dans un instant.",
+  "程序暂时无法启动。\n\n{0}": "Impossible de démarrer l’application.\n\n{0}",
+  "暂时无法读取已保存的译本列表。现有资料已保留。\n\n{0}\n\n仍可进入主界面使用其他功能，恢复译本库后再选择译本。": "Impossible de lire la liste des Bibles enregistrées. Les données sont conservées.\n\n{0}\n\nLes autres fonctions restent disponibles. Choisissez une Bible après la restauration de la bibliothèque.",
+  "圣经投影 · 圣经译本": "Projection biblique · Versions"
+}

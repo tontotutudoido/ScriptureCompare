@@ -13,6 +13,14 @@ internal static class Program
     [STAThread]
     private static int Main()
     {
+        // Fail once with the real resource error instead of allowing an
+        // uninitialized Application.Current to cause many missing-style errors.
+        try { new TestApplication().InitializeComponent(); }
+        catch (Exception exception)
+        {
+            Console.Error.WriteLine("FAIL resources-only test application initialization: " + exception);
+            return 1;
+        }
         var tests = new (string Name, Action Run)[]
         {
             ("Subtitle selected lines use a left 3 / right 2 layout", SubtitleGroups),
@@ -29,7 +37,7 @@ internal static class Program
             ("Projection navigation updates only the matching live page", ProjectionSelection),
             ("Clear selected lyrics and reselect without changing another live page", ClearLyricsSelection),
             ("Main UI remains in view as its viewport is resized", MainWindowLayoutTests.ResizingKeepsWholeInterfaceVisible)
-        };
+        }.Concat(BibleLibrarySwitchTests.All()).Concat(BibleRenameTests.All()).Concat(BibleDeleteTests.All()).Concat(ExtendedBookPickerTests.All()).Concat(BibleImportReportWindowTests.All()).Concat(UiLocalizationTests.All()).Concat(LibraryLocalizationTests.All()).Concat(LocalizedAuxiliaryWindowTests.All()).Concat(MainWindowLocalizationTests.All()).Concat(StartupProfileTests.All()).Concat(WindowPlacementLifecycleTests.All()).ToArray();
 
         var failed = 0;
         foreach (var (name, run) in tests)
@@ -359,7 +367,7 @@ internal static class Program
     private static void EnsureTestApplication()
     {
         if (Application.Current is not null) return;
-        var app = new App();
+        var app = new TestApplication();
         app.InitializeComponent();
     }
 

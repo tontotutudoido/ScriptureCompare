@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Interop;
 using ScriptureCompare.Core;
@@ -13,38 +14,43 @@ public partial class App : Application
     private const int RestoreWindowCommand = 9;
     private SingleInstanceCoordinator? _singleInstance;
 
-    protected override void OnStartup(StartupEventArgs e)
+    protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-
-        _singleInstance = new SingleInstanceCoordinator();
-        if (!_singleInstance.IsPrimaryInstance)
-        {
-            var notified = _singleInstance.NotifyPrimaryAsync(e.Args).GetAwaiter().GetResult();
-            if (!notified)
-            {
-                MessageBox.Show(
-                    "圣经投影已经在运行，但原窗口暂时没有响应。请稍候再试。",
-                    "圣经投影",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-            }
-
-            Shutdown();
-            return;
-        }
+        // Library loading/review can precede the main window, but cancelling import
+        // must still allow opening the rest of the application without a Bible.
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
         try
         {
-            var store = new LocalDataStore();
+            var options = StartupOptions.Parse(e.Args);
+            var store = new LocalDataStore(options.ProfileDirectory);
             var settings = store.LoadSettings();
-            var biblePath = FindBiblePath(settings);
-            var bible = SpbBible.Load(biblePath);
-            settings.BiblePath = biblePath;
-            store.SaveSettings(settings);
+            UiText.Initialize(settings.UiLanguage);
+            _singleInstance = new SingleInstanceCoordinator(options.ProfileDirectory);
+            if (!_singleInstance.IsPrimaryInstance)
+            {
+                var notified = _singleInstance.NotifyPrimaryAsync(e.Args).GetAwaiter().GetResult();
+                if (!notified)
+                {
+                    MessageBox.Show(
+                        UiText.T("圣经投影已经在运行，但原窗口暂时没有响应。请稍候再试。"),
+                        UiText.T("圣经投影"),
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                }
 
-            var window = new MainWindow(bible, store, settings);
+                Shutdown();
+                return;
+            }
+
+            var library = new BibleLibrary(store.RootDirectory);
+            var selection = await LoadBibleLibraryAsync(library);
+            var hymnLibrary = options.HymnLibraryDirectory is { } hymnDirectory ? new HymnLibraryService(hymnDirectory) : null;
+            var window = new MainWindow(selection?.Result.Bible ?? EmptyBible.Instance, store, settings, hymnLibrary);
+            window.ConfigureBibleLibrary(library, selection);
             MainWindow = window;
+            ShutdownMode = ShutdownMode.OnMainWindowClose;
             window.Show();
             _singleInstance.StartListening(request =>
                 _ = Dispatcher.InvokeAsync(() => ActivatePrimaryWindow(window, request)));
@@ -52,13 +58,52 @@ public partial class App : Application
         catch (Exception exception)
         {
             MessageBox.Show(
-                $"程序无法读取圣经文件。\n\n{exception.Message}\n\n" +
-                "请确认 CHI_US_corrected.spb 位于程序旁边或 data 文件夹中。",
-                "圣经投影",
+                UiText.F("程序暂时无法启动。\n\n{0}", exception.Message),
+                UiText.T("圣经投影"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
             Shutdown(1);
         }
+    }
+
+    private async Task<BibleLibrarySelection?> LoadBibleLibraryAsync(BibleLibrary library)
+    {
+        try { return await LoadBibleLibraryCoreAsync(library); }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or
+            InvalidDataException or System.Text.Json.JsonException or InvalidOperationException)
+        {
+            MessageBox.Show(
+                UiText.F("暂时无法读取已保存的译本列表。现有资料已保留。\n\n{0}\n\n仍可进入主界面使用其他功能，恢复译本库后再选择译本。", exception.Message),
+                UiText.T("圣经投影 · 圣经译本"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            return null;
+        }
+    }
+
+    private static async Task<BibleLibrarySelection?> LoadBibleLibraryCoreAsync(BibleLibrary library)
+    {
+        var workflow = new BibleLibraryWorkflow(library);
+        var active = library.GetActiveEntry();
+        if (active is not null)
+        {
+            var selection = await workflow.LoadEntryAsync(active, null, makeActive: false);
+            if (selection is not null) return selection;
+            // Keep every library file and its report. The user can recover by
+            // selecting another stored version or importing the original again.
+            return await workflow.SelectAtStartupAsync();
+        }
+        if (library.GetEntries().Count > 0) return await workflow.SelectAtStartupAsync();
+        // A deliberately emptied library is not a first launch. In particular,
+        // deleting the last translation must not prompt to import the bundled
+        // sample again on the next start.
+        if (library.HasSavedCatalog) return null;
+
+        // Retain the convenient first launch with a Bible supplied alongside the
+        // program, but copy an accepted import into the managed library.
+        var candidates = FindBibleCandidates();
+        if (candidates.Length == 1) return await workflow.ImportFileAsync(candidates[0], null);
+        // With no unambiguous first source, the main window's Import action is
+        // the entry point. Cancelling import never closes the whole program.
+        return null;
     }
 
     protected override void OnExit(ExitEventArgs e)
@@ -95,17 +140,32 @@ public partial class App : Application
         window.Focus();
     }
 
-    private static string FindBiblePath(DisplaySettings settings)
+    private static string[] FindBibleCandidates()
     {
-        var candidates = new[]
-        {
-            Path.Combine(AppContext.BaseDirectory, "CHI_US_corrected.spb"),
-            Path.Combine(AppContext.BaseDirectory, "data", "CHI_US_corrected.spb"),
-            settings.BiblePath
-        };
+        var directory = FindBibleDirectory();
+        return Directory.GetFiles(directory)
+            .Where(BibleImportService.IsCandidate)
+            .Where(path => !Path.GetExtension(path).Equals(".txt", StringComparison.OrdinalIgnoreCase) ||
+                Path.GetFileNameWithoutExtension(path).EndsWith("_vpl", StringComparison.OrdinalIgnoreCase))
+            .OrderBy(path => Path.GetFileName(path), StringComparer.CurrentCultureIgnoreCase)
+            .ToArray();
 
-        return candidates.FirstOrDefault(path => !string.IsNullOrWhiteSpace(path) && File.Exists(path))
-            ?? Path.Combine(AppContext.BaseDirectory, "CHI_US_corrected.spb");
+    }
+
+    private static string FindBibleDirectory()
+    {
+        // `dotnet run` executes from the project's bin directory; the source root
+        // is where developers place the Bible. Published programs use their own directory.
+        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+        {
+            if (directory.Name.Equals("bin", StringComparison.OrdinalIgnoreCase) && directory.Parent is { } project &&
+                File.Exists(Path.Combine(project.FullName, "ScriptureCompare.App.csproj")) &&
+                project.Parent?.Parent is { } root)
+            {
+                return root.FullName;
+            }
+        }
+        return AppContext.BaseDirectory;
     }
 
     [DllImport("user32.dll")]

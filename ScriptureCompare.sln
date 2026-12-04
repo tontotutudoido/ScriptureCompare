@@ -8,6 +8,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScriptureCompare.App", "src
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScriptureCompare.Core.Tests", "tests\ScriptureCompare.Core.Tests\ScriptureCompare.Core.Tests.csproj", "{EF085483-8FEA-4BE6-BDA9-D24EE8399BC1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScriptureCompare.App.Tests", "tests\ScriptureCompare.App.Tests\ScriptureCompare.App.Tests.csproj", "{5C48DC8C-2975-416B-9C53-DC6E41A4051C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ScriptureCompare.Entry.Tests", "tests\ScriptureCompare.Entry.Tests\ScriptureCompare.Entry.Tests.csproj", "{42AD4278-862C-4C27-96A4-CDA3519D9094}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -26,5 +30,13 @@ Global
 		{EF085483-8FEA-4BE6-BDA9-D24EE8399BC1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EF085483-8FEA-4BE6-BDA9-D24EE8399BC1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EF085483-8FEA-4BE6-BDA9-D24EE8399BC1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5C48DC8C-2975-416B-9C53-DC6E41A4051C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5C48DC8C-2975-416B-9C53-DC6E41A4051C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5C48DC8C-2975-416B-9C53-DC6E41A4051C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5C48DC8C-2975-416B-9C53-DC6E41A4051C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{42AD4278-862C-4C27-96A4-CDA3519D9094}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42AD4278-862C-4C27-96A4-CDA3519D9094}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42AD4278-862C-4C27-96A4-CDA3519D9094}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42AD4278-862C-4C27-96A4-CDA3519D9094}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

@@ -21,6 +21,8 @@ public partial class HymnLibraryWindow : Window
     public HymnLibraryWindow(HymnLibraryService library)
     {
         InitializeComponent();
+        UiText.ApplyDirection(this);
+        PreviewImage.FlowDirection = FlowDirection.LeftToRight;
         SourceInitialized += (_, _) =>
         {
             DialogResizeScaling.FitAndAttach(this, ContentScroll, ContentRoot, 1180, 760);
@@ -54,7 +56,7 @@ public partial class HymnLibraryWindow : Window
     private void ShowPreview(HymnLibraryEntry? entry)
     {
         PreviewImage.Source = null;
-        SelectedTitleText.Text = entry?.Title ?? "没有找到歌篇";
+        SelectedTitleText.Text = entry?.Title ?? UiText.T("没有找到歌篇");
         if (entry is null) return;
         try
         {
@@ -70,7 +72,7 @@ public partial class HymnLibraryWindow : Window
         }
         catch (Exception exception)
         {
-            SelectedTitleText.Text = $"{entry.Title}（图片无法读取）";
+            SelectedTitleText.Text = UiText.F("{0}（图片无法读取）", entry.Title);
             ToolTip = exception.Message;
         }
     }
@@ -79,8 +81,8 @@ public partial class HymnLibraryWindow : Window
     {
         var dialog = new OpenFileDialog
         {
-            Title = "导入新歌篇",
-            Filter = "歌篇图片 (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png",
+            Title = UiText.T("导入新歌篇"),
+            Filter = UiText.T("歌篇图片 (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png"),
             CheckFileExists = true
         };
         if (dialog.ShowDialog(this) != true) return;
@@ -97,7 +99,7 @@ public partial class HymnLibraryWindow : Window
         }
         catch (Exception exception)
         {
-            MessageBox.Show(this, exception.Message, "无法导入歌篇", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, exception.Message, UiText.T("无法导入歌篇"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -105,15 +107,14 @@ public partial class HymnLibraryWindow : Window
     {
         using var dialog = new Forms.FolderBrowserDialog
         {
-            Description = "选择已经裁剪并命名好的歌篇文件夹",
+            Description = UiText.T("选择已经裁剪并命名好的歌篇文件夹"),
             UseDescriptionForTitle = true,
             ShowNewFolderButton = false
         };
         if (dialog.ShowDialog() != Forms.DialogResult.OK || string.IsNullOrWhiteSpace(dialog.SelectedPath)) return;
         if (MessageBox.Show(this,
-                "将导入所选文件夹及其子文件夹中的 JPG、JPEG、PNG。\n\n" +
-                "文件名将作为歌篇名称；图片不会再次裁剪；与歌篇库同名的文件会安全跳过。是否继续？",
-                "批量导入已整理歌篇", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
+                UiText.T("将导入所选文件夹及其子文件夹中的 JPG、JPEG、PNG。\n\n文件名将作为歌篇名称；图片不会再次裁剪；与歌篇库同名的文件会安全跳过。是否继续？"),
+                UiText.T("批量导入已整理歌篇"), MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
 
         HymnBatchImportResult result;
         try
@@ -126,7 +127,7 @@ public partial class HymnLibraryWindow : Window
         {
             Mouse.OverrideCursor = null;
             IsEnabled = true;
-            MessageBox.Show(this, exception.Message, "无法批量导入", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, exception.Message, UiText.T("无法批量导入"), MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
         finally
@@ -137,15 +138,14 @@ public partial class HymnLibraryWindow : Window
 
         SearchTextBox.Clear();
         RefreshList();
-        var message = $"找到 {result.CandidateCount} 张图片。\n成功导入 {result.ImportedCount} 张。\n" +
-                      $"同名跳过 {result.SkippedDuplicateCount} 张。";
+        var message = UiText.F("找到 {0} 张图片。\n成功导入 {1} 张。\n同名跳过 {2} 张。", result.CandidateCount, result.ImportedCount, result.SkippedDuplicateCount);
         if (result.FailedFiles.Count > 0)
         {
-            message += $"\n读取失败 {result.FailedFiles.Count} 张：\n" +
+            message += UiText.F("\n读取失败 {0} 张：\n", result.FailedFiles.Count) +
                        string.Join("\n", result.FailedFiles.Take(8));
             if (result.FailedFiles.Count > 8) message += "\n……";
         }
-        MessageBox.Show(this, message, "批量导入完成", MessageBoxButton.OK,
+        MessageBox.Show(this, message, UiText.T("批量导入完成"), MessageBoxButton.OK,
             result.FailedFiles.Count == 0 ? MessageBoxImage.Information : MessageBoxImage.Warning);
     }
 
@@ -159,7 +159,7 @@ public partial class HymnLibraryWindow : Window
         }
         catch (Exception exception)
         {
-            MessageBox.Show(this, exception.Message, "无法读取歌篇", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, exception.Message, UiText.T("无法读取歌篇"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -168,8 +168,8 @@ public partial class HymnLibraryWindow : Window
     private void Delete_Click(object sender, RoutedEventArgs e)
     {
         if (CurrentEntry is not { } entry) return;
-        if (MessageBox.Show(this, $"确定从歌篇库删除“{entry.Title}”吗？\n\n已导出的聚会文件不会受影响。",
-                "删除歌篇", MessageBoxButton.OKCancel, MessageBoxImage.Warning) != MessageBoxResult.OK) return;
+        if (MessageBox.Show(this, UiText.F("确定从歌篇库删除“{0}”吗？\n\n已导出的聚会文件不会受影响。", entry.Title),
+                UiText.T("删除歌篇"), MessageBoxButton.OKCancel, MessageBoxImage.Warning) != MessageBoxResult.OK) return;
         _library.Delete(entry.Id);
         RefreshList();
     }

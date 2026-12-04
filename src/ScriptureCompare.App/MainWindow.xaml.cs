@@ -19,13 +19,13 @@ namespace ScriptureCompare.App;
 
 public partial class MainWindow : Window
 {
-    private readonly SpbBible _bible;
-    private readonly PassageReferenceParser _referenceParser;
+    private IBible _bible;
+    private PassageReferenceParser _referenceParser;
     private readonly LocalDataStore _store;
     private readonly SermonFileService _sermonFiles = new();
     private readonly LyricsTextFileService _lyricsFiles = new();
     private readonly HymnImageFileService _imageFiles = new();
-    private readonly HymnLibraryService _hymnLibrary = new();
+    private readonly HymnLibraryService _hymnLibrary;
     private readonly DisplaySettings _settings;
     private ComparisonPlan _currentPlan;
     private ProjectionPage _currentPage;
@@ -42,38 +42,42 @@ public partial class MainWindow : Window
     private LivePreviewState? _livePreviewState;
     private bool _isBlackout;
     private int _previewWheelDeltaRemainder;
+    private int _previewScrollPercentage;
     private double _effectiveUiScale = 0.95;
     private Drawing.Rectangle? _normalWindowBounds;
     private bool _trackWindowPlacement;
     private bool _lastRestorableMaximized;
+    private BibleImportReport? _bibleImportReport;
 
     public MainWindow(
-        SpbBible bible,
+        IBible bible,
         LocalDataStore store,
-        DisplaySettings settings)
+        DisplaySettings settings,
+        HymnLibraryService? hymnLibrary = null)
     {
+        _hymnLibrary = hymnLibrary ?? new HymnLibraryService();
         InitializeComponent();
+        UiText.ApplyDirection(this);
         _bible = bible;
+        Title = UiText.F("圣经投影 — {0}", bible.Title);
         _referenceParser = new PassageReferenceParser(bible);
         _store = store;
         _settings = settings;
         _settings.TextColor = "#253229";
         _settings.BackgroundColor = "#E7F0E7";
         _store.SaveSettings(_settings);
-        _currentPlan = new ComparisonPlan { Name = "当前聚会" };
+        _currentPlan = new ComparisonPlan { Name = UiText.T("当前聚会") };
         _currentPlan.Pages.Add(new ProjectionPage());
         _currentPage = _currentPlan.Pages[0];
         _settings.LastPlanId = _currentPlan.Id;
         SermonNameTextBox.Text = _currentPlan.Name;
 
-        var preferredScreen = PreferredProjectionScreen();
-        DisplayRecommendationText.Text = Forms.Screen.AllScreens.Length > 1
-            ? $"检测到 {Forms.Screen.AllScreens.Length} 个显示区域 · 二屏 {preferredScreen.Bounds.Width}×{preferredScreen.Bounds.Height}"
-            : $"检测到 1 个显示区域 · {preferredScreen.Bounds.Width}×{preferredScreen.Bounds.Height}，推荐单屏全屏";
+        UpdateDisplayRecommendationText();
 
         ApplyColors();
         RefreshPages();
         UpdateProjectionStatus();
+        UpdateActiveBibleUi();
     }
 
     private void Window_SourceInitialized(object? sender, EventArgs e)
@@ -81,7 +85,6 @@ public partial class MainWindow : Window
         var workArea = UiScaleService.GetWorkArea(this);
         var initial = WindowSizeOptions.ChooseInitial(workArea.Width, workArea.Height);
         UiScaleService.FitToWorkArea(this, initial.Width, initial.Height, 400, 300);
-        Loaded += MainWindow_Loaded;
         LocationChanged += (_, _) => CaptureNormalWindowBounds();
         SizeChanged += (_, _) =>
         {
@@ -93,6 +96,11 @@ public partial class MainWindow : Window
             if (WindowState != WindowState.Minimized)
                 _lastRestorableMaximized = WindowState == WindowState.Maximized;
         };
+        // Fitting can synchronously finish WPF loading while the native source
+        // is being initialized. Restore only after fitting and tracking hooks,
+        // including when that Loaded event has already fired.
+        if (IsLoaded) MainWindow_Loaded(this, new RoutedEventArgs());
+        else Loaded += MainWindow_Loaded;
     }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -132,6 +140,8 @@ public partial class MainWindow : Window
 
     private void MainWindow_Loaded(object sender, RoutedEventArgs e)
     {
+        Loaded -= MainWindow_Loaded;
+        if (_trackWindowPlacement) return;
         RestoreWindowPlacement();
         _trackWindowPlacement = true;
         CaptureNormalWindowBounds();
@@ -225,7 +235,27 @@ public partial class MainWindow : Window
         if (Math.Abs(UiContent.Height - height) > 0.5) UiContent.Height = height;
     }
 
-    public SpbBible Bible => _bible;
+    public IBible Bible => _bible;
+
+    public void SetBibleImportReport(BibleImportReport report)
+    {
+        _bibleImportReport = report;
+        UpdateActiveBibleUi();
+    }
+
+    private async void BibleImportReport_Click(object sender, RoutedEventArgs e)
+    {
+        if (_bibleLibraryWorkflow is not null)
+        {
+            await OpenBibleLibraryAsync();
+            return;
+        }
+        if (_bibleImportReport is null) return;
+        new BibleImportReportWindow(_bibleImportReport, canUse: !_bibleImportReport.HasErrors, reviewOnly: true)
+        {
+            Owner = this
+        }.ShowDialog();
+    }
 
     public ComparisonPlan CurrentPlan => _currentPlan;
 
@@ -258,6 +288,7 @@ public partial class MainWindow : Window
     {
         var page = _currentPlan.Pages.FirstOrDefault(item => item.Id == pageId) ?? _currentPage;
         if (page.ContentType != PageContentType.Scripture) return;
+        block.Capture(_bible);
         index = Math.Clamp(index, 0, page.Passages.Count);
         page.Passages.Insert(index, block);
         _currentPage = page;
@@ -273,13 +304,15 @@ public partial class MainWindow : Window
             return;
         }
 
+        replacement.Capture(_bible);
         page.Passages[index] = new PassageBlock
         {
             Id = targetId,
             BookId = replacement.BookId,
             Chapter = replacement.Chapter,
             StartVerse = replacement.StartVerse,
-            EndVerse = replacement.EndVerse
+            EndVerse = replacement.EndVerse,
+            Snapshot = replacement.Snapshot?.DeepClone()
         };
         _currentPage = page;
         MarkChanged(targetId);
@@ -322,8 +355,11 @@ public partial class MainWindow : Window
 
     public PassageBlock? PickPassage(PassageBlock? existing = null)
     {
+        if (!EnsureBibleAvailable()) return null;
         var picker = new PassagePickerWindow(_bible, existing) { Owner = this };
-        return picker.ShowDialog() == true ? picker.Result : null;
+        if (picker.ShowDialog() != true || picker.Result is not { } result) return null;
+        result.Capture(_bible);
+        return result;
     }
 
     private void QuickAdd_Click(object sender, RoutedEventArgs e) => AddQuickReferences();
@@ -347,7 +383,7 @@ public partial class MainWindow : Window
         var name = SermonNameTextBox.Text.Trim();
         if (string.IsNullOrWhiteSpace(name))
         {
-            name = "当前聚会";
+            name = UiText.T("当前聚会");
         }
         if (name.Length > 120)
         {
@@ -363,7 +399,7 @@ public partial class MainWindow : Window
         _currentPlan.Name = name;
         _currentPlan.UpdatedAt = DateTimeOffset.Now;
         _hasUnsavedSessionChanges = true;
-        StatusText.Text = "名称已修改";
+        StatusText.Text = UiText.T("名称已修改");
     }
 
     private void ExportSermon_Click(object sender, RoutedEventArgs e) => TryExportSermon();
@@ -373,8 +409,8 @@ public partial class MainWindow : Window
         SaveSermonName();
         var dialog = new SaveFileDialog
         {
-            Title = "导出",
-            Filter = "圣经投影文件 (*.scsermon)|*.scsermon",
+            Title = UiText.T("导出"),
+            Filter = UiText.T("圣经投影文件 (*.scsermon)|*.scsermon"),
             DefaultExt = SermonFileService.FileExtension,
             AddExtension = true,
             FileName = SafeFileName(_currentPlan.Name) + SermonFileService.FileExtension
@@ -386,16 +422,17 @@ public partial class MainWindow : Window
 
         try
         {
+            CaptureExistingScripture();
             _sermonFiles.Export(dialog.FileName, _currentPlan);
             _hasUnsavedSessionChanges = false;
-            StatusText.Text = $"已导出：{System.IO.Path.GetFileName(dialog.FileName)}";
-            MessageBox.Show(this, "投影文件已成功导出。\n\n它包含全部页面、经文、歌词、嵌入的歌篇图片、顺序、显示模式和字号补正。",
-                "导出完成", MessageBoxButton.OK, MessageBoxImage.Information);
+            StatusText.Text = UiText.F("已导出：{0}", System.IO.Path.GetFileName(dialog.FileName));
+            MessageBox.Show(this, UiText.T("投影文件已成功导出。\n\n它包含全部页面、经文、歌词、嵌入的歌篇图片、顺序、显示模式和字号补正。"),
+                UiText.T("导出完成"), MessageBoxButton.OK, MessageBoxImage.Information);
             return true;
         }
         catch (Exception exception)
         {
-            MessageBox.Show(this, $"导出失败：\n{exception.Message}", "无法导出", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, UiText.F("导出失败：\n{0}", exception.Message), UiText.T("无法导出"), MessageBoxButton.OK, MessageBoxImage.Error);
             return false;
         }
     }
@@ -404,8 +441,8 @@ public partial class MainWindow : Window
     {
         var dialog = new OpenFileDialog
         {
-            Title = "导入",
-            Filter = "可导入的文件 (*.scsermon;*.txt;*.jpg;*.jpeg;*.png)|*.scsermon;*.txt;*.jpg;*.jpeg;*.png|歌词文本 (*.txt)|*.txt|歌篇图片 (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png|圣经投影文件 (*.scsermon)|*.scsermon",
+            Title = UiText.T("导入"),
+            Filter = UiText.T("可导入的文件 (*.scsermon;*.txt;*.jpg;*.jpeg;*.png)|*.scsermon;*.txt;*.jpg;*.jpeg;*.png|歌词文本 (*.txt)|*.txt|歌篇图片 (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png|圣经投影文件 (*.scsermon)|*.scsermon"),
             Multiselect = false,
             CheckFileExists = true
         };
@@ -429,12 +466,12 @@ public partial class MainWindow : Window
                 imagePage.ImageData = cropWindow.ResultImageData;
                 _hymnLibrary.AddOrUpdate(imagePage);
                 InsertPages([imagePage]);
-                StatusText.Text = $"已在当前页后插入歌篇“{_currentPage.Title}”";
+                StatusText.Text = UiText.F("已在当前页后插入歌篇“{0}”", _currentPage.Title);
             }
             catch (Exception exception)
             {
-                MessageBox.Show(this, $"歌篇图片未通过完整校验，当前内容没有被更改。\n\n{exception.Message}",
-                    "无法导入", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(this, UiText.F("歌篇图片未通过完整校验，当前内容没有被更改。\n\n{0}", exception.Message),
+                    UiText.T("无法导入"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
             return;
         }
@@ -444,12 +481,12 @@ public partial class MainWindow : Window
             try
             {
                 InsertPages([_lyricsFiles.Import(dialog.FileName)]);
-                StatusText.Text = $"已在当前页后插入歌词“{_currentPage.Title}”";
+                StatusText.Text = UiText.F("已在当前页后插入歌词“{0}”", _currentPage.Title);
             }
             catch (Exception exception)
             {
-                MessageBox.Show(this, $"歌词未通过完整校验，当前内容没有被更改。\n\n{exception.Message}",
-                    "无法导入", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(this, UiText.F("歌词未通过完整校验，当前内容没有被更改。\n\n{0}", exception.Message),
+                    UiText.T("无法导入"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
             return;
         }
@@ -462,13 +499,13 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
-            MessageBox.Show(this, $"该文件未通过完整校验，当前内容没有被更改。\n\n{exception.Message}",
-                "无法导入", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, UiText.F("该文件未通过完整校验，当前内容没有被更改。\n\n{0}", exception.Message),
+                UiText.T("无法导入"), MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
 
         InsertPages(imported.Pages);
-        StatusText.Text = $"已从“{imported.Title}”插入 {imported.Pages.Count} 个大页";
+        StatusText.Text = UiText.F("已从“{0}”插入 {1} 个大页", imported.Title, imported.Pages.Count);
     }
 
     private void HymnLibrary_Click(object sender, RoutedEventArgs e)
@@ -477,7 +514,7 @@ public partial class MainWindow : Window
         if (window.ShowDialog() == true && window.SelectedPage is { } page)
         {
             InsertPages([page]);
-            StatusText.Text = $"已从歌篇库加入“{_currentPage.Title}”";
+            StatusText.Text = UiText.F("已从歌篇库加入“{0}”", _currentPage.Title);
         }
     }
 
@@ -490,11 +527,11 @@ public partial class MainWindow : Window
                 using var stream = new MemoryStream(page.ImageData, writable: false);
                 var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
                 if (decoder.Frames.Count == 0 || decoder.Frames[0].PixelWidth <= 0 || decoder.Frames[0].PixelHeight <= 0)
-                    throw new InvalidDataException("图片没有有效画面。");
+                    throw new InvalidDataException(UiText.T("图片没有有效画面。"));
             }
             catch (Exception exception) when (exception is NotSupportedException or FileFormatException or InvalidDataException)
             {
-                throw new InvalidDataException($"歌篇图片“{page.ImageFileName}”已损坏，无法读取。", exception);
+                throw new InvalidDataException(UiText.F("歌篇图片“{0}”已损坏，无法读取。", page.ImageFileName), exception);
             }
         }
     }
@@ -502,7 +539,7 @@ public partial class MainWindow : Window
     private void InsertPages(IEnumerable<ProjectionPage> pages)
     {
         var incoming = pages.Select(page => page.DuplicateForEditing()).ToArray();
-        if (incoming.Length == 0) throw new InvalidDataException("没有可插入的页面。");
+        if (incoming.Length == 0) throw new InvalidDataException(UiText.T("没有可插入的页面。"));
         var index = _currentPlan.Pages.IndexOf(_currentPage) + 1;
         foreach (var page in incoming) _currentPlan.Pages.Insert(index++, page);
         _currentPage = incoming[0];
@@ -513,7 +550,7 @@ public partial class MainWindow : Window
     {
         var invalid = System.IO.Path.GetInvalidFileNameChars();
         var safe = new string(value.Select(character => invalid.Contains(character) ? '_' : character).ToArray()).Trim();
-        return string.IsNullOrWhiteSpace(safe) ? "当前聚会" : safe;
+        return string.IsNullOrWhiteSpace(safe) ? UiText.T("当前聚会") : safe;
     }
 
     private void QuickReferenceTextBox_KeyDown(object sender, KeyEventArgs e)
@@ -528,18 +565,20 @@ public partial class MainWindow : Window
     private void AddQuickReferences()
     {
         if (_currentPage.ContentType != PageContentType.Scripture) return;
+        if (!EnsureBibleAvailable()) return;
         if (!_referenceParser.TryParseMany(QuickReferenceTextBox.Text, out var passages, out var error))
         {
-            MessageBox.Show(error, "快速输入有误", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(error, UiText.T("快速输入有误"), MessageBoxButton.OK, MessageBoxImage.Information);
             QuickReferenceTextBox.Focus();
             QuickReferenceTextBox.SelectAll();
             return;
         }
 
+        foreach (var passage in passages) passage.Capture(_bible);
         _currentPage.Passages.AddRange(passages);
         QuickReferenceTextBox.Clear();
         MarkChanged();
-        StatusText.Text = $"已向第 {_currentPlan.Pages.IndexOf(_currentPage) + 1} 页加入 {passages.Count} 处经文";
+        StatusText.Text = UiText.F("已向第 {0} 页加入 {1} 处经文", _currentPlan.Pages.IndexOf(_currentPage) + 1, passages.Count);
     }
 
     private void AddPassage_Click(object sender, RoutedEventArgs e)
@@ -573,8 +612,8 @@ public partial class MainWindow : Window
             return;
         }
 
-        var reference = _bible.Resolve(block).Reference;
-        if (MessageBox.Show($"确定删除“{reference}”吗？", "删除经文", MessageBoxButton.OKCancel, MessageBoxImage.Question) == MessageBoxResult.OK)
+        var reference = block.Resolve(_bible).Reference;
+        if (MessageBox.Show(UiText.F("确定删除“{0}”吗？", reference), UiText.T("删除经文"), MessageBoxButton.OKCancel, MessageBoxImage.Question) == MessageBoxResult.OK)
         {
             RemovePassage(block.Id);
         }
@@ -612,7 +651,7 @@ public partial class MainWindow : Window
     {
         var number = _currentPlan.Pages.IndexOf(page) + 1;
         if (number <= 0) return;
-        if (MessageBox.Show($"确定删除第 {number} 页及其中全部内容吗？", "删除页面", MessageBoxButton.OKCancel, MessageBoxImage.Warning) != MessageBoxResult.OK)
+        if (MessageBox.Show(UiText.F("确定删除第 {0} 页及其中全部内容吗？", number), UiText.T("删除页面"), MessageBoxButton.OKCancel, MessageBoxImage.Warning) != MessageBoxResult.OK)
         {
             return;
         }
@@ -638,13 +677,13 @@ public partial class MainWindow : Window
         e.Handled = true;
         var menu = new ContextMenu { FontSize = 16 };
         UiScaleService.Apply(menu, _effectiveUiScale);
-        var copy = new MenuItem { Header = "复制此页" };
+        var copy = new MenuItem { Header = UiText.T("复制此页") };
         copy.Click += (_, _) => _copiedPage = page.DuplicateForEditing();
-        var pasteBefore = new MenuItem { Header = "粘贴到此页前", IsEnabled = _copiedPage is not null };
+        var pasteBefore = new MenuItem { Header = UiText.T("粘贴到此页前"), IsEnabled = _copiedPage is not null };
         pasteBefore.Click += (_, _) => PastePage(page, before: true);
-        var pasteAfter = new MenuItem { Header = "粘贴到此页后", IsEnabled = _copiedPage is not null };
+        var pasteAfter = new MenuItem { Header = UiText.T("粘贴到此页后"), IsEnabled = _copiedPage is not null };
         pasteAfter.Click += (_, _) => PastePage(page, before: false);
-        var delete = new MenuItem { Header = "删除此页", Foreground = Brushes.Firebrick };
+        var delete = new MenuItem { Header = UiText.T("删除此页"), Foreground = Brushes.Firebrick };
         delete.Click += (_, _) => DeletePage(page);
         menu.Items.Add(copy);
         menu.Items.Add(pasteBefore);
@@ -727,12 +766,12 @@ public partial class MainWindow : Window
         if (_projectionWindow is not null && page.Id == _livePageId)
         {
             _projectionWindow.ApplyDisplayMode(page.Id, mode);
-            StatusText.Text = "显示方式已即时应用到正在投影的大页";
+            StatusText.Text = UiText.T("显示方式已即时应用到正在投影的大页");
         }
         else if (_projectionWindow is not null)
         {
             _hasUnsynchronizedChanges = true;
-            StatusText.Text = "显示方式已保存，将在本页投放时生效";
+            StatusText.Text = UiText.T("显示方式已保存，将在本页投放时生效");
         }
         RefreshPages();
     }
@@ -772,20 +811,20 @@ public partial class MainWindow : Window
         {
             _projectionWindow.ApplyImageViewMode(page.Id, mode);
             _projectionWindow.ApplyImageZoom(page.Id, zoom);
-            StatusText.Text = $"图片已切换为{ImageViewModeLabel(mode)}并即时应用到二屏";
+            StatusText.Text = UiText.F("图片已切换为{0}并即时应用到二屏", ImageViewModeLabel(mode));
         }
         else
         {
             RefreshPassages();
             if (_projectionWindow is not null) _hasUnsynchronizedChanges = true;
-            StatusText.Text = $"图片已切换为{ImageViewModeLabel(mode)}";
+            StatusText.Text = UiText.F("图片已切换为{0}", ImageViewModeLabel(mode));
         }
         UpdatePreviewControls();
         UpdateProjectionStatus();
     }
 
     private static string ImageViewModeLabel(ImageViewMode mode) =>
-        mode == ImageViewMode.FitHeight ? "适合高度" : "适合宽度";
+        mode == ImageViewMode.FitHeight ? UiText.T("适合高度") : UiText.T("适合宽度");
 
     private void ResetScroll_Click(object sender, RoutedEventArgs e)
     {
@@ -872,6 +911,7 @@ public partial class MainWindow : Window
         }
 
         menu.PlacementTarget = button;
+        UiText.ApplyDirection(menu);
         UiScaleService.Apply(menu, _effectiveUiScale);
         menu.IsOpen = true;
     }
@@ -901,8 +941,8 @@ public partial class MainWindow : Window
         _settings.BackgroundColor = theme.BackgroundColor;
         SaveAndApplyColors();
         StatusText.Text = _projectionWindow is { IsSingleScreen: false }
-            ? "已选择主题 · 点击“一键投到二屏”后生效"
-            : "已应用主题";
+            ? UiText.T("已选择主题 · 点击“一键投到二屏”后生效")
+            : UiText.T("已应用主题");
     }
 
     private void BackgroundColor_Click(object sender, RoutedEventArgs e)
@@ -919,8 +959,8 @@ public partial class MainWindow : Window
         if (Forms.Screen.AllScreens.Length < 2)
         {
             var useSingle = MessageBox.Show(
-                "当前没有检测到独立的第二显示区域。\n\n请按 Windows + P 选择“扩展”，或者改用单屏全屏模式。\n\n现在进入单屏全屏吗？",
-                "没有检测到第二屏",
+                UiText.T("当前没有检测到独立的第二显示区域。\n\n请按 Windows + P 选择“扩展”，或者改用单屏全屏模式。\n\n现在进入单屏全屏吗？"),
+                UiText.T("没有检测到第二屏"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Information);
             if (useSingle == MessageBoxResult.Yes)
@@ -1049,8 +1089,8 @@ public partial class MainWindow : Window
         }
 
         var choice = MessageBox.Show(this,
-            "是否导出保存当前聚会？\n\n是：导出并退出\n否：不保存退出\n取消：返回软件",
-            "退出圣经投影",
+            UiText.T("是否导出保存当前聚会？\n\n是：导出并退出\n否：不保存退出\n取消：返回软件"),
+            UiText.T("退出圣经投影"),
             MessageBoxButton.YesNoCancel,
             MessageBoxImage.Question);
         if (choice == MessageBoxResult.Cancel)
@@ -1096,7 +1136,7 @@ public partial class MainWindow : Window
         var smallPage = _editSmallPagePositions.GetValueOrDefault(_currentPage.Id);
         var scrollPosition = _editScrollPositions.GetValueOrDefault(_currentPage.Id);
         _projectionWindow.LoadSnapshot(_currentPage.Id, smallPage, scrollPosition);
-        StatusText.Text = singleScreen ? "正在使用单屏全屏模式" : "正在投影到第二屏";
+        StatusText.Text = singleScreen ? UiText.T("正在使用单屏全屏模式") : UiText.T("正在投影到第二屏");
         if (singleScreen)
         {
             Hide();
@@ -1121,8 +1161,8 @@ public partial class MainWindow : Window
         }
 
         StatusText.Text = _hasUnsynchronizedChanges
-            ? "当前内容已修改 · 有修改尚未投到二屏"
-            : "当前内容已修改";
+            ? UiText.T("当前内容已修改 · 有修改尚未投到二屏")
+            : UiText.T("当前内容已修改");
         UpdateProjectionStatus();
     }
 
@@ -1159,7 +1199,7 @@ public partial class MainWindow : Window
         if (image)
         {
             ImageTitleText.Text = _currentPage.Title;
-            ImageModeText.Text = $"当前：{ImageViewModeLabel(_currentPage.ImageViewMode)} · {_currentPage.ImageZoom:P0}";
+            ImageModeText.Text = UiText.F("当前：{0} · {1:P0}", ImageViewModeLabel(_currentPage.ImageViewMode), _currentPage.ImageZoom);
             PassagesList.ItemsSource = Array.Empty<PassageRow>();
             EmptyPassagesPanel.Visibility = Visibility.Collapsed;
             RefreshPreview([]);
@@ -1176,7 +1216,7 @@ public partial class MainWindow : Window
         }
 
         var rows = _currentPage.Passages
-            .Select((block, index) => new PassageRow(block, _bible.Resolve(block), index + 1))
+            .Select((block, index) => new PassageRow(block, block.Resolve(_bible), index + 1))
             .ToArray();
         PassagesList.ItemsSource = rows;
         EmptyPassagesPanel.Visibility = rows.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -1194,7 +1234,7 @@ public partial class MainWindow : Window
             var selected = _currentPage.LyricsSelectedIndices.ToHashSet();
             var lines = _currentPage.Lyrics.Select((line, index) => new LyricLineRow(
                 index + 1,
-                string.IsNullOrWhiteSpace(line) ? "（空行）" : line,
+                line,
                 _currentPage.LyricsIncludeBlankLines || !string.IsNullOrWhiteSpace(line))).ToArray();
             // WPF can preserve equal items as selected when replacing the source.
             // Clear the visual selection before restoring the model's current selection.
@@ -1223,8 +1263,8 @@ public partial class MainWindow : Window
     private void UpdateLyricsCount()
     {
         LyricsCountText.Text = _currentPage.LyricsSelectionEnabled
-            ? $"共 {_currentPage.Lyrics.Count} 行 · 已选 {_currentPage.LyricsSelectedIndices.Count} 行"
-            : $"共 {_currentPage.Lyrics.Count} 行 · 点击任意行开始选择";
+            ? UiText.F("共 {0} 行 · 已选 {1} 行", _currentPage.Lyrics.Count, _currentPage.LyricsSelectedIndices.Count)
+            : UiText.F("共 {0} 行 · 点击任意行开始选择", _currentPage.Lyrics.Count);
         LyricsClearSelectionButton.IsEnabled = _currentPage.LyricsSelectionEnabled && _currentPage.LyricsSelectedIndices.Count > 0;
     }
 
@@ -1330,7 +1370,7 @@ public partial class MainWindow : Window
             if (!_projectionWindow.TryApplyLyricsSelection(_currentPage))
             {
                 _hasUnsynchronizedChanges = true;
-                StatusText.Text = "歌词内容与投影快照不同，请重新投放本页";
+                StatusText.Text = UiText.T("歌词内容与投影快照不同，请重新投放本页");
             }
         }
         else if (_projectionWindow is not null)
@@ -1436,7 +1476,7 @@ public partial class MainWindow : Window
         if (_currentPage.ContentType == PageContentType.Lyrics)
             return ScriptureLayoutEngine.BuildLyricsScrollPage(_currentPage.Lyrics, logicalSize, _currentPage.FontAdjustment);
         var rows = _currentPage.Passages
-            .Select((block, index) => new PassageRow(block, _bible.Resolve(block), index + 1));
+            .Select((block, index) => new PassageRow(block, block.Resolve(_bible), index + 1));
         return ScriptureLayoutEngine.BuildScrollPage(
             rows,
             logicalSize,
@@ -1499,8 +1539,8 @@ public partial class MainWindow : Window
             }
             projection.ApplyFontAdjustment(live.PageId, fontAdjustment);
             StatusText.Text = _hasUnsynchronizedChanges
-                ? "字号已即时应用到二屏 · 其他编辑仍待投放"
-                : "字号已即时应用到二屏";
+                ? UiText.T("字号已即时应用到二屏 · 其他编辑仍待投放")
+                : UiText.T("字号已即时应用到二屏");
         }
         else
         {
@@ -1520,11 +1560,11 @@ public partial class MainWindow : Window
             if (_projectionWindow is not null)
             {
                 _hasUnsynchronizedChanges = true;
-                StatusText.Text = "本页字号已保存 · 点击“一键投到二屏”后生效";
+                StatusText.Text = UiText.T("本页字号已保存 · 点击“一键投到二屏”后生效");
             }
             else
             {
-                StatusText.Text = "本页字号已保存";
+                StatusText.Text = UiText.T("本页字号已保存");
             }
         }
         UpdateFontAdjustmentText();
@@ -1555,7 +1595,7 @@ public partial class MainWindow : Window
         if (page.Id == _livePageId && _projectionWindow is { } projection)
         {
             projection.ApplyImageZoom(page.Id, zoom);
-            StatusText.Text = "图片缩放已即时应用到二屏";
+            StatusText.Text = UiText.T("图片缩放已即时应用到二屏");
         }
         else
         {
@@ -1563,11 +1603,11 @@ public partial class MainWindow : Window
             if (_projectionWindow is not null)
             {
                 _hasUnsynchronizedChanges = true;
-                StatusText.Text = "图片缩放已保存 · 点击“一键投到二屏”后生效";
+                StatusText.Text = UiText.T("图片缩放已保存 · 点击“一键投到二屏”后生效");
             }
             else
             {
-                StatusText.Text = "本页图片缩放已保存";
+                StatusText.Text = UiText.T("本页图片缩放已保存");
             }
         }
         UpdatePreviewControls();
@@ -1618,7 +1658,8 @@ public partial class MainWindow : Window
             PreviewScrollViewport.ScrollToVerticalOffset(scrollPosition);
             var maximum = ScriptureLayoutEngine.MaximumScrollOffset(page, contentHeight);
             var percent = maximum <= 0 ? 100 : (int)Math.Round(scrollPosition / maximum * 100);
-            PreviewPageIndicator.Text = $"滚动 {percent}%";
+            _previewScrollPercentage = percent;
+            PreviewPageIndicator.Text = UiText.F("滚动 {0}%", percent);
         }
         else
         {
@@ -1715,16 +1756,16 @@ public partial class MainWindow : Window
     {
         if (_currentPage.ContentType == PageContentType.HymnImage)
         {
-            var imagePageLabel = _currentPage.Id == _livePageId ? "正在投影图片" : "当前大页图片";
+            var imagePageLabel = _currentPage.Id == _livePageId ? UiText.T("正在投影图片") : UiText.T("当前大页图片");
             FontAdjustmentText.Text = $"{imagePageLabel}：{_currentPage.ImageZoom:P0}";
-            ImageModeText.Text = $"当前：{ImageViewModeLabel(_currentPage.ImageViewMode)} · {_currentPage.ImageZoom:P0}";
+            ImageModeText.Text = UiText.F("当前：{0} · {1:P0}", ImageViewModeLabel(_currentPage.ImageViewMode), _currentPage.ImageZoom);
             return;
         }
         var adjustment = CurrentContextFontAdjustment();
-        var pageLabel = _currentPage.Id == _livePageId ? "正在投影页" : "当前大页";
+        var pageLabel = _currentPage.Id == _livePageId ? UiText.T("正在投影页") : UiText.T("当前大页");
         FontAdjustmentText.Text = adjustment == 0
-            ? $"{pageLabel}字号：自动"
-            : $"{pageLabel}字号：{adjustment:+0;-0}";
+            ? UiText.F("{0}字号：自动", pageLabel)
+            : UiText.F("{0}字号：{1:+0;-0}", pageLabel, adjustment);
     }
 
     private void UpdateProjectionStatus()
@@ -1733,29 +1774,29 @@ public partial class MainWindow : Window
         UpdateNavigationLabels();
         if (_projectionWindow is null)
         {
-            PreviewStatusText.Text = "尚未开始投影";
-            GoLiveButton.Content = "一键投到二屏";
+            PreviewStatusText.Text = UiText.T("尚未开始投影");
+            GoLiveButton.Content = UiText.T("一键投到二屏");
             return;
         }
 
         var liveNumber = _livePageId is Guid id
             ? _currentPlan.Pages.FindIndex(page => page.Id == id) + 1
             : 0;
-        var prefix = _isBlackout ? "二屏已黑屏 · " : string.Empty;
+        var prefix = _isBlackout ? UiText.T("二屏已黑屏 · ") : string.Empty;
         if (_hasUnsynchronizedChanges)
         {
-            PreviewStatusText.Text = $"{prefix}有修改尚未投到二屏";
+            PreviewStatusText.Text = UiText.F("{0}有修改尚未投到二屏", prefix);
         }
         else if (_currentPage.Id == _livePageId)
         {
-            PreviewStatusText.Text = $"{prefix}编辑页与二屏一致";
+            PreviewStatusText.Text = UiText.F("{0}编辑页与二屏一致", prefix);
         }
         else
         {
-            var liveDescription = liveNumber > 0 ? $"第 {liveNumber} 页" : "已冻结的现场页面";
-            PreviewStatusText.Text = $"{prefix}正在预备第 {_currentPlan.Pages.IndexOf(_currentPage) + 1} 页 · 二屏显示{liveDescription}";
+            var liveDescription = liveNumber > 0 ? UiText.F("第 {0} 页", liveNumber) : UiText.T("已冻结的现场页面");
+            PreviewStatusText.Text = UiText.F("{0}正在预备第 {1} 页 · 二屏显示{2}", prefix, _currentPlan.Pages.IndexOf(_currentPage) + 1, liveDescription);
         }
-        GoLiveButton.Content = "一键投到二屏";
+        GoLiveButton.Content = UiText.T("一键投到二屏");
     }
 
     private void UpdateNavigationLabels()
@@ -1763,32 +1804,32 @@ public partial class MainWindow : Window
         if (_currentPage.ContentType == PageContentType.Lyrics && _currentPage.LyricsSelectionEnabled)
         {
             var effect = _projectionWindow is null
-                ? "尚未开始投影"
-                : _currentPage.Id == _livePageId ? "即时更新二屏" : "仅调整准备页，不改变二屏";
-            PreviousPrimaryButton.ToolTip = $"上一小页或上一组歌词 · {effect}";
-            NextPrimaryButton.ToolTip = $"下一小页或下一组歌词 · {effect}";
+                ? UiText.T("尚未开始投影")
+                : _currentPage.Id == _livePageId ? UiText.T("即时更新二屏") : UiText.T("仅调整准备页，不改变二屏");
+            PreviousPrimaryButton.ToolTip = UiText.F("上一小页或上一组歌词 · {0}", effect);
+            NextPrimaryButton.ToolTip = UiText.F("下一小页或下一组歌词 · {0}", effect);
         }
         else
         {
             var primaryScroll = _projectionWindow?.CurrentMode == PageDisplayMode.Scroll;
-            PreviousPrimaryButton.ToolTip = primaryScroll ? "上一大页" : "上一小页";
-            NextPrimaryButton.ToolTip = primaryScroll ? "下一大页" : "下一小页";
+            PreviousPrimaryButton.ToolTip = primaryScroll ? UiText.T("上一大页") : UiText.T("上一小页");
+            NextPrimaryButton.ToolTip = primaryScroll ? UiText.T("下一大页") : UiText.T("下一小页");
         }
         var scroll = _projectionWindow?.CurrentMode == PageDisplayMode.Scroll;
-        PreviousLargePageButton.ToolTip = scroll ? "向上滚动" : "上一大页";
-        NextLargePageButton.ToolTip = scroll ? "向下滚动" : "下一大页";
+        PreviousLargePageButton.ToolTip = scroll ? UiText.T("向上滚动") : UiText.T("上一大页");
+        NextLargePageButton.ToolTip = scroll ? UiText.T("向下滚动") : UiText.T("下一大页");
     }
 
     private void UpdateLyricsOperationStatus()
     {
         if (_currentPage.ContentType != PageContentType.Lyrics) return;
         LyricsOperationStatus.Text = !_currentPage.LyricsSelectionEnabled
-            ? "点选歌词后可按选中行翻页"
+            ? UiText.T("点选歌词后可按选中行翻页")
             : _projectionWindow is null
-                ? "正在准备：尚未开始投影"
+                ? UiText.T("正在准备：尚未开始投影")
                 : _currentPage.Id == _livePageId
-                    ? "正在投影：翻页即时改变二屏"
-                    : "正在准备：翻页不改变二屏";
+                    ? UiText.T("正在投影：翻页即时改变二屏")
+                    : UiText.T("正在准备：翻页不改变二屏");
     }
 
     private void SaveAndApplyColors()
@@ -1848,7 +1889,14 @@ public partial class MainWindow : Window
         string BackgroundColor,
         double FontAdjustment);
 
-    private sealed record LyricLineRow(int Position, string Text, bool Selectable);
+    private sealed class LyricLineRow(int position, string sourceText, bool selectable) : INotifyPropertyChanged
+    {
+        public int Position { get; } = position;
+        public string Text => string.IsNullOrWhiteSpace(sourceText) ? UiText.T("（空行）") : sourceText;
+        public bool Selectable { get; } = selectable;
+        public event PropertyChangedEventHandler? PropertyChanged;
+        public void RefreshLanguage() => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Text)));
+    }
 
     private sealed record ProjectionTheme(string TextColor, string BackgroundColor);
 }

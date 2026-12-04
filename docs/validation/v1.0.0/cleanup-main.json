@@ -1,0 +1,251 @@
+{
+  "root": "D:\\圣经投影",
+  "applied": true,
+  "bytes": 17927983041,
+  "targets": [
+    {
+      "path": "installer\\__pycache__",
+      "bytes": 71131
+    },
+    {
+      "path": "obj",
+      "bytes": 6264852838
+    },
+    {
+      "path": "release\\ScriptureCompare-0.9.0-preview-Setup.exe",
+      "bytes": 292535993
+    },
+    {
+      "path": "release\\ScriptureCompare-0.9.0-preview-TEST-RESULTS.json",
+      "bytes": 1785
+    },
+    {
+      "path": "release\\ScriptureCompare-0.9.0-preview-TEST-RESULTS.txt",
+      "bytes": 1811
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-build-logs",
+      "bytes": 20514
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-BUILD-RESULTS.json",
+      "bytes": 863
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-INSTALL-MANIFEST.json",
+      "bytes": 160408
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-PACKAGE-VERIFICATION.json",
+      "bytes": 926
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-PIPELINE-RESULTS.json",
+      "bytes": 3412
+    },
+    {
+      "path": "release\\ScriptureCompare-1.0.0-PORTABLE-VERIFICATION.json",
+      "bytes": 478
+    },
+    {
+      "path": "release\\ScriptureCompare-Auto-Window-Test",
+      "bytes": 85017875
+    },
+    {
+      "path": "release\\ScriptureCompare-Auto-Window-Test.zip",
+      "bytes": 75562460
+    },
+    {
+      "path": "release\\ScriptureCompare-BibleLibrary-Test",
+      "bytes": 376677122
+    },
+    {
+      "path": "release\\ScriptureCompare-BibleLibrary-Test.zip",
+      "bytes": 324537475
+    },
+    {
+      "path": "release\\ScriptureCompare-BibleNames-Test",
+      "bytes": 376682787
+    },
+    {
+      "path": "release\\ScriptureCompare-BibleNames-Test.zip",
+      "bytes": 324543014
+    },
+    {
+      "path": "release\\ScriptureCompare-Full-UI-Test",
+      "bytes": 85027716
+    },
+    {
+      "path": "release\\ScriptureCompare-Full-UI-Test.zip",
+      "bytes": 75571752
+    },
+    {
+      "path": "release\\ScriptureCompare-Installer-Payload",
+      "bytes": 520914529
+    },
+    {
+      "path": "release\\ScriptureCompare-MultiFormat-Test",
+      "bytes": 376654410
+    },
+    {
+      "path": "release\\ScriptureCompare-MultiFormat-Test.zip",
+      "bytes": 324514394
+    },
+    {
+      "path": "release\\ScriptureCompare-Report-Test",
+      "bytes": 376695480
+    },
+    {
+      "path": "release\\ScriptureCompare-Report-Test.zip",
+      "bytes": 324552476
+    },
+    {
+      "path": "release\\ScriptureCompare-Resize-Test",
+      "bytes": 85017894
+    },
+    {
+      "path": "release\\ScriptureCompare-Resize-Test.zip",
+      "bytes": 75562718
+    },
+    {
+      "path": "release\\ScriptureCompare-SourceBooks-Test",
+      "bytes": 376689630
+    },
+    {
+      "path": "release\\ScriptureCompare-SourceBooks-Test.zip",
+      "bytes": 324548866
+    },
+    {
+      "path": "release\\ScriptureCompare-TXT-Clear-Test",
+      "bytes": 85023003
+    },
+    {
+      "path": "release\\ScriptureCompare-TXT-Clear-Test.zip",
+      "bytes": 75567700
+    },
+    {
+      "path": "release\\ScriptureCompare-TXT-Pagination-Test",
+      "bytes": 85025847
+    },
+    {
+      "path": "release\\ScriptureCompare-TXT-Pagination-Test.zip",
+      "bytes": 75570481
+    },
+    {
+      "path": "release\\ScriptureCompare-TXT-Test",
+      "bytes": 85022694
+    },
+    {
+      "path": "release\\ScriptureCompare-TXT-Test.zip",
+      "bytes": 75567421
+    },
+    {
+      "path": "release\\ScriptureCompare-UI8-Test",
+      "bytes": 376760435
+    },
+    {
+      "path": "release\\ScriptureCompare-UI8-Test.zip",
+      "bytes": 324616515
+    },
+    {
+      "path": "release\\ScriptureCompare-USFM-Fix-publish",
+      "bytes": 84462586
+    },
+    {
+      "path": "release\\ScriptureCompare-USFM-Test",
+      "bytes": 105078384
+    },
+    {
+      "path": "release\\ScriptureCompare-USFM-Test.zip",
+      "bytes": 80126115
+    },
+    {
+      "path": "release\\ScriptureCompare-Windows-x64",
+      "bytes": 85017300
+    },
+    {
+      "path": "release\\ScriptureCompare-Windows-x64.zip",
+      "bytes": 75565798
+    },
+    {
+      "path": "ScriptureCompare-Native-Source-v0.8",
+      "bytes": 422705701
+    },
+    {
+      "path": "src\\ScriptureCompare.App\\bin",
+      "bytes": 682024169
+    },
+    {
+      "path": "src\\ScriptureCompare.App\\obj",
+      "bytes": 20658647
+    },
+    {
+      "path": "src\\ScriptureCompare.Core\\bin",
+      "bytes": 611500
+    },
+    {
+      "path": "src\\ScriptureCompare.Core\\obj",
+      "bytes": 1066179
+    },
+    {
+      "path": "tests\\ScriptureCompare.App.Tests\\bin",
+      "bytes": 355375702
+    },
+    {
+      "path": "tests\\ScriptureCompare.App.Tests\\obj",
+      "bytes": 4286985
+    },
+    {
+      "path": "tests\\ScriptureCompare.Core.Tests\\bin",
+      "bytes": 99508316
+    },
+    {
+      "path": "tests\\ScriptureCompare.Core.Tests\\obj",
+      "bytes": 1349747
+    },
+    {
+      "path": "tests\\ScriptureCompare.Entry.Tests\\bin",
+      "bytes": 74921289
+    },
+    {
+      "path": "tests\\ScriptureCompare.Entry.Tests\\obj",
+      "bytes": 472652
+    },
+    {
+      "path": "third-party\\managed\\.validation",
+      "bytes": 33525061
+    },
+    {
+      "path": "tools\\maintenance\\__pycache__",
+      "bytes": 10579
+    },
+    {
+      "path": "tools\\qa\\BibleQueryBenchmark\\__pycache__",
+      "bytes": 3596
+    },
+    {
+      "path": "tools\\qa\\BibleQueryBenchmark\\bin",
+      "bytes": 49500362
+    },
+    {
+      "path": "tools\\qa\\BibleQueryBenchmark\\obj",
+      "bytes": 454095
+    },
+    {
+      "path": "tools\\sword\\SwordExport\\bin",
+      "bytes": 83576369
+    },
+    {
+      "path": "tools\\sword\\SwordExport\\obj",
+      "bytes": 10078636
+    },
+    {
+      "path": "v0.8-测试说明.txt",
+      "bytes": 3077
+    },
+    {
+      "path": "历史归档",
+      "bytes": 3408025343
+    }
+  ]
+}

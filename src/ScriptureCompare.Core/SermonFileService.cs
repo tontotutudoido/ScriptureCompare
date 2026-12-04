@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace ScriptureCompare.Core;
 
@@ -10,14 +11,16 @@ public sealed class SermonFileService
 {
     public const string FileExtension = ".scsermon";
     private const string FormatName = "ScriptureCompare.Sermon";
-    // Version 4 adds lyrics selections. Older applications must reject it rather
-    // than silently discard the new state when re-saving a document.
-    private const int CurrentFormatVersion = 4;
+    // Version 6 preserves source book identifiers beyond the legacy 66-book IDs.
+    private const int CurrentFormatVersion = 6;
+    private const int SnapshotFormatVersion = 5;
+    private const int LyricsFormatVersion = 4;
     private const int PreviousFormatVersion = 3;
     private const long MaximumFileBytes = 150 * 1024 * 1024;
     private const int MaximumPages = 1000;
     private const int MaximumPassages = 5000;
     private const int MaximumLyrics = 20000;
+    private const long MaximumSnapshotTextCharacters = 20_000_000;
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         WriteIndented = true,
@@ -33,19 +36,34 @@ public sealed class SermonFileService
         var document = new SermonDocument
         {
             Format = FormatName,
-            FormatVersion = plan.Pages.Any(UsesNewLyricsFeatures) ? CurrentFormatVersion : PreviousFormatVersion,
-            CreatedWith = "ScriptureCompare 0.9",
+            FormatVersion = plan.Pages.Any(page => page.Passages.Any(block => block.BookId is < 1 or > 66))
+                ? CurrentFormatVersion
+                : plan.Pages.Any(page => page.Passages.Any(block => block.Snapshot is not null))
+                ? SnapshotFormatVersion
+                : plan.Pages.Any(UsesNewLyricsFeatures) ? LyricsFormatVersion : PreviousFormatVersion,
+            CreatedWith = "ScriptureCompare 1.0",
             Title = string.IsNullOrWhiteSpace(plan.Name) ? "当前聚会" : plan.Name.Trim(),
             ExportedAt = DateTimeOffset.Now,
             Pages = plan.Pages.Select(ToDocument).ToList()
         };
+
+        long snapshotCharacters = 0;
+        foreach (var passage in document.Pages.SelectMany(page => page.Passages))
+        {
+            if (passage.Snapshot is not null) ValidateSnapshot(passage, ref snapshotCharacters);
+            else if (document.FormatVersion >= SnapshotFormatVersion)
+                throw new InvalidDataException("新版投影文件的经文必须完整保留正文快照，请重新选择未捕获的经文后导出。");
+        }
+        var bytes = JsonSerializer.SerializeToUtf8Bytes(document, JsonOptions);
+        if (bytes.Length > MaximumFileBytes)
+            throw new InvalidDataException("投影文件总量超过 150MB，无法导出。");
 
         var fullPath = Path.GetFullPath(path);
         var directory = Path.GetDirectoryName(fullPath)
             ?? throw new InvalidOperationException("无法确定投影文件目录。");
         Directory.CreateDirectory(directory);
         var temporaryPath = fullPath + ".tmp";
-        File.WriteAllText(temporaryPath, JsonSerializer.Serialize(document, JsonOptions));
+        File.WriteAllBytes(temporaryPath, bytes);
         File.Move(temporaryPath, fullPath, true);
     }
 
@@ -54,7 +72,7 @@ public sealed class SermonFileService
         page.LyricsPresentation != LyricsPresentation.Normal ||
         page.Lyrics.Any(string.IsNullOrWhiteSpace);
 
-    public SermonImportResult Import(string path, SpbBible bible)
+    public SermonImportResult Import(string path, IBible bible)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         ArgumentNullException.ThrowIfNull(bible);
@@ -75,10 +93,10 @@ public sealed class SermonFileService
         }
 
         ValidateDocument(document, bible);
-        return new SermonImportResult(document.Title.Trim(), document.Pages.Select(FromDocument).ToArray());
+        return new SermonImportResult(document.Title.Trim(), document.Pages.Select(page => FromDocument(page, bible)).ToArray());
     }
 
-    private static ProjectionPage FromDocument(SermonPageDocument source)
+    private static ProjectionPage FromDocument(SermonPageDocument source, IBible bible)
     {
         var page = new ProjectionPage
         {
@@ -98,13 +116,19 @@ public sealed class SermonFileService
         };
         page.Lyrics.AddRange(source.Lyrics);
         page.LyricsSelectedIndices.AddRange(source.LyricsSelectedIndices);
-        page.Passages.AddRange(source.Passages.Select(passage => new PassageBlock
+        foreach (var passage in source.Passages)
         {
-            BookId = passage.BookId,
-            Chapter = passage.Chapter,
-            StartVerse = passage.StartVerse,
-            EndVerse = passage.EndVerse
-        }));
+            var block = new PassageBlock
+            {
+                BookId = passage.BookId,
+                Chapter = passage.Chapter,
+                StartVerse = passage.StartVerse,
+                EndVerse = passage.EndVerse,
+                Snapshot = passage.Snapshot?.DeepClone()
+            };
+            block.Capture(bible);
+            page.Passages.Add(block);
+        }
         return page;
     }
 
@@ -130,14 +154,15 @@ public sealed class SermonFileService
             BookId = block.BookId,
             Chapter = block.Chapter,
             StartVerse = block.StartVerse,
-            EndVerse = block.EndVerse
+            EndVerse = block.EndVerse,
+            Snapshot = block.Snapshot
         }).ToList()
     };
 
-    private static void ValidateDocument(SermonDocument document, SpbBible bible)
+    private static void ValidateDocument(SermonDocument document, IBible bible)
     {
         if (!string.Equals(document.Format, FormatName, StringComparison.Ordinal) ||
-            document.FormatVersion is not (PreviousFormatVersion or CurrentFormatVersion))
+            document.FormatVersion is not (PreviousFormatVersion or LyricsFormatVersion or SnapshotFormatVersion or CurrentFormatVersion))
             throw new InvalidDataException("这不是受支持的圣经投影文件版本。");
         if (string.IsNullOrWhiteSpace(document.Title) || document.Title.Length > 120)
             throw new InvalidDataException("名称为空或过长。");
@@ -147,6 +172,7 @@ public sealed class SermonFileService
         var passageCount = 0;
         var lyricCount = 0;
         long imageBytes = 0;
+        long snapshotCharacters = 0;
         foreach (var page in document.Pages)
         {
             if (page is null || page.Passages is null || page.Lyrics is null || page.LyricsSelectedIndices is null || page.ImageData is null)
@@ -163,6 +189,18 @@ public sealed class SermonFileService
                 if (passageCount > MaximumPassages) throw new InvalidDataException("经文数量异常。");
                 foreach (var passage in page.Passages)
                 {
+                    if (passage is null) throw new InvalidDataException("经文记录不完整。");
+                    if (document.FormatVersion >= SnapshotFormatVersion && passage.Snapshot is null)
+                        throw new InvalidDataException("新版投影文件缺少经文正文快照，不能用当前译本补写。");
+                    if (passage.Snapshot is not null)
+                    {
+                        if (document.FormatVersion < SnapshotFormatVersion)
+                            throw new InvalidDataException("旧版投影文件不能包含译本正文快照。");
+                        if (document.FormatVersion == SnapshotFormatVersion && passage.BookId is < 1 or > 66)
+                            throw new InvalidDataException("源书卷信息需要使用新版投影文件格式保存。");
+                        ValidateSnapshot(passage, ref snapshotCharacters);
+                        continue;
+                    }
                     try { bible.Select(passage.BookId, passage.Chapter, passage.StartVerse, passage.EndVerse); }
                     catch (Exception exception) when (exception is ArgumentOutOfRangeException or InvalidDataException)
                     {
@@ -216,6 +254,57 @@ public sealed class SermonFileService
             throw new InvalidDataException("页面字号补正超出允许范围。");
     }
 
+    private static void ValidateSnapshot(SermonPassageDocument passage, ref long textCharacters)
+    {
+        var snapshot = passage.Snapshot!;
+        var selection = snapshot.Selection;
+        if (string.IsNullOrWhiteSpace(snapshot.BibleTitle) || snapshot.BibleTitle.Length > 512 ||
+            snapshot.BibleAbbreviation is null || snapshot.BibleAbbreviation.Length > 512 ||
+            selection is null || selection.Book is null || selection.Verses is null ||
+            !IsValidSourceBook(selection.Book) || string.IsNullOrWhiteSpace(selection.Book.Name) || selection.Book.Name.Length > 512 ||
+            selection.Book.ChapterCount is < 1 or > 1000 || selection.Chapter < 1 || selection.Chapter > selection.Book.ChapterCount ||
+            passage.BookId != selection.Book.Id || passage.Chapter != selection.Chapter ||
+            passage.StartVerse < 1 || passage.EndVerse < passage.StartVerse || passage.EndVerse > 10000 ||
+            selection.StartVerse < 1 || selection.EndVerse < selection.StartVerse || selection.EndVerse > 10000 ||
+            selection.Verses.Count is < 1 or > 10000)
+            throw new InvalidDataException("经文正文快照的译本、书章或范围不完整。");
+
+        var previousEnd = 0;
+        foreach (var verse in selection.Verses)
+        {
+            if (verse is null || verse.Number < 1 || verse.EndNumber < verse.Number || verse.EndNumber > 10000 ||
+                verse.Number <= previousEnd || string.IsNullOrWhiteSpace(verse.Text) || verse.Text.Length > 100000 ||
+                verse.Text.Any(character => char.IsControl(character) && character is not ('\r' or '\n' or '\t')))
+                throw new InvalidDataException("经文正文快照包含空白、重复、重叠或损坏的经节。");
+            textCharacters += verse.Text.Length;
+            if (textCharacters > MaximumSnapshotTextCharacters)
+                throw new InvalidDataException("投影文件中的经文正文总量过大。");
+            previousEnd = verse.EndNumber;
+        }
+
+        var first = selection.Verses[0];
+        var last = selection.Verses[^1];
+        if (selection.StartVerse != first.Number || selection.EndVerse != last.EndNumber ||
+            first.Number > passage.StartVerse || first.EndNumber < passage.StartVerse ||
+            last.Number > passage.EndVerse || last.EndNumber < passage.EndVerse)
+            throw new InvalidDataException("经文正文快照与所选经节范围不一致。");
+    }
+
+    private static bool IsValidSourceBook(BookInfo book)
+    {
+        if (!Enum.IsDefined(book.Testament) || book.Code is null) return false;
+        if (book.Code.Length == 0) return book.Id is >= 1 and <= 66; // Legacy v5 snapshots.
+        try
+        {
+            return BibleBookCatalog.GetCode(book.Id) == book.Code && BibleBookCatalog.GetId(book.Code) == book.Id &&
+                !BibleBookCatalog.IsSupplementary(book.Code);
+        }
+        catch (Exception exception) when (exception is ArgumentException or InvalidDataException or IndexOutOfRangeException)
+        {
+            return false;
+        }
+    }
+
     private sealed class SermonDocument
     {
         public string Format { get; set; } = string.Empty;
@@ -252,6 +341,8 @@ public sealed class SermonFileService
         public int Chapter { get; set; }
         public int StartVerse { get; set; }
         public int EndVerse { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public PassageSnapshot? Snapshot { get; set; }
     }
 }
 

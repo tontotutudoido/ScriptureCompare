@@ -1,0 +1,142 @@
+{
+  "version": "1.0.0",
+  "core_tests": "152/152",
+  "interface_checks": "73/73",
+  "actual_extracted_entry_cases": [
+    {
+      "language": "en",
+      "format": "USFM",
+      "source": "D:\\圣经投影\\cmn-cu89s_usfm.zip",
+      "executable": "D:\\圣经投影\\obj\\installer-verification\\ef8b8dd087a490fb71924d55\\ScriptureCompare.exe",
+      "profile": "D:\\圣经投影\\obj\\entry-tests\\runs\\52dff50ccb49473a803d0699aa9b0461\\en-USFM",
+      "title": "Bible Projection — QA en USFM 4a50210c",
+      "startupSeconds": 3.0694921,
+      "exitCode": 0,
+      "actualMainWindowVerified": true,
+      "savedLanguageVerified": true,
+      "mainActionsVisible": true,
+      "windowSettingsPersisted": true
+    },
+    {
+      "language": "ar",
+      "format": "USFM",
+      "source": "D:\\圣经投影\\local-data\\bibles\\engDRA_usfm.zip",
+      "executable": "D:\\圣经投影\\obj\\installer-verification\\ef8b8dd087a490fb71924d55\\ScriptureCompare.exe",
+      "profile": "D:\\圣经投影\\obj\\entry-tests\\runs\\52dff50ccb49473a803d0699aa9b0461\\ar-USFM",
+      "title": "عرض الكتاب المقدس — QA ar USFM 89c9c650",
+      "startupSeconds": 10.1114004,
+      "exitCode": 0,
+      "actualMainWindowVerified": true,
+      "savedLanguageVerified": true,
+      "mainActionsVisible": true,
+      "windowSettingsPersisted": true
+    },
+    {
+      "language": "en",
+      "format": "SWORD",
+      "source": "D:\\圣经投影\\local-data\\bibles\\engDRA1899eb.zip",
+      "executable": "D:\\圣经投影\\obj\\installer-verification\\ef8b8dd087a490fb71924d55\\ScriptureCompare.exe",
+      "profile": "D:\\圣经投影\\obj\\entry-tests\\runs\\52dff50ccb49473a803d0699aa9b0461\\en-SWORD",
+      "title": "Bible Projection — QA en SWORD a4b60ea0",
+      "startupSeconds": 6.2397496,
+      "exitCode": 0,
+      "actualMainWindowVerified": true,
+      "savedLanguageVerified": true,
+      "mainActionsVisible": true,
+      "windowSettingsPersisted": true
+    }
+  ],
+  "all_actual_entry_cases_passed": true,
+  "file_versions": {
+    "release\\ScriptureCompare-1.0.0-Setup.exe": "1.0.0.0",
+    "obj\\installer-verification\\ef8b8dd087a490fb71924d55\\ScriptureCompare.exe": "1.0.0.0",
+    "obj\\installer-verification\\ef8b8dd087a490fb71924d55\\ScriptureCompare.dll": "1.0.0.0"
+  },
+  "setup": {
+    "file": "ScriptureCompare-1.0.0-Setup.exe",
+    "bytes": 293654111,
+    "sha256": "ef8b8dd087a490fb71924d55433775ab120c8ba926fe2b4ae976950380c07d33"
+  },
+  "portable": {
+    "file": "ScriptureCompare-1.0.0-Windows-x64.zip",
+    "bytes": 331352879,
+    "sha256": "a835a72483c7197dd4ca62329d2e209acd9c7bc98d8be160c05b9c64adf31a29"
+  },
+  "installer_static_verification": {
+    "product": "ScriptureCompare",
+    "version": "1.0.0",
+    "setup": "D:\\圣经投影\\release\\ScriptureCompare-1.0.0-Setup.exe",
+    "setup_sha256": "ef8b8dd087a490fb71924d55433775ab120c8ba926fe2b4ae976950380c07d33",
+    "setup_bytes": 293654111,
+    "extract_directory": "D:\\圣经投影\\obj\\installer-verification\\ef8b8dd087a490fb71924d55",
+    "extracted_payload": "D:\\圣经投影\\obj\\installer-verification\\ef8b8dd087a490fb71924d55",
+    "payload_files_verified": 654,
+    "payload_bytes": 520914460,
+    "archive_type": "Nsis",
+    "archive_paths_checked": 659,
+    "all_payload_hashes_match": true,
+    "manifest_bytes_match": true,
+    "managed_packages_verified": 23,
+    "managed_distribution_materials_verified": 52,
+    "installer_executed": false,
+    "uninstaller_executed": false,
+    "installation_and_uninstallation_tested": false,
+    "sevenzip": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\7z.exe"
+  },
+  "portable_static_verification": {
+    "product": "ScriptureCompare",
+    "version": "1.0.0",
+    "zip": "D:\\圣经投影\\release\\ScriptureCompare-1.0.0-Windows-x64.zip",
+    "zip_bytes": 331352879,
+    "zip_sha256": "a835a72483c7197dd4ca62329d2e209acd9c7bc98d8be160c05b9c64adf31a29",
+    "files_verified": 655,
+    "all_crc_checks_passed": true,
+    "all_file_hashes_match": true,
+    "installer_executed": false,
+    "application_executed": false,
+    "checksum_file": "D:\\圣经投影\\release\\SHA256SUMS.txt"
+  },
+  "real_bible_data_hashes_preserved": true,
+  "real_user_data_unchanged": true,
+  "installer_executed": false,
+  "uninstaller_executed": false,
+  "github_pushed": false,
+  "not_verified": [
+    "Actual installation, upgrade and uninstallation",
+    "Installed shortcuts and registry entries",
+    "Interactive first-import and file chooser",
+    "Clean Windows without developer tools",
+    "Dual-screen live projection"
+  ],
+  "evidence_directory": "docs/validation/v1.0.0",
+  "note": "Temporary extraction and isolated profile paths record their execution-time locations; generated outputs may be cleaned after verification.",
+  "post_cleanup_build": {
+    "projects": 5,
+    "warnings": 0,
+    "errors": 0,
+    "log": "docs/validation/v1.0.0/post-clean-build.log"
+  },
+  "cleanup": {
+    "original_bytes": 17368884403,
+    "final_bytes": 1068591207,
+    "original_gib": 16.18,
+    "final_gib": 0.995,
+    "directories": {
+      "release": 625013107,
+      "tools": 290759961,
+      "local-data": 130450374,
+      ".git": 10316404,
+      "data": 4966761,
+      "src": 2677790,
+      "third-party": 2207821,
+      "(根目录文件)": 1421010,
+      "tests": 387847,
+      "docs": 298247,
+      "installer": 91885
+    },
+    "development_inputs_preserved": 341,
+    "post_clean_solution_projects": 5,
+    "post_clean_build_warnings": 0,
+    "post_clean_build_errors": 0
+  }
+}

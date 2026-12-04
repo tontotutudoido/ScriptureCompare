@@ -1,0 +1,130 @@
+From mboxrd@z Thu Jan  1 00:00:00 1970
+Return-Path: <SRS0=Ss9I=4B=gmail.com=corngood@sourceware.org>
+Received: from mail-qv1-xf2f.google.com (mail-qv1-xf2f.google.com [IPv6:2607:f8b0:4864:20::f2f])
+	by sourceware.org (Postfix) with ESMTPS id C13FB3858C24
+	for <gcc-patches@gcc.gnu.org>; Mon, 22 Sep 2025 18:29:20 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org C13FB3858C24
+Authentication-Results: sourceware.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=gmail.com
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org C13FB3858C24
+Authentication-Results: server2.sourceware.org; arc=none smtp.remote-ip=2607:f8b0:4864:20::f2f
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1758565760; cv=none;
+	b=nUJVjS/ICJcOsZsUUY2z3X2sm2fujy717tf73mS1bqKBw04Bjba81Y8BNQO+xfqkY7uDr+hoC9xXJYUmqR3l7zUJzoABuGfBuunNNkBhK/1eTnELpyVJ5Bjdf3mExNBnGF/FLtgHyXKdAmMa0lubC7zmuR6yFlMjSoKNshoTw/8=
+ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
+	t=1758565760; c=relaxed/simple;
+	bh=NweVSdMeu9u1vIAZbSaeYjfaoMiPPvmLHRMIEcm4bsg=;
+	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version; b=Jzg5K3vhSJjSVUQSPz9vY5oQNRBn5Lc8tAtgAqQ6OxWn7WGTA+RpxFYiBKGSmYzoxWAsk5lf5zBv6ZaiTY/N3yUVzmpBYBEK2mWJukHk1gbNp8Jr1xfJZgr75UUceEo6TWgk0fTMcl4hs5T+exFJyFvISN8XxPgRyImL+EXVub8=
+ARC-Authentication-Results: i=1; server2.sourceware.org
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org C13FB3858C24
+Authentication-Results: sourceware.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20230601 header.b=Lq+cvtY7
+Received: by mail-qv1-xf2f.google.com with SMTP id 6a1803df08f44-79a7d439efbso33311736d6.0
+        for <gcc-patches@gcc.gnu.org>; Mon, 22 Sep 2025 11:29:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1758565760; x=1759170560; darn=gcc.gnu.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to;
+        bh=pKKGC9Ji6Mp9PIYU69mzy5itKbtjZqh532jGpVIjvy0=;
+        b=Lq+cvtY71mp3oh+rOtXU6XgT1xHvIDEjJsNm4Vpo6agT2hbIRSiJxMQCvXq+retl2A
+         f6zAmPgnosie2oMyRiHzQNmkPW4vyUjW1/wjSdE1sJajVJSakA2H2TzAfA07ny3oSbsw
+         rFqr/V8SrxEl05QKgXdo+l9iTAsP5Fu16GnMLzdwquYGxfWoln1EVjJZztrbgU/BqEMm
+         irILpFHcfpuk/xpORVMhGT5ijnORiAh3UihK8S75c12etDDYytHVS7F4Mqiv9hHLXvy9
+         BOTd/5ZddUaiNwUKyU965n2FVPJrk5HRaAV0gAzvN+NDHfQePgaQgz9M9S7Z3h1GGQrP
+         iK9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1758565760; x=1759170560;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to;
+        bh=pKKGC9Ji6Mp9PIYU69mzy5itKbtjZqh532jGpVIjvy0=;
+        b=CFu1yo9jkcoNDL1ovsgDWZC2UmVWjHhD+LsVs8CB6rdDUNCZo3vBaGZbMnA/4xWP8L
+         3mWZt50jku+EUpJjdb25Jz2PkXuv0iwuCBIUuX0gOvPAqP83IVPtKtEbK4uzOvyNws9W
+         9Ffr4iIWU9L10ygbbwq4MMB6z2lb/hSzvpqNTlFqzMOYN4WJ+/CRsS117GFM+i5Y+CJv
+         +neQutsatqIlz5JQem8y3fhlMhJndLO0JnbAzPnT562oAz+bZ06Tnt61Ln7VI5MLIh9J
+         1RMo95xxVDl9Dho4mU7BlFDBamdkNMhQddqtROEvAoA8w+Sr/CD2fA9eT1zJuXN2uxJk
+         Fl3g==
+X-Gm-Message-State: AOJu0YxYQyQslAjpz6Q1uinjFbfRw3cTnfGonEB/b8yelXgGQY0XtfI2
+	XQJ0rbi0V0JQEFxwma9+7SM3kqbPdPffkIvPs7TXiDqdRVvlw0YPR54O017j+g==
+X-Gm-Gg: ASbGncuzjJsVdc2s+3gS7oEjjM8wcZNWz5hkzkr064BGaYejcpvYcy0d8PdpPzAA19O
+	1+AQCruFzKJ4OJP3tZVYnQJ0EGo/BvAtwkr9/M2bZDcqDrmLIoX0yYAlPXtyI/saTycCstLV5qn
+	S6aQDH/G/2dCMkyFpDp19u3w45u3mDxmbygz5rdZ9WL3xMxGYg/lsODqhSQul6yHgJOPbebNgYI
+	SivxLqRtpfNE0YwXJsCHMVjbdak/mFNFJNrdL7/Ivm+kAy8ciW7ZUZ0FobScJ+mWl1OftOChelZ
+	NuREWHImLW5Cu1n0VgfKOIj3x/7JVok9tbvgTVbIcfZ0B3jeOYiSM53P9pgyPRxoiTsR3G/9dZ/
+	W+2Rh1r7G/wjNu8uiT374mkVDZp73KgAtBzKICIcp6kbDgdrvgF/7vR1bjRyZToHLr3Rsl7YNkW
+	6bwGMFTtcFEqG44GcFAwIN61nLP5/RipQA
+X-Google-Smtp-Source: AGHT+IGLaV+YcSsGqoFLyFIH0CXEW/72PYI+GurpRdEmkZ0Ww8/YVgotq63SxlF4SS6UgCgQ2mq7jg==
+X-Received: by 2002:ad4:5187:0:b0:7e3:cfe5:9972 with SMTP id 6a1803df08f44-7e3cfe59a2dmr13367796d6.45.1758565759672;
+        Mon, 22 Sep 2025 11:29:19 -0700 (PDT)
+Received: from office-nix.home (hlfxns018gw-47-54-39-96.dhcp-dynamic.fibreop.ns.bellaliant.net. [47.54.39.96])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-7e0c84e402csm7756306d6.33.2025.09.22.11.29.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 22 Sep 2025 11:29:19 -0700 (PDT)
+From: David McFarland <corngood@gmail.com>
+To: gcc-patches@gcc.gnu.org
+Cc: David McFarland <corngood@gmail.com>
+Subject: [PATCH 1/2] libstdc++: fix compilation in freestanding win32
+Date: Mon, 22 Sep 2025 15:27:42 -0300
+Message-ID: <20250922182808.2599390-2-corngood@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20250922182808.2599390-1-corngood@gmail.com>
+References: <20250922182808.2599390-1-corngood@gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-9.9 required=5.0 tests=BAYES_00,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FROM,GIT_PATCH_0,RCVD_IN_DNSWL_NONE,SPF_HELO_NONE,SPF_PASS,TXREP autolearn=ham autolearn_force=no version=3.4.6
+X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on server2.sourceware.org
+List-Id: <gcc-patches.gcc.gnu.org>
+
+---
+ libstdc++-v3/libsupc++/atexit_thread.cc | 12 ++++++++++++
+ libstdc++-v3/libsupc++/unwind-cxx.h     |  8 ++++++++
+ 2 files changed, 20 insertions(+)
+
+diff --git a/libstdc++-v3/libsupc++/atexit_thread.cc b/libstdc++-v3/libsupc++/atexit_thread.cc
+index 58e611a3b5f..18279c302f7 100644
+--- a/libstdc++-v3/libsupc++/atexit_thread.cc
++++ b/libstdc++-v3/libsupc++/atexit_thread.cc
+@@ -44,8 +44,20 @@ __cxa_thread_atexit (void (_GLIBCXX_CDTOR_CALLABI *dtor)(void *),
+ #else // __USING_MCFGTHREAD__
+ 
+ #ifdef _GLIBCXX_THREAD_ATEXIT_WIN32
++
++#if _GLIBCXX_HOSTED
++using std::free;
++using std::malloc;
++#else
++// In a freestanding environment, these functions may not be available
++// -- but for now, we assume that they are.
++extern "C" void *malloc (std::size_t);
++extern "C" void free(void *);
++#endif
++
+ #define WIN32_LEAN_AND_MEAN
+ #include <windows.h>
++
+ #endif
+ 
+ // Simplify it a little for this file.
+diff --git a/libstdc++-v3/libsupc++/unwind-cxx.h b/libstdc++-v3/libsupc++/unwind-cxx.h
+index f39ea86346b..735ff0b924e 100644
+--- a/libstdc++-v3/libsupc++/unwind-cxx.h
++++ b/libstdc++-v3/libsupc++/unwind-cxx.h
+@@ -30,6 +30,14 @@
+ 
+ // Level 2: C++ ABI
+ 
++#if !_GLIBCXX_HOSTED
++#include <cstdint>
++// In a freestanding environment, these functions may not be available
++// -- but for now, we assume that they are.
++extern "C" void *malloc (std::size_t);
++extern "C" void free(void*);
++#endif
++
+ #include <typeinfo>
+ #include <exception>
+ #include <cstddef>
+-- 
+2.50.1
+
+

@@ -1,0 +1,2855 @@
+{
+  "component": "TagLibSharp",
+  "version": "2.3.0",
+  "repository": "https://github.com/mono/taglib-sharp",
+  "tag": "TaglibSharp-2.3.0.0",
+  "commit": "b5ae84f2e84087bf160bb0471420200dd2b5d809",
+  "source_url": "https://codeload.github.com/mono/taglib-sharp/tar.gz/b5ae84f2e84087bf160bb0471420200dd2b5d809",
+  "official_archive_bytes": 102053634,
+  "official_archive_sha256": "2e54eb7382991caeafd2ac414ca5ab6ca2a4d2b5fe9bba4d8abff3fc1b308195",
+  "file": "sources/taglib-sharp-2.3.0-library-source-b5ae84f2e84087bf160bb0471420200dd2b5d809.tar.gz",
+  "bytes": 1047260,
+  "sha256": "0f90bb24141ba23b4d3fac6062eb9a2bce09f599b6b5b65e0a1bb4771e4f0376",
+  "retained_files": [
+    {
+      "file": ".editorconfig",
+      "bytes": 3005,
+      "sha256": "78726fee019f08f46ddd983db1553fe45b65adcd457316c0683857322c07a977"
+    },
+    {
+      "file": ".gitattributes",
+      "bytes": 488,
+      "sha256": "5b6e5d48addd46e7f79003ac76bbce795b0f49b31b19095d3f24d7ab21d30444"
+    },
+    {
+      "file": ".github/workflows/mac.yml",
+      "bytes": 437,
+      "sha256": "c17e135b9e1f54f71c755ce7995293fbf9dceacd023acf23d9d5f93cea5fe1fc"
+    },
+    {
+      "file": ".github/workflows/ubuntu.yml",
+      "bytes": 439,
+      "sha256": "f99f839fbeb7bca2113de8aa5c2088d5ede9a4365f8f65b636ff06b664afe508"
+    },
+    {
+      "file": ".github/workflows/windows.yml",
+      "bytes": 545,
+      "sha256": "52b694176ab8c85f3affc8a7e26cf0b04a7101ba257e9b2dc3c11610a3de95da"
+    },
+    {
+      "file": ".gitignore",
+      "bytes": 304,
+      "sha256": "d025ebe50325702b02a1ef0c2377418e977a634314072738d6f3f682e10da50b"
+    },
+    {
+      "file": ".gitmodules",
+      "bytes": 138,
+      "sha256": "1a2b07d2fa638f119721b2680a4eb29506764c0dc99dee7137a9840d4b9d673a"
+    },
+    {
+      "file": "AUTHORS",
+      "bytes": 717,
+      "sha256": "90da58ec1980154bd38d9991b314dc2db9a3e8526df77ccdf8b936871231db41"
+    },
+    {
+      "file": "COPYING",
+      "bytes": 26432,
+      "sha256": "6095e9ffa777dd22839f7801aa845b31c9ed07f3d6bf8a26dc5d2dec8ccc0ef3"
+    },
+    {
+      "file": "ChangeLog",
+      "bytes": 272751,
+      "sha256": "71024174158341f346c7fd2568f279f04af55cf26d1455f73490e62877e129d2"
+    },
+    {
+      "file": "Directory.Build.props",
+      "bytes": 967,
+      "sha256": "0d68b8fb745f6c69b883f638719ef01c7aef108990a877d246f68cefbc5f76b0"
+    },
+    {
+      "file": "Directory.Build.targets",
+      "bytes": 21,
+      "sha256": "8ba116338d3f1da44239d5c727a6bfec09f781567c99fe8f5c75f92daee29479"
+    },
+    {
+      "file": "NEWS",
+      "bytes": 15251,
+      "sha256": "e0f73e4a6515bba7083de9780d0c8057c160902f04e1e73fe56a444212c3e5df"
+    },
+    {
+      "file": "README.md",
+      "bytes": 4997,
+      "sha256": "42cbbbb4055649bd978eb362721ab0d86b22091571d674b89d1cae4a4850e55d"
+    },
+    {
+      "file": "TaglibSharp.sln",
+      "bytes": 3725,
+      "sha256": "1ffc6a014f81324dd63fba3f71b7823f982439fa8c8819c41d1cb26992af845b"
+    },
+    {
+      "file": "examples/BatchSet.cs",
+      "bytes": 3023,
+      "sha256": "76baffc2e4cd7528702bbb70d11004a4c68e351eb6e10bd5670c64add1c5398c"
+    },
+    {
+      "file": "examples/GenerateTestFixture.cs",
+      "bytes": 33576,
+      "sha256": "deec3dd5c40b8bb6331153845e085d3af1a2d7e21c929f1f6f4de9a4a2c31ba2"
+    },
+    {
+      "file": "examples/ListSupportedMimeTypes.cs",
+      "bytes": 194,
+      "sha256": "e44056a4f39c46e8163e7976ce97482fa138d0fab968e2748a759b89e06d7d0f"
+    },
+    {
+      "file": "examples/ParsePhoto.cs",
+      "bytes": 2766,
+      "sha256": "eb13789a198c873a12a7b262bd6ea3ce615d508a5676390b22d80515180f5f22"
+    },
+    {
+      "file": "examples/ReadFromUri/ReadFromUri.cs",
+      "bytes": 4301,
+      "sha256": "e006ceed9c7ae09e154ed00ec8517adf809a534126cff234759f982e10822643"
+    },
+    {
+      "file": "examples/ReadFromUri/ReadFromUri.csproj",
+      "bytes": 629,
+      "sha256": "e2a2cc562878d7cd5073b44926aa38b92d72e3462b2951b92d18710cc98b62a1"
+    },
+    {
+      "file": "examples/SetPictures/SetPictures.cs",
+      "bytes": 690,
+      "sha256": "f41cdc3783c11e59d7479b795ca1b73a9ed02dd1c99fd757daf44697dcfa09ca"
+    },
+    {
+      "file": "examples/SetPictures/SetPictures.csproj",
+      "bytes": 629,
+      "sha256": "dd4a043b09e957e64b7a4234664fed4be9c33928c1ad06b95f184e074e79a994"
+    },
+    {
+      "file": "examples/StripImageData.cs",
+      "bytes": 2624,
+      "sha256": "d28945e0f78f43df5d86a48b5aa47fea080cabe82a7497bb3841d7f5deb72c66"
+    },
+    {
+      "file": "examples/covers/sample_a.jpg",
+      "bytes": 31212,
+      "sha256": "39657ce7401e8c75323c243085cb039bb16bd69c4190d7608dd7c6c6ee7b75b0"
+    },
+    {
+      "file": "examples/covers/sample_a.png",
+      "bytes": 14318,
+      "sha256": "168cfc67ef6f7299049a19855a11e8fb8dcbe1599533fbeaf86c22d6efa9c1ec"
+    },
+    {
+      "file": "examples/covers/sample_b.jpg",
+      "bytes": 32434,
+      "sha256": "22e122aa622436b4bed99695e049cb2857b99fccafc4b943c1ff7d06a37befdf"
+    },
+    {
+      "file": "examples/covers/sample_b.png",
+      "bytes": 15015,
+      "sha256": "447c9ed4dc0d1f6c4dda24f6d08927a42913c38147ed032ba9f42dc473690c0e"
+    },
+    {
+      "file": "examples/covers/sample_c.jpg",
+      "bytes": 31007,
+      "sha256": "520014028bdc9118ce782dea1260969e2a34f04d5f27360465d6d413e2ba3512"
+    },
+    {
+      "file": "examples/covers/sample_c.png",
+      "bytes": 14066,
+      "sha256": "364538873c957814d7488a0f86aa986c7c4a2280b780ce4734c755fe1b4fee96"
+    },
+    {
+      "file": "examples/extractKey.cpp",
+      "bytes": 1016,
+      "sha256": "ced3c339474f752db4862e30335542057ec73d6717869878a8319e41851a493b"
+    },
+    {
+      "file": "examples/listData.cpp",
+      "bytes": 1692,
+      "sha256": "0f0e37e29a5919432dff8e03e608cbea9bae3e483259e8f7211d7dfd1e2ddcf6"
+    },
+    {
+      "file": "src/Debug/Debug.csproj",
+      "bytes": 343,
+      "sha256": "a80bf3ac7edca9e1d313ebe4088f3ced6a102029dc62f3af21f98b1159bf2665"
+    },
+    {
+      "file": "src/Debug/Program.cs",
+      "bytes": 5850,
+      "sha256": "e34794fc164a490a74a0c89f06f11051d83d1861a1da84cf639c1e9b6e847f2e"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Collections/ByteVectorCollectionTest.cs",
+      "bytes": 1150,
+      "sha256": "4d965988818fe93f102a2bede5eb3e43490b1bab8639fe109a5d64eb047bdeb6"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Collections/ByteVectorTest.cs",
+      "bytes": 4677,
+      "sha256": "954dd467ed873dbfeed7ceb6495eaa28d960d59e098cd48be5b43f661a515170"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Collections/FileTest.cs",
+      "bytes": 6244,
+      "sha256": "c416c024e658be55a79768e256411e4ccee45231c4bbdca2c820ce5b0db4c34d"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Collections/ImageBlockFileTest.cs",
+      "bytes": 5025,
+      "sha256": "cd3da51d6fe6380dc6641c2d9585f9e6f4be4809b5d79fd450a43e0f547bee74"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Collections/StringCollectionTest.cs",
+      "bytes": 856,
+      "sha256": "455878a13f8b69de0227e1cfed77e49447cde5896982225223060f8445aa5723"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/AacFormatTest.cs",
+      "bytes": 2195,
+      "sha256": "3bf5981ae8e614b6539b76d9c10c58bfd747333e0cf0656661270abd8f35bdaf"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/AiffFormatTest.cs",
+      "bytes": 1856,
+      "sha256": "c36a30a23a088274c7191bab752802d78377f6009f777ca2ba4fa0137b8e75f7"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/AsfFormatTest.cs",
+      "bytes": 2032,
+      "sha256": "cf2c5507b0d1666f7942ffa07cae8abc98a4bcebf840695f91d41971c58cd7b8"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/AudibleFormat.cs",
+      "bytes": 3204,
+      "sha256": "c9974a38de6a97fa6d1b16e53491fca3293da7862548705e8d6b30dea04ba21f"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/AviFormatTest.cs",
+      "bytes": 1685,
+      "sha256": "7811cbecc67a4cc290d481d418b145a07c1d5b6804a25125fb8bb22ef19876eb"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/DsfFormatTest.cs",
+      "bytes": 1432,
+      "sha256": "992d3c2583c63543666521647a5c3da2ab16ef6c0402397a30b51e9eb5117f73"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/ExtendedTests.cs",
+      "bytes": 1273,
+      "sha256": "c489259a171ede24f132c90cad803187ee6a07d73b7a26699a858b75f4ad52cf"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/FlacFormatTest.cs",
+      "bytes": 3447,
+      "sha256": "f883eafb2cf0e8851fe245a179b573438827a1996b7ecd25f4ed0a9c00e21757"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/IFormatTest.cs",
+      "bytes": 183,
+      "sha256": "480bb211139520e2016b67f5827f5f4ba32d4ec2d5a283db266b849974654cfc"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/Id3BothFormatTest.cs",
+      "bytes": 4129,
+      "sha256": "6b9648921927d82b3ea62dae2d21d90fd5d7c317cc798e59a97bbb778d9b01ad"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/Id3V1FormatTest.cs",
+      "bytes": 1432,
+      "sha256": "2ddba6467c6d177a57ebe517e75dbfd84f33186ae7b1b41b9233fa20a115b307"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/Id3V24FormatTest.cs",
+      "bytes": 5019,
+      "sha256": "dd41459613d44cfbcdcb8f44c70294e5633b8016024ea898b7f75b80e41c65fa"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/Id3V2FormatTest.cs",
+      "bytes": 6749,
+      "sha256": "60e88f315147c0056d9b6004510d51bfdaa4a579c0e312c255eb1412f5cb277e"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/JpegFormatTest.cs",
+      "bytes": 3998,
+      "sha256": "1d78943dc1de405edac61013889410d7e4fdd7800af7412ca496d1de71bc16f3"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/M4aFormatTest.cs",
+      "bytes": 3394,
+      "sha256": "4de4067b6264d4e796da1f284eeac88f51eac8bd7e757dc5b33547a3f301ab5c"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/M4vFormatTest.cs",
+      "bytes": 3952,
+      "sha256": "392de6914a679b320f62451d63e3d9ff7e43fbcf200a2a23781194eadd6cfcff"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/MkvFormatTest.cs",
+      "bytes": 9148,
+      "sha256": "5391de5f8c77cc88aa32c0b7aef62763aabb7821b3fd0474ffbe8efa7f898ba2"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/MpcFormatTest.cs",
+      "bytes": 1579,
+      "sha256": "e1e560417b34684d5ee396dc7953049b0a144fb8370b04955883fdbaeb537500"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/Mpcv8FormatTest.cs",
+      "bytes": 1584,
+      "sha256": "7ee5d08eb2e4877e51188a9e98c599ad89c6d09f8f25744cf61163c773655d54"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/MpgFormatTest.cs",
+      "bytes": 3681,
+      "sha256": "32190259e6ef760e03e53a994bfcbe5479b39cf3107313e11e3376272e85b23c"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/OggFormatTest.cs",
+      "bytes": 1749,
+      "sha256": "2eef624ae2ed1fc0d35193ce8d78e4d635e6b2ff761e8dd64a78ac6dbbffffb5"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/OpusFormatTest.cs",
+      "bytes": 2645,
+      "sha256": "a4b5136774a3d0ecd09da3ce8be95873c8c42411cd8863f2d48cb1e486c7bdd0"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/StandardTests.cs",
+      "bytes": 9363,
+      "sha256": "71396ba043e49e20adc3cc6f3e577d9966706e049d20f03d2bdf1a7ad79ec7df"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/FileFormats/WavFormatTest.cs",
+      "bytes": 2279,
+      "sha256": "ab883d9dbeeacdc7872dbdce975ad37c0d227c1c2e437cf0a300add75afc8489"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Helpers.cs",
+      "bytes": 2436,
+      "sha256": "80599da1960af2c5089a023e61ecbdbcbeca97d6edcba541191e47c6a8faea50"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/AddImageMetadataTests.cs",
+      "bytes": 7882,
+      "sha256": "4370ae9e336a8d8a8493b8c5e0cc73f13cd7da3b99840994fc4f3b6b85f2c4ae"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/ArwSonyA700Test.cs",
+      "bytes": 46085,
+      "sha256": "a28e6f08c51c53496c85f104d80a60c288926c069b499051e3f81de4f5f3cb2c"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/BGO493530Test.cs",
+      "bytes": 12859,
+      "sha256": "4255474ad085b7885fac7dfa8bf733ab9290d8a91b71918f4bb49de24bf35189"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/BGO625367Test.cs",
+      "bytes": 23258,
+      "sha256": "cfebd65913cae0ff549641139a2c6135724ef82ef5f798c4110e47e846aacbd6"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/BGO631333Test.cs",
+      "bytes": 21955,
+      "sha256": "bf4c512f8d102e5eea127b887fc2de5bca909ce13fb69c127bb1d46404b661dc"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/BGO633972Test.cs",
+      "bytes": 94611,
+      "sha256": "da452574bfacdb5259cf8bd4ca3d073aa0a2c57c63e804ffc4ce345dd95ae740"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/BadCommentMarkerTest.cs",
+      "bytes": 68096,
+      "sha256": "1cc6fd35367306b20d13d22531a6db523f2eea75d7189a3b9aca6e808b231de6"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/CopyFromTest.cs",
+      "bytes": 5163,
+      "sha256": "37a034a105f40f5b3885c17b1441e13778faa8e4697a009299dadb5d1559d653"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/Cr2Canon400d1Test.cs",
+      "bytes": 149922,
+      "sha256": "139ee373b948a5a69f008a125fbd2f17af56f5e75ec2e284c13cd9249fa7b93f"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/DngLeicaM8Test.cs",
+      "bytes": 41753,
+      "sha256": "dcb39fd65d3c8a7603b085e4755078e8a8f558c9328040d4ae9b360d2e4c22d1"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/EmptyCommentTest.cs",
+      "bytes": 48442,
+      "sha256": "f90db6226469b12bbcb9246e5b1e969b940266a270d5a3d210cebb4ec96d4b9b"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/GifExiftoolLongCommentTest.cs",
+      "bytes": 2772,
+      "sha256": "0491e655b5fcb4977790a5446057fa553527ad91dacf3dc79d37f1ad9d57e0a1"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/GifExiftoolTangled1Test.cs",
+      "bytes": 1657,
+      "sha256": "01bbe88027708cfe48abfed8764c41039df97887264996b52d2d1c2a8a419d3a"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/GifExiftoolTangled2Test.cs",
+      "bytes": 1466,
+      "sha256": "176f00b02da2706c505c80dfecad2aca46ce1c58e832091eb8065bad7d7157f2"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/GifExiftoolTangled3Test.cs",
+      "bytes": 1340,
+      "sha256": "a11c8a4b6f861a61a4a9b067c8c7371e7881e551074bd76d41e433e6f1339314"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/GifExiftoolTest.cs",
+      "bytes": 1191,
+      "sha256": "4380e9bc421c919d4278a17f91919b58e022e4388f58a369dd8d039882a5fda0"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/GifGimpTest.cs",
+      "bytes": 986,
+      "sha256": "f5c142665015b6ab0a404099855bf303817e5f2ec4872df8e8e9243a1ba63ced"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/ImageTagTests.cs",
+      "bytes": 2803,
+      "sha256": "7b096e288f23a0fefdced3e5c8c969d6cd49a60e9431adebb9b4f9cd57919fe8"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/InvalidIFDEntryTypeTest.cs",
+      "bytes": 22110,
+      "sha256": "3cda291174b3f65e9ee4db711cae31faaa03ebfcd6a3888c77621ecd3ed7097e"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/InvalidIFDOffsetTest.cs",
+      "bytes": 15162,
+      "sha256": "699a9b69e9e5c3b0408309f5163b06b6845c8041d0e26efe8c7f9a637614d8d3"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/IptcTest.cs",
+      "bytes": 2117,
+      "sha256": "3ddff4b3fa3817046f58fb8af45d22ff91ba21505bc7455a978221b045ca454a"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegBGO624097Test.cs",
+      "bytes": 44121,
+      "sha256": "5f108b9c55af51736bf2e507ea969e183cc9e1026724eac39c784e73c932395d"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegCanonBibble5Test.cs",
+      "bytes": 18091,
+      "sha256": "fa332b8f7a2ad20ea98ba060da8b596ba0b7c76b332367169ff2c2e2a8dba964"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegCanonZoombrowserTest.cs",
+      "bytes": 67430,
+      "sha256": "01f8317c9b1fe0ea57db637b423572da078347eb9de3487af917408d6d577b6f"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegNikon1Bibble5Test.cs",
+      "bytes": 21090,
+      "sha256": "7a45e59a4b2fce81b121e6bf89aad9d1bce67097b59186973b6f3ef55de29269"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegNikon1Test.cs",
+      "bytes": 71938,
+      "sha256": "7198892fedfbfa96f09972838ab74dffa32555a04e342e40737422e45067fb05"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegNikon2Bibble5Test.cs",
+      "bytes": 23254,
+      "sha256": "cca3dd84656b4407e2bd76a89f2fa25f38e823f0f2eab50f9c096c9fad0823af"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegNikon2Test.cs",
+      "bytes": 4875,
+      "sha256": "2a16ecfb65aa1fa0aee66cb715220261d6de91bf9effbc5691c48145f2a8ffe3"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegNikon3Test.cs",
+      "bytes": 4760,
+      "sha256": "e4202b84c6ea440f907275db4c81312068d7b3a443f61de5d8beae1a48872002"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegNikon4Test.cs",
+      "bytes": 4601,
+      "sha256": "426264f96c96bf2b63fd7f97a7d87b63d00994b5adc261e1478200e4c6db3c83"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegNoMetadataTest.cs",
+      "bytes": 769,
+      "sha256": "3fe17594f143337b360cdbe9ebd46e262fc6cc5eda07ba2a2355e751b32b29d8"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegOlympus1Test.cs",
+      "bytes": 4386,
+      "sha256": "1ee6aaf3ec023f8a3d6a01813286c29ec0738579bd0f22cfbb8882228fe0d9b0"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegOlympus2Test.cs",
+      "bytes": 4394,
+      "sha256": "e625eb264478147ab1f672cda657cdc16038d669af5e6992036c420021b4a0a8"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegOlympus3Test.cs",
+      "bytes": 4484,
+      "sha256": "ccffd77ee998f28e1d18188d91860840f1e7797f055a45a2dcf33b5a5f89b5bc"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegOlympusCorruptMNTest.cs",
+      "bytes": 21018,
+      "sha256": "e777e3f8b0828eaa738c7b15ed0195cde8e1e15267f0e24c9250c572da10fae3"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegPanasonicTest.cs",
+      "bytes": 88559,
+      "sha256": "3b4919f11e7f4ce21e51b6e468c57d87f8e1eecb2890d31987dafd49d2b093d3"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegPropertyTest.cs",
+      "bytes": 3028,
+      "sha256": "0ae935507d1da976a082fe9dba316c347e81da074812fda334ba24cb4316978a"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegSegmentSizeTest.cs",
+      "bytes": 2423,
+      "sha256": "24d3661be835c71065928de42a41476512b61504a61eac0d2abe288bad86de28"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegSony1Test.cs",
+      "bytes": 4765,
+      "sha256": "376996095fe1180483e02d2de2df5b8d584d92d0c085499e3abfdde3ce7c3002"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegSony2Test.cs",
+      "bytes": 3951,
+      "sha256": "279cdbe1daf562fb2b6dd28fd53d5b25e07f86a33ef8048d79573013be1c900f"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/JpegTangledTest.cs",
+      "bytes": 4321,
+      "sha256": "bcc6d5e90dd223f579df6ac90460608a81f09dcb53c36c672b696a46ed014f65"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/NefNikonD90Test.cs",
+      "bytes": 57353,
+      "sha256": "4deb667b7e3380338b58d264c310abec1da169e2ecfe75e72f94abd353aa88d1"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/NullOrientationTest.cs",
+      "bytes": 15066,
+      "sha256": "a33aa8c0cb52f3cd211c1c6511b93e9a61c176edb1e1145a38b951c1535408bd"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/PefPentaxKd10Test.cs",
+      "bytes": 65104,
+      "sha256": "2d944def74d5b308432b19e993e845b34848c785f0301cd887835874e402ecab"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/PngGimpPngcrushTest.cs",
+      "bytes": 1859,
+      "sha256": "093c22b7caf4cfff1b2177877d88ac85e98075df72622c34d160f0ad68e4a5fe"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/PngGimpTest.cs",
+      "bytes": 972,
+      "sha256": "48027464e059cd62bd879eb12910f3be37955eb4321c96449cf6e2f30b9e09fa"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/RationalTest.cs",
+      "bytes": 2969,
+      "sha256": "39c1ab0deb7761a7a2eb5d73823ad43c6b4cb22d8b410b9a84a47a6fada94f2d"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/RawLeicaDigilux2Test.cs",
+      "bytes": 2170,
+      "sha256": "295eb276018de2b1a406651d0e5f8c74fda27c01e6075ca7eaff9d2248307a30"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/RecursiveIFDTest.cs",
+      "bytes": 14403,
+      "sha256": "83272d0ee74465745d8d037749505e10b59a4e2f27c362263c930c68bffe5317"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/Rw2PanasonicG1Test.cs",
+      "bytes": 63253,
+      "sha256": "2ff56d54afbe632a5feba198a3b17bc7ca48ffd2b6ba2e6d69f89596736d71a2"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/TiffCanonBibble516BitTest.cs",
+      "bytes": 47647,
+      "sha256": "924adb725c662c96e88154bc9436d2bdb8dc66e25cbd690a298debee56abc5fc"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/TiffCanonBibble58BitTest.cs",
+      "bytes": 47637,
+      "sha256": "a6f38875697383b2fc5e643e158b46f23d0a3bbe070dbf2a9b4665ee66f27f45"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/TiffCanonDpp16BitTest.cs",
+      "bytes": 103454,
+      "sha256": "0dc5a3679f2949ba0ac588a0386f6505570ef274f60325a4b0b4ccf5960443c7"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/TiffCanonDpp8BitTest.cs",
+      "bytes": 103444,
+      "sha256": "ee219867beea8e25b84dfbc2f7da7ef1f294b429f9905778b68cd383a2bce008"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/TiffGimp1Test.cs",
+      "bytes": 29990,
+      "sha256": "fade4d8471d7ec9a2dbfc76bb7a0fffc8ca5d7a64ac9a565937e988ee041f52b"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/TiffGimp2Test.cs",
+      "bytes": 69526,
+      "sha256": "7db8672c5cfa518b70ddda56c31f6abe3bba37d5b0b31c4e7a130a0d5b14315b"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/TiffNikon1Bibble516BitTest.cs",
+      "bytes": 50721,
+      "sha256": "88e395d99d866ebafa842730568dd53aa9fbac77d847cada67a659e741c0ac56"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/TiffNikon1Bibble58BitTest.cs",
+      "bytes": 50711,
+      "sha256": "240cc31fbaba0f09518b5a0b80c2659cdda8da25f55612842c23b11da03a4f0b"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/TiffNikon1ViewNX16BitTest.cs",
+      "bytes": 186116,
+      "sha256": "fe426f16748e469662610637e21ff6af0f75b2d72504414de53d876d73e6bffe"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/TiffNikon1ViewNX8BitTest.cs",
+      "bytes": 186102,
+      "sha256": "857464d0c109b90653b593d49fe413f731299257da5cfe27372d13888cc85d05"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/TiffNikon2Bibble516BitTest.cs",
+      "bytes": 52939,
+      "sha256": "d30d9c5282a8d8661527e3beff233b46f248c9ec452c2f641276eb6b8ab1e308"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/TiffNikon2Bibble58BitTest.cs",
+      "bytes": 52929,
+      "sha256": "c95f5898bbbc82949f13cc5e88e01f2f9bfc308ff841a51dbddba65ba370eb65"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/TiffNikon2ViewNX16BitTest.cs",
+      "bytes": 152270,
+      "sha256": "bbe2e1af93119bd5b80ddf3be9ea4c89c23eef9a75ce5cd5f00168ef06cde2f3"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/TiffNikon2ViewNX8BitTest.cs",
+      "bytes": 152262,
+      "sha256": "3c2e03a4c07522abc47ed3c1c03e43ea4434f70104cf6b526f9a3be3c962b28f"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/Utils.cs",
+      "bytes": 800,
+      "sha256": "cae537111f4b3af9bd71d1c53500ce3558df8c958100314d18d9d8c65ce01e66"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/Validators/CommentModificationValidator.cs",
+      "bytes": 624,
+      "sha256": "745302f91288478837cbf0d4103807442e59d6a02575087059b614cbc54e9c79"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/Validators/IMetadataInvariantValidator.cs",
+      "bytes": 314,
+      "sha256": "dbeabcb8d55768ad2275418243a1dc08141013cc70b8e785891e94065aff3b34"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/Validators/IMetadataModificationValidator.cs",
+      "bytes": 580,
+      "sha256": "99c8db795dc5774a9cf914f3a8ae72acdc35d1d25050a5fa5b15306367b64cf8"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/Validators/ImageTest.cs",
+      "bytes": 6085,
+      "sha256": "e45c1a33ed473de8f94eae607d628ba115d9f288b7439b80c6e6e80457153038"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/Validators/KeywordsModificationValidator.cs",
+      "bytes": 1539,
+      "sha256": "56b5526ed3e8d78114ee02a058ca82e7ee35af6452b8f0893e6191d8cef5e7ca"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/Validators/NoModificationValidator.cs",
+      "bytes": 850,
+      "sha256": "ffbfbe6c72efb5710eb7e78f47116d42bb89df5568ece425eb42c6af831315f3"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/Validators/PropertyModificationValidator.cs",
+      "bytes": 1415,
+      "sha256": "74d10b3acbe5f92348ff88a910decfe9ac836fd7b9d3bde6ae1ea786ace0c1b7"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/Validators/RemoveMetadataValidator.cs",
+      "bytes": 962,
+      "sha256": "1c274691221233886511df023b307859b89a5fc746d0dc49ffe34c696247ef2f"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/Validators/TagCommentModificationValidator.cs",
+      "bytes": 779,
+      "sha256": "adeb8ffd8de97f299a579c389426c2461a11031fc0f946a32018cadc3d6a6b82"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/Validators/TagKeywordsModificationValidator.cs",
+      "bytes": 1374,
+      "sha256": "0be334e0daf84d504e164798ee8427b971ac7a636b7a4d5ab3f9824d56b931df"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/Validators/TagPropertyModificationValidator.cs",
+      "bytes": 1009,
+      "sha256": "f107d263ac78e22b05482d6d3ae5f78c3094bdecb8b642868421a3f21b77c995"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/XapTest.cs",
+      "bytes": 30011,
+      "sha256": "9ad01a4865e705db35c920c1e63da7b370e5a188d04888f9832e73ad6c35459e"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/XmlNullEndedTest.cs",
+      "bytes": 666,
+      "sha256": "a8035733c33089229ed556359710ce14e323483bcacd96a0d7d5a83a5a903957"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/XmpCrashTest.cs",
+      "bytes": 964,
+      "sha256": "84aa713fb5a2681c87dbcb9a33c876f4b369b2abd16299c0c49632289b15c9ec"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/XmpSpecTest.cs",
+      "bytes": 12286,
+      "sha256": "f72f63085dc86b87b46328c85ba97ffde08c7017e648eef93781df2a2cd2f681"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Images/jpegSonyDscRX100M4.cs",
+      "bytes": 1447,
+      "sha256": "9c593663a8a164c34ccbe6f9989fedb90f79c3bcf2df5934d12bb648735dd6db"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/Performance/PerformanceTest.cs",
+      "bytes": 1262,
+      "sha256": "ab38d22755cdbc6b60f87487aad368e7205a88c2b0cfa2ec9810b711ea1348dc"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/TaggingFormats/ApeTest.cs",
+      "bytes": 25174,
+      "sha256": "d1cf6b55ade60c2b067cad2db4cb9f668d73121ea246f17fe3c5ff28abe1e622"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/TaggingFormats/AsfTest.cs",
+      "bytes": 27544,
+      "sha256": "a72c428fa99db49006e11567f57b82bec15363fab71d4c16a073fb830490e4a9"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/TaggingFormats/DivXTest.cs",
+      "bytes": 6616,
+      "sha256": "6a0cae2a72b16fefaced16d90a00c8f2e265116a1e82fea9cf19ae48b79e9cbf"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/TaggingFormats/Id3V1Test.cs",
+      "bytes": 8444,
+      "sha256": "9fe510e336e2cfc7575e8c0db520d21cea55f122c6cf67c2c743c0b34904b75c"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/TaggingFormats/Id3V2Test.cs",
+      "bytes": 51064,
+      "sha256": "b9c07e05e7237a80f24fb36b35d588cbad795fc2a7c63cc82c23bc486df245a9"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/TaggingFormats/InfoTagTest.cs",
+      "bytes": 15976,
+      "sha256": "ae03eae1412df05a20341968d36e24383a7bd31c0ec38657b03b6dea083fcf5d"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/TaggingFormats/MovieIdTagTest.cs",
+      "bytes": 7616,
+      "sha256": "977c8e48cf32c1b598fe0b304bebd89f5c67ce5c38d476bec08e1daa634f894e"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/TaggingFormats/Mpeg4Test.cs",
+      "bytes": 27434,
+      "sha256": "785d10b2c3159803600523c9db72b27d7d35d9df13e1da3bce09c4c9599e1364"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/TaggingFormats/XiphTest.cs",
+      "bytes": 30978,
+      "sha256": "39555c05f36338d513913a4d5842ec1b1cc7fa1e9599fe52b4a7c5df13ab94d0"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/TaglibSharp.Tests.csproj",
+      "bytes": 875,
+      "sha256": "4226e4121694603a4e1efde59b1dcae4e77ba43644e644f498bd08c5642c2db2"
+    },
+    {
+      "file": "src/TaglibSharp.Tests/TestPath.cs",
+      "bytes": 750,
+      "sha256": "3770ed2529988a8d5ceb3da64113745d079225f053935bb347efd665fba1de8d"
+    },
+    {
+      "file": "src/TaglibSharp/Aac/AudioHeader.cs",
+      "bytes": 11153,
+      "sha256": "deabe44f4a5b7cbd017c85880f6161006fa386bda85fe6a0f7f949b8761fee6b"
+    },
+    {
+      "file": "src/TaglibSharp/Aac/BitStream.cs",
+      "bytes": 2615,
+      "sha256": "c0731cd05e9b3a3697653fdfb59346e55a38b85d0081ad1a6c9abe3ec84f107e"
+    },
+    {
+      "file": "src/TaglibSharp/Aac/File.cs",
+      "bytes": 9032,
+      "sha256": "0e6a21f17be3a0b26435d5455d4b7d6f4dea5066dd9e83541d2260afac5d5444"
+    },
+    {
+      "file": "src/TaglibSharp/Aiff/File.cs",
+      "bytes": 14257,
+      "sha256": "6933e986bf8e5ef4c2ba87fa1330d2ca68fa64a8e4ef061969c904c10efa2293"
+    },
+    {
+      "file": "src/TaglibSharp/Aiff/StreamHeader.cs",
+      "bytes": 6976,
+      "sha256": "f8576d229d9cc2478cab7337a81575b4ae0d004ccfec3f90717a940bc8b4de30"
+    },
+    {
+      "file": "src/TaglibSharp/Ape/File.cs",
+      "bytes": 8774,
+      "sha256": "d9eecf7ff392b02724c191a1922b73fa76a71bf8ea2be352aaf14b5ef61f071f"
+    },
+    {
+      "file": "src/TaglibSharp/Ape/Footer.cs",
+      "bytes": 10537,
+      "sha256": "b094dbee40a79f7ce0a29234e842b5f73e96ecf15352ad659a05bd1a6c7edb22"
+    },
+    {
+      "file": "src/TaglibSharp/Ape/Item.cs",
+      "bytes": 13688,
+      "sha256": "c33291345a87ca2f8d3a194e1d82dd4880c3008a9a50a14e7b3a0ca8ab09de02"
+    },
+    {
+      "file": "src/TaglibSharp/Ape/StreamHeader.cs",
+      "bytes": 9637,
+      "sha256": "6393172e29168d000df663a8766ba37957af5a8c590ebf942555e1e38afe7a37"
+    },
+    {
+      "file": "src/TaglibSharp/Ape/Tag.cs",
+      "bytes": 56487,
+      "sha256": "8dad67fedd8a9c0b80af4bebfd77aefaca129b02a8d0a064bf6b6921798a7d72"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/ContentDescriptionObject.cs",
+      "bytes": 7759,
+      "sha256": "d82f26966d9d63192c709598454d9bf699e0d70369d0f4f373f9e6001c81574c"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/ContentDescriptor.cs",
+      "bytes": 11960,
+      "sha256": "5484b8da60d8ba84bd3329212712ede495a0a659b22e0147639639e65e123534"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/DescriptionRecord.cs",
+      "bytes": 16338,
+      "sha256": "0e34621e63e4ad765c1fbe6063649faf93db7daadbe76bb63d44fe3759c72014"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/ExtendedContentDescriptionObject.cs",
+      "bytes": 8154,
+      "sha256": "7cf8991382baccddd1d02c09f6d2ec2362a15112344f1fd34ae15cb91bf328e7"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/File.cs",
+      "bytes": 12517,
+      "sha256": "1a851cc6e5eebe8cc3d62b46c28969701d403311cfbf9d7bf76be53daa271a70"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/FilePropertiesObject.cs",
+      "bytes": 8186,
+      "sha256": "bca2cc1401973a90e56768a451177d21fb4c48549ba732d73e2533b0e140d922"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/Guid.cs",
+      "bytes": 3752,
+      "sha256": "e88766f6505b4153cb400e591be1f58fd7552712d9fc96291da246fb650e9e59"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/HeaderExtensionObject.cs",
+      "bytes": 4894,
+      "sha256": "54d62d4b5cf01d196235a0266a2a927e818db6f600feab354e02469383374460"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/HeaderObject.cs",
+      "bytes": 7184,
+      "sha256": "3b938366131fb2c70b40ea42274c059c065876c4f284b2689c575df047c7761b"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/MetadataLibraryObject.cs",
+      "bytes": 8894,
+      "sha256": "a83cf0cb9e14713e38eeba1e874592351b547a6119674d7c319e720cbe0b07e7"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/Object.cs",
+      "bytes": 6480,
+      "sha256": "24d0a2ed3d477fff3e4b2d31566d3050d7941ab4b2699a0fbb78343859e46b64"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/PaddingObject.cs",
+      "bytes": 3640,
+      "sha256": "c25b6826d491cf256f34f3ee4c2685dc9a235af7da308e569a8cb22e1101445d"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/StreamPropertiesObject.cs",
+      "bytes": 6885,
+      "sha256": "ea4a1efb1b5d7556e878b088ee74e1927c3298796cc5ec0f2208084a3fd76a90"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/Tag.cs",
+      "bytes": 47833,
+      "sha256": "ba717058a6baa8c1c3b3fb1169262ba5adb2f38bec5642a7fd2fecbdcabb15e4"
+    },
+    {
+      "file": "src/TaglibSharp/Asf/UnknownObject.cs",
+      "bytes": 2988,
+      "sha256": "f7955fa3115ae535f61073d0d802b93ca2741b42fa968011d9511017fd45f54d"
+    },
+    {
+      "file": "src/TaglibSharp/Audible/File.cs",
+      "bytes": 7697,
+      "sha256": "27c42b5e6df8bf083ebf5af96d7290976b00084d8255b6c37df70c911cbd2280"
+    },
+    {
+      "file": "src/TaglibSharp/Audible/Tag.cs",
+      "bytes": 8021,
+      "sha256": "a903dcb36b095cf5619a345b134c0997f4f6960a0605ea0badf2fa261df1473f"
+    },
+    {
+      "file": "src/TaglibSharp/ByteVector.cs",
+      "bytes": 87527,
+      "sha256": "ae84973d204e33e8514690ca99a7e32f589138d52c41e92adcdc90e14ef3e2fc"
+    },
+    {
+      "file": "src/TaglibSharp/ByteVectorList.cs",
+      "bytes": 8835,
+      "sha256": "24a66c3705bebaee37358e05855ddc9c01dfc66344e376c2c296c3955083f340"
+    },
+    {
+      "file": "src/TaglibSharp/CombinedTag.cs",
+      "bytes": 52763,
+      "sha256": "2f0d636c6ff05a00b3b86ed0f4d3b6c5e3c224390906e6781113f024a057f848"
+    },
+    {
+      "file": "src/TaglibSharp/CorruptFileException.cs",
+      "bytes": 5065,
+      "sha256": "31c8f00d789e2b80207f1951ae37dd2340e5288370a1b71adc6cf334475d2976"
+    },
+    {
+      "file": "src/TaglibSharp/Debugger.cs",
+      "bytes": 3658,
+      "sha256": "ea2b419c1da1eef450a61e799b9e273429f53127462f4c879e58a85798d0b49f"
+    },
+    {
+      "file": "src/TaglibSharp/Dsf/File.cs",
+      "bytes": 11964,
+      "sha256": "f6f4e8a90e2b25bfbd0351a13e21102d17476d0ac6b1f197ecffda2a227df3df"
+    },
+    {
+      "file": "src/TaglibSharp/Dsf/StreamHeader.cs",
+      "bytes": 8102,
+      "sha256": "8850a50e4fcbebf144867620c8794ff05f8db7d62bc1e95c13d03491e24c609f"
+    },
+    {
+      "file": "src/TaglibSharp/File.cs",
+      "bytes": 57601,
+      "sha256": "bafe8aa6d8292eb51e1c5ff5f92214e88dede05023fd48f69d1c1121c889d17a"
+    },
+    {
+      "file": "src/TaglibSharp/FileTypes.cs",
+      "bytes": 4518,
+      "sha256": "a5cfe79b6615f88915cdac4003e6764eae1e2c430323f28aa89c05c9585cca87"
+    },
+    {
+      "file": "src/TaglibSharp/Flac/Block.cs",
+      "bytes": 5351,
+      "sha256": "fb0da84073073b291fafe99c045e926ffbd8f6a9ec8a5dfa2518a7570500b43d"
+    },
+    {
+      "file": "src/TaglibSharp/Flac/BlockHeader.cs",
+      "bytes": 4805,
+      "sha256": "1dca1d2b9e92542f887a62164405d4087b723e8d8b64b46fe9bcb21dc04ad7d2"
+    },
+    {
+      "file": "src/TaglibSharp/Flac/File.cs",
+      "bytes": 19842,
+      "sha256": "cf0c0981fbe1c1450b1d29794ee91ffff97eb28b6d29916914fed5cd27aae1fb"
+    },
+    {
+      "file": "src/TaglibSharp/Flac/Picture.cs",
+      "bytes": 7542,
+      "sha256": "da999035de1a16e364aa31205736c1fc31055b65b329a3d87b6030532088f34a"
+    },
+    {
+      "file": "src/TaglibSharp/Flac/StreamHeader.cs",
+      "bytes": 6343,
+      "sha256": "d8027b6dbd58cce6ffc30fc719d97990a3d392a9ba3bdc760382b106e14fff89"
+    },
+    {
+      "file": "src/TaglibSharp/Genres.cs",
+      "bytes": 9372,
+      "sha256": "87f68286ea20c54c2657e3d0448bc6a93cb24f792aead0b25e3d31f98a470d8a"
+    },
+    {
+      "file": "src/TaglibSharp/Gif/Codec.cs",
+      "bytes": 1713,
+      "sha256": "127a143964cd056fa8f77a2241970a32052f7d97e01d972b6188ac3785ea2983"
+    },
+    {
+      "file": "src/TaglibSharp/Gif/File.cs",
+      "bytes": 24563,
+      "sha256": "267bc7df4bcdbb778cbbf9b5190c13018cbcfac931e88549ce4087a13c0898b8"
+    },
+    {
+      "file": "src/TaglibSharp/Gif/GifCommentTag.cs",
+      "bytes": 2369,
+      "sha256": "a6e9b95c0adb988a5cd0dfa49125823ea779c7bc2e9a05e83966c00b44ea0b27"
+    },
+    {
+      "file": "src/TaglibSharp/ICodec.cs",
+      "bytes": 7440,
+      "sha256": "98aeb21ddaff08bab8bf5580cc1950a90970e17f464eecaecbca4d645ab643fa"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/ByteIFDEntry.cs",
+      "bytes": 2636,
+      "sha256": "592360639377b1851dc6fac8a9ea7e59a4108fc3929f1f1e3ff637d832ec6741"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/ByteVectorIFDEntry.cs",
+      "bytes": 2708,
+      "sha256": "a8f8875547484876057ee5270ebbcfd66ab0125e5b37b9def075fb64e414c5d7"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/LongArrayIFDEntry.cs",
+      "bytes": 2550,
+      "sha256": "21d4b0d27af46bd2c9c911f507567127fcbfb60b6f7d2298b4c71b92c67e74c6"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/LongIFDEntry.cs",
+      "bytes": 2675,
+      "sha256": "6fc6b073966fbb1e973351acd32bc2969f7f90b32d1d683434f34c2090ace5f4"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/MakernoteIFDEntry.cs",
+      "bytes": 8500,
+      "sha256": "e75f4c45ca6869bc3d16d838bdfe6b8c302d3f901a13a5fcf267118e0ba452e8"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/Rational.cs",
+      "bytes": 4149,
+      "sha256": "a2751f13954e5367b7218e3f576468864855392b26e2055d3fcb8851826fa3f4"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/RationalArrayIFDEntry.cs",
+      "bytes": 2679,
+      "sha256": "9e7dd5d7648f30d1f89c18a3214fbb408a79021e46fd6862e79ef80ed9a07870"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/RationalIFDEntry.cs",
+      "bytes": 2799,
+      "sha256": "e717a348b73a70d52ae77d20fb63c83db584e11f6ea5f39d65fbb724563df044"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/SByteIFDEntry.cs",
+      "bytes": 2657,
+      "sha256": "13159b8b0c55a4285ee9382b4a757d4a07d492e05ce90c140997239842958331"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/SLongArrayIFDEntry.cs",
+      "bytes": 2549,
+      "sha256": "def1d4eae0954d075b87de912c38c7fafd50df50660d509dff19792f757e47e6"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/SLongIFDEntry.cs",
+      "bytes": 2683,
+      "sha256": "4ebcdcd537450ffb62720e4fe7b7deaf78193153818502ec662330fc5c24687a"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/SRational.cs",
+      "bytes": 4190,
+      "sha256": "dcd603d75bc8e66e4da46642f91ef35b0e2ac0e76f817ce8476e916e375e3342"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/SRationalArrayIFDEntry.cs",
+      "bytes": 2686,
+      "sha256": "9654d5f26a6acdbd2da23f65ed836af5a9d0c33612c435c66ab9df12c2e5a265"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/SRationalIFDEntry.cs",
+      "bytes": 2821,
+      "sha256": "8e6d51d6482f8c66b4c9a537d3fe8051c5e396929490da6519da503a1a8e6e98"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/SShortArrayIFDEntry.cs",
+      "bytes": 2562,
+      "sha256": "67f91eed3e9a80692da35f410271fc400ced70cd350584033132fe6a880ab1b1"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/SShortIFDEntry.cs",
+      "bytes": 2696,
+      "sha256": "7cd5b252a3a74ac1702c5b002b3669a3d8e26afcacde2479539383d7dc2dd55b"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/ShortArrayIFDEntry.cs",
+      "bytes": 2564,
+      "sha256": "700ce3682500741dadd25f6d0e7546a5673e0ac0d10542aa2094b13ec0490ecb"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/ShortIFDEntry.cs",
+      "bytes": 2686,
+      "sha256": "66725f8a44bebe63c0426079ade40fbdea9d2824c63f932419fd4611bb380e51"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/StringIFDEntry.cs",
+      "bytes": 2724,
+      "sha256": "9bcd4a486d415b55a1ee09aa0cf892e74fc10235acd361f14463baf4472e2ef6"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/StripOffsetsIFDEntry.cs",
+      "bytes": 4854,
+      "sha256": "30a690275f26f75e051ca19240efd371b36bfc0975606409ef1782ab17827fa1"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/SubIFDArrayEntry.cs",
+      "bytes": 2627,
+      "sha256": "73cf0c44ff01b780f144d61c87a9adeccd94e4a7e2c9da30134d68a89131ae60"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/SubIFDEntry.cs",
+      "bytes": 3437,
+      "sha256": "192bc91e08db6fa0e670d7b9e4e7be2db1c4f79b3fc428b360d827acc0eff76d"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/ThumbnailDataIFDEntry.cs",
+      "bytes": 3134,
+      "sha256": "974609fe4f7f315d21551f089f9b75248e2759fd3f6a532c0e61e64497ba615c"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/UndefinedIFDEntry.cs",
+      "bytes": 2717,
+      "sha256": "6ff37edfd4a0224237b2f18d25311a55a572a6e9f2e6c60cdfe9f1884a0c629e"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Entries/UserCommentIFDEntry.cs",
+      "bytes": 6137,
+      "sha256": "03819588d6008ad4aea238aa0216a9845918282d95636d1c9b097d8b9ed385a4"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/IFDDirectory.cs",
+      "bytes": 1033,
+      "sha256": "d786b69f4d2223808948f9e780698d53d6cd9f4e6c3f3f3a5b5294ef731ef8c0"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/IFDEntry.cs",
+      "bytes": 3577,
+      "sha256": "42635a8274e4fb2529f4d66bdc15dd618fcc0e18b1e1e11ef77b148ef8842ee3"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/IFDEntryType.cs",
+      "bytes": 2612,
+      "sha256": "8f822ac4fd5d1bdaaef6a2705b4eaf1ad884d4d8de4d1c7558e24c653c401017"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/IFDReader.cs",
+      "bytes": 32217,
+      "sha256": "b8cd80401d7277c759da09c5a51dae4834bb1bf377071e8b9717d8b621fdff7a"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/IFDRenderer.cs",
+      "bytes": 8866,
+      "sha256": "528ccdca77c60bf70a5e7a58426df65c42878792d51091413585ac158fafadd8"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/IFDStructure.cs",
+      "bytes": 15484,
+      "sha256": "b349b8cc3cb55dd80318106ab73f1377eb7c347695e90eb64d62ce37c3716955"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/IFDTag.cs",
+      "bytes": 17558,
+      "sha256": "2d22b8ae9cc17f9e120e0f3b8c53888fe2536b797f52d746ca793b6557c6b3e1"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Makernotes/Nikon3MakernoteReader.cs",
+      "bytes": 4628,
+      "sha256": "eeb3be4c63384bc6687b81ef1bcef845881bdeecdd3cd215166b417e32ff30af"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/CanonFileInfoEntryTag.cs",
+      "bytes": 2154,
+      "sha256": "cb44b5736309ac603b0e6be7ac3a222a0f04b6fbd8db04658ec6c38e90ccf72e"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/CanonMakerNoteEntryTag.cs",
+      "bytes": 3483,
+      "sha256": "338b7da76555d9fd9dcab7b4e5cc52548a2a7782ab66e93844a0be319cb986ee"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/CanonPictureInfoEntryTag.cs",
+      "bytes": 1608,
+      "sha256": "8f613d5422ed47ffb7a354cb9fffb4b841e7512da43652ffba63914ab0ce7a2a"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/ExifEntryTag.cs",
+      "bytes": 15290,
+      "sha256": "65a2ae432f71325fa4aeb46fa24162cdc545c405e0110b3fe7da729f8c4f551d"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/GPSEntryTag.cs",
+      "bytes": 8372,
+      "sha256": "dc8d3133fb260b5b5673739400762ab23e563e669a309b862d67267ae59e7783"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/IFDEntryTag.cs",
+      "bytes": 38156,
+      "sha256": "e989f881061406072e108b29b917adde632b88193b1ae927df3f93350da82a3b"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/IOPEntryTag.cs",
+      "bytes": 1831,
+      "sha256": "4a42df6a253ef577d254d6d38ffa7425b6d1b33b97e23565cd0d57999a0d6472"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/Nikon3MakerNoteEntryTag.cs",
+      "bytes": 9469,
+      "sha256": "146c07329ef64e059c0f031c597795f6ff00ebf9b2a7bf3a82602df9d659144f"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/NikonIsoInfoEntryTag.cs",
+      "bytes": 1351,
+      "sha256": "7e4e17955637f420ee0f1fa46c8d25609aa27d401564fffa31fab59b3d5bc586"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/NikonLensData3EntryTag.cs",
+      "bytes": 2392,
+      "sha256": "48dbf751db841066777dfa4b1b536e8f704dcc6cec164126f08481b5e88b275d"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/NikonPictureControlEntryTag.cs",
+      "bytes": 2166,
+      "sha256": "c062ce7d1c5e83334ee9f650cd34e3fafb736e8618fcb91821b2bf9a77b29ab3"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/NikonPreviewMakerNoteEntryTag.cs",
+      "bytes": 2811,
+      "sha256": "622b1541551e98afcc46e0db6dea37ac0038dba143b6a810fd61c81c87e0c62f"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/NikonShotInfoEntryTag.cs",
+      "bytes": 1869,
+      "sha256": "aefa4ef1c2a5b32e97ae64c9f769c2ae3a191c9f8fefc1ea05df9e5d55c37aec"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/NikonVibrationReductionEntryTag.cs",
+      "bytes": 1232,
+      "sha256": "3014a13a9d6bf645d5629d7765bcecb526c2a0992d39564bc12e37819d3a32a4"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/NikonWorldTimeEntryTag.cs",
+      "bytes": 1304,
+      "sha256": "748826619d6395eadec5466cb3b6ad332c39a31e544c33b5322e43a58ae1a558"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/OlympusMakerNoteEntryTag.cs",
+      "bytes": 7387,
+      "sha256": "3e19e19169b6432b30b2da00ab3e2d4108743d3d09d934a96368f768912aa2a0"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/PanasonicMakerNoteEntryTag.cs",
+      "bytes": 6039,
+      "sha256": "7092bf4bea576bc1cf06266f52ccec92bc515d620d2937ceb0c22fca0089bfff"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/PentaxMakerNoteEntryTag.cs",
+      "bytes": 8914,
+      "sha256": "32c725c1b81590d84474c022f007a6322e0bf7290986c7b1836efa018b249b59"
+    },
+    {
+      "file": "src/TaglibSharp/IFD/Tags/SonyMakerNoteEntryTag.cs",
+      "bytes": 5259,
+      "sha256": "0162bbe07c80311be371d637d241451204e218e689d5cff3cebebdfc7057eb01"
+    },
+    {
+      "file": "src/TaglibSharp/IIM/IIMReader.cs",
+      "bytes": 2710,
+      "sha256": "95ee85339189246cb9fcead99724b5dea01517d128c3b7d5463dd9c115c2095a"
+    },
+    {
+      "file": "src/TaglibSharp/IIM/IIMTag.cs",
+      "bytes": 2245,
+      "sha256": "c4342700a2a18ee700e932844bd724c328a8d7f38c2e123769ee4ee74fefca4a"
+    },
+    {
+      "file": "src/TaglibSharp/ILazy.cs",
+      "bytes": 1212,
+      "sha256": "02d694f13a6e0798d0cbaf285072ee2db742c65fdf9de4a37bb539adb035a577"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v1/StringHandler.cs",
+      "bytes": 2207,
+      "sha256": "cbc909f07a858c23433bbb61f3269a0749a833e80a0ff4e8a69f7c6e01d47b94"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v1/Tag.cs",
+      "bytes": 13011,
+      "sha256": "be5da4e38b17cea9dcbc75f8e1b8e9c087b9695faa15bb05e6b43da7598bac81"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/EventTimeCode.cs",
+      "bytes": 1023,
+      "sha256": "dfa8f8632d9eebf1b19421a99ff6eae3d01b1b6f314a6edf925fd08b617b3cf5"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/EventType.cs",
+      "bytes": 2241,
+      "sha256": "e83686d04728fce4d043de66c8129529dcfd4b9e695a45d700c44eb6488b236e"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/ExtendedHeader.cs",
+      "bytes": 3263,
+      "sha256": "91ef8ab87b99a0d1ffbd11e2b5815a56abb9a7a8e34640f31b641cc9af614e8e"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Footer.cs",
+      "bytes": 7606,
+      "sha256": "e2f2cd327cb528109f5e83002cf268b084dc329360dbd418626fab29bf082fff"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frame.cs",
+      "bytes": 15395,
+      "sha256": "633e0090cd8ce8224a90fc9416474b987563519c80690791f1f428028fbb4573"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/FrameFactory.cs",
+      "bytes": 11070,
+      "sha256": "bc808caafedec1c14b8931dd14c9e6de7f86a52a8e4c69b0832e3a1986bc1cf3"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/FrameHeader.cs",
+      "bytes": 11951,
+      "sha256": "1ddc4a1999a04c42da0ecac36edd0288844636a3e42f484399417cc7b9557686"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/FrameTypes.cs",
+      "bytes": 5392,
+      "sha256": "84fbf032147df3087db62193ef88f49bc0e92646e28f10decaa93fbe98d2cc52"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/AttachmentFrame.cs",
+      "bytes": 34212,
+      "sha256": "1bbfd4ab4950bd4f9f4d7e0d0b15eda1edca80ed2aedb773071512b26de6ffe5"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/ChapterFrame.cs",
+      "bytes": 9115,
+      "sha256": "0506428eb4b135f8993bdad1f12f073b88581f889ad58bc26b7b5619b4f56d36"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/CommentsFrame.cs",
+      "bytes": 15212,
+      "sha256": "3795f90abe5d90e697f18f7ca113a27cdad00235a60f378c4e1d85ac2fb3ffbc"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/EventTimeCodeFrame.cs",
+      "bytes": 10112,
+      "sha256": "e424ef57df13baa3a12ebea33b3f76aca58e4cc586783ee740053ebda9fb7fdd"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/MusicCdIdentifierFrame.cs",
+      "bytes": 9458,
+      "sha256": "2fdaf627544fdda842eb6b93177b9e1834a9eedb7fac2e8ec7f56d2405d52943"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/PlayCountFrame.cs",
+      "bytes": 10079,
+      "sha256": "b35445df48975d5329bceedc29b66b2178a00a07e562e6c9d986cbfb3f616553"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/PopularimeterFrame.cs",
+      "bytes": 7992,
+      "sha256": "fe69b0ead28133f865dfa6f1df048e11694dfae79321e9a1795a01cf9d069f13"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/PrivateFrame.cs",
+      "bytes": 12696,
+      "sha256": "d9a950445812cd9c7516727f9c98953553f08579eeceb5a753af4b0d46be106d"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/RelativeVolumeFrame.cs",
+      "bytes": 15654,
+      "sha256": "2d290c53af7bb0ab64c30d6ee81dd63c3198001baeea36e6c08409c5059407d5"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/SynchronizedLyricsFrame.cs",
+      "bytes": 16973,
+      "sha256": "9b6ab31fb9c946a166e5b631433a2b16fcbc9e3b09f533292f094c6aac1ac3cd"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/TableOfContentsFrame.cs",
+      "bytes": 9027,
+      "sha256": "6a06deb697792cec771dc0e8ded4cb046b6f2aa3fb06b3f4b9a0bcecd6d5bfe5"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/TermsOfUseFrame.cs",
+      "bytes": 10189,
+      "sha256": "3261765fb87db6f5d146bcf9bc8537455e8f678043b4a42d655f18fc86b96376"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/TextIdentificationFrame.cs",
+      "bytes": 46427,
+      "sha256": "8efc1d3e420b5ca9d56da8f7ff7d0999d47947d9ae54107c37f4c99eeabc4beb"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/UniqueFileIdentifierFrame.cs",
+      "bytes": 8471,
+      "sha256": "7fe75427a6d0a142a201c7b3531d1b422f7ae51b1ba8fa9978e5cf961c2f48bd"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/UnknownFrame.cs",
+      "bytes": 5041,
+      "sha256": "f7d501ac134af3978134871b5dc18a2195d60bf2a118d868a1ea8f485f41f00d"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/UnsynchronisedLyricsFrame.cs",
+      "bytes": 14393,
+      "sha256": "0f499b4e04c29af2097155619c89ca1fa433616954a4b358b568f9549b7c1901"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Frames/UrlLinkFrame.cs",
+      "bytes": 23396,
+      "sha256": "d08ed9c53ca01f3a6826d292d00d3568c6a487504ae6dc392f8f24abc538d641"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Header.cs",
+      "bytes": 8113,
+      "sha256": "b7f42fd55aae5f82e35eaf49e9ffd4111ef9b8c9cf915b07a145366c71e7f9ac"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/SynchData.cs",
+      "bytes": 4553,
+      "sha256": "51ab40f76a3022cfbe3e46e20991b7d0598be7e498625b7b8fc2258fed53247f"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/SynchedTextType.cs",
+      "bytes": 1959,
+      "sha256": "6de8870b8aff8620db949b7a558a05133e28e0603570b2341e08a63b70766b92"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/Tag.cs",
+      "bytes": 77532,
+      "sha256": "a26e9a73f774898da0c46be23aeef447bf71e097de85396334e20c320ebeead4"
+    },
+    {
+      "file": "src/TaglibSharp/Id3v2/TimestampFormat.cs",
+      "bytes": 1474,
+      "sha256": "1369cc0f604c2bcce3c81382ca8862bee77c7f8cb4d9b13fcf22ec678eb855ef"
+    },
+    {
+      "file": "src/TaglibSharp/Image/Codec.cs",
+      "bytes": 4152,
+      "sha256": "b1b7c7a9b4814d826b5c6fff56747c1ccbb04cb342a4ca5b57a8eecd9e86382b"
+    },
+    {
+      "file": "src/TaglibSharp/Image/CombinedImageTag.cs",
+      "bytes": 15507,
+      "sha256": "4d747da31e6c61b9c2f0a7de400d82e6bc558f9960f92f1a51414c355662ab7c"
+    },
+    {
+      "file": "src/TaglibSharp/Image/File.cs",
+      "bytes": 6282,
+      "sha256": "5590f7ac2bd9df710cc28486152da852c56988cd54f1a2ce7bcaaaf7dcc64fcb"
+    },
+    {
+      "file": "src/TaglibSharp/Image/ImageBlockFile.cs",
+      "bytes": 9437,
+      "sha256": "950f7e4fa1f6bd00dc3381ca03501e2e18f2636091daabc82e2679b65abd4d6d"
+    },
+    {
+      "file": "src/TaglibSharp/Image/ImageOrientation.cs",
+      "bytes": 2313,
+      "sha256": "3e5cf953537352d210df69d93c1c4a8ccece75886baf18ab37318270e3bf6968"
+    },
+    {
+      "file": "src/TaglibSharp/Image/ImageTag.cs",
+      "bytes": 6489,
+      "sha256": "c7678ec4948254e9f0edc3b1dc4ea5687a84dcd3134523ef0090a7b33c7500d1"
+    },
+    {
+      "file": "src/TaglibSharp/Image/NoMetadata/File.cs",
+      "bytes": 6293,
+      "sha256": "891cb9bb4eabdb05b147aa066286d3b1fe6ced689a0aee080fb2db1ebec879f3"
+    },
+    {
+      "file": "src/TaglibSharp/Jpeg/Codec.cs",
+      "bytes": 1896,
+      "sha256": "f4c2e2dff4a114ae91e3375c7c03160c62881ef8b72e95326adf067d7820ce38"
+    },
+    {
+      "file": "src/TaglibSharp/Jpeg/File.cs",
+      "bytes": 23891,
+      "sha256": "98d6947acc2ad52d6e692180bb6af806567ba1e3aed62ba9cc93d2ec1d9fbf3d"
+    },
+    {
+      "file": "src/TaglibSharp/Jpeg/JpegCommentTag.cs",
+      "bytes": 2303,
+      "sha256": "b5383f669a9046ee3bfa3539222fd07889f4abe6e14a0d76b31d6fe8abce4b65"
+    },
+    {
+      "file": "src/TaglibSharp/Jpeg/Marker.cs",
+      "bytes": 6762,
+      "sha256": "1032854d1e872894c13503efe43ebeac909a92edb473dd6959bcab63eb2e98cc"
+    },
+    {
+      "file": "src/TaglibSharp/Jpeg/Table.cs",
+      "bytes": 2024,
+      "sha256": "bc328dc2de728b807c5ba9c7c66a0aece68babf4c1d5f605afec674aee0a6955"
+    },
+    {
+      "file": "src/TaglibSharp/ListBase.cs",
+      "bytes": 11492,
+      "sha256": "dfecbd9f8a2711094f595a6f71785cfd113f70cb1d9d217e5a5d4d89750266da"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/Attachment.cs",
+      "bytes": 5989,
+      "sha256": "2f463c1ff3c678e7387845668dcae594b8c263bdc425ebbb6816e8c5cfb4cc25"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/AudioTrack.cs",
+      "bytes": 3450,
+      "sha256": "cdbe6845ea4001e44c6bdfcefd8c9a4d6990557d9276035bb5f824a19b7f2796"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/EBMLElement.cs",
+      "bytes": 10070,
+      "sha256": "77afcd8b7cb93ac9a1115ea63d19d455e8728cf7bf7a29a0c08c545b676e5a7c"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/EBMLIDs.cs",
+      "bytes": 1907,
+      "sha256": "edc8e4bed3751c6c8e4680c6b80c507c99697b66b75097896833c11c7e79a4c5"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/EBMLreader.cs",
+      "bytes": 12982,
+      "sha256": "39b90defc1093940807665d23b817843bdca2974160fad201856cbed6fe3115e"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/File.cs",
+      "bytes": 42665,
+      "sha256": "34268cf2353d8bfdd62146c5453ebe85a38f607e9e3224c399f3cc4096db311a"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/IUIDElement.cs",
+      "bytes": 2859,
+      "sha256": "75f976e213f8b54f6808ebe2698dafe6fc98ab2496ac022e30412f087c48c904"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/MatroskaIDs.cs",
+      "bytes": 12900,
+      "sha256": "ad46acc366f5cd09a519ac82e187998521ca56e9b7b8e4f0d4027f5380440d00"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/SimpleTag.cs",
+      "bytes": 3031,
+      "sha256": "9fc06eff84f2489c1ccc2f58561f5631c67009d63cd4cb36a05365acf6946825"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/SubtitleTrack.cs",
+      "bytes": 2236,
+      "sha256": "8e7393b54719cc2f57c6d600368940c8a7b17dc297df7850301836a1d74d23ae"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/Tag.cs",
+      "bytes": 39403,
+      "sha256": "04db2f2457c128f0d735f2ccfb094d44c8b3bed9fea5c8f85317320d9fa3eb82"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/Tags.cs",
+      "bytes": 7655,
+      "sha256": "ffeaf2f5e0295000a50e732a53404f3815833476145066a45cf04d687a8cf1c1"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/TargetType.cs",
+      "bytes": 3886,
+      "sha256": "198a2ae5f8d6d9d4749f88f9a595a17b7352b465f4742c202ef45beb6480698a"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/Track.cs",
+      "bytes": 4190,
+      "sha256": "feef3451f2b53db36da69517826bedb6c02eab1e9750b861cc579700bccaa534"
+    },
+    {
+      "file": "src/TaglibSharp/Matroska/VideoTrack.cs",
+      "bytes": 4606,
+      "sha256": "bd047bf48a8aecd680521e873d827b96bbec4448ef80a75ee865e2a90ce52dea"
+    },
+    {
+      "file": "src/TaglibSharp/Mpc/File.cs",
+      "bytes": 7946,
+      "sha256": "7e3032625e5e7d997255856dd000b2a8efcb3259df3940d25f4ad34627fdacdb"
+    },
+    {
+      "file": "src/TaglibSharp/Mpc/StreamHeader.cs",
+      "bytes": 12915,
+      "sha256": "8c6497886c92aadad6cc50fd98dc95ec2c84b49b14706bf455a15f35485b5ea1"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg/AudioFile.cs",
+      "bytes": 10899,
+      "sha256": "6f494083241342c16f5f1382dbdfda60f1fe1201e8dc1b5753e7a2323d862f63"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg/AudioHeader.cs",
+      "bytes": 21343,
+      "sha256": "741b7ee3f647a5c84bbb80635f6db39887263db5c9284c1bd58fa56ab1cdeb0f"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg/File.cs",
+      "bytes": 20748,
+      "sha256": "2ed560200dc3c9e2886e719df04d7ba231b385a33fad2b5fc7b1afe1dae3dbc8"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg/VBRIHeader.cs",
+      "bytes": 4924,
+      "sha256": "4a5109aa89c38621fc2a4db973544dda50836d4aa7812acde9924f382b49d3f8"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg/VideoHeader.cs",
+      "bytes": 5045,
+      "sha256": "594d2137e6a6390a2928846ac06929a771efed1e0724ad51f9b76f4b11acf73e"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg/XingHeader.cs",
+      "bytes": 5330,
+      "sha256": "1932c233a334015e85fcc0a5339ddc10836e46c2a443f49030fbec3bd129a082"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/AppleTag.cs",
+      "bytes": 57485,
+      "sha256": "18388a51894de519b2b4c77f5b09413f86eb63bd0adb893a39cda5fac7b898b7"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Box.cs",
+      "bytes": 15988,
+      "sha256": "b7c7687d32a354afa762ce8c9cc97934c05636ea57fb3c2255389753a3a51387"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/BoxFactory.cs",
+      "bytes": 8712,
+      "sha256": "120e1dc5eb2db40e7bce91b5a31e2a5f8bb2fddbd08dff83b8ef98a02769e5d8"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/BoxHeader.cs",
+      "bytes": 11556,
+      "sha256": "4ea940cd922451d1ca450910f814fc53f0ab401f3d1988c779a758de31adce18"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/BoxTypes.cs",
+      "bytes": 5217,
+      "sha256": "39faff60619745e8e79cf0a19b44fc4cbe902f91d343e1f3104a7ccff491a51a"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/AppleAdditionalInfoBox.cs",
+      "bytes": 3646,
+      "sha256": "d946085dcb5b5e08949dd1ec540caaf01deba97ab79bc5193632fec3a413d97e"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/AppleAnnotationBox.cs",
+      "bytes": 2934,
+      "sha256": "c91dc23c71263e0dd5a501a437c2b3978cd518beecef4aba27e12ab9d7da7ddd"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/AppleDataBox.cs",
+      "bytes": 5555,
+      "sha256": "ca0d280ebe9581575f99104950a7535e0835f5f4bb134d83ba93be6290f0a925"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/AppleElementaryStreamDescriptor.cs",
+      "bytes": 13798,
+      "sha256": "a4bd60c0d4afb9debab317994bd7b8c28e66f14fc51fa8c7e73aa382dc1f05eb"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/AppleItemListBox.cs",
+      "bytes": 2752,
+      "sha256": "b0e0ce352fc3a9f587813b57d5ac853c66a64b178f78bda021d6718931dc6983"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/FullBox.cs",
+      "bytes": 5859,
+      "sha256": "1ec76c63ce50ef53b5d45eda3896082fb0d0471035912c36335b8f4bcbd99cb9"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/IsoAudioSampleEntry.cs",
+      "bytes": 6502,
+      "sha256": "a68a30a0d53ea8a044d83fe6d5d4803615e3fe5379f944b8d45f421e9be5ceb3"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/IsoChunkLargeOffsetBox.cs",
+      "bytes": 5517,
+      "sha256": "81855a46d3430d37b064fef6aa073f358c8ab9ee358c6ebeec995fb022537cca"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/IsoChunkOffsetBox.cs",
+      "bytes": 5467,
+      "sha256": "5f26bd99fcbf115a18a63e9bb16e39afb770e653ec17f3a8587af177a50b7b6d"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/IsoFreeSpaceBox.cs",
+      "bytes": 3281,
+      "sha256": "a32c19778f4448a77687ce286c2dd3cb5c248fc9564f41eca58e161ee6a26654"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/IsoHandlerBox.cs",
+      "bytes": 4573,
+      "sha256": "e14e794a8997567192157d7ed1a3de639783db739254c7209a60484ab0e59cf7"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/IsoMetaBox.cs",
+      "bytes": 3551,
+      "sha256": "ea40f4cd32ad7e64dd7abc5d7abfde2221a462a30ec343913fe5788d904c108d"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/IsoMovieHeaderBox.cs",
+      "bytes": 6564,
+      "sha256": "3b207bbd476819bfd860d7acb5aaf431d735551a83d9c330f075944a3be09c8c"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/IsoSampleDescriptionBox.cs",
+      "bytes": 3476,
+      "sha256": "daf78cc67e4598142d1f03d53de7eb8c39689f01bf6b31310313f9e34ccc7bf7"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/IsoSampleEntry.cs",
+      "bytes": 2988,
+      "sha256": "6e44818025fa0acf1281c86cd3d57c7278dfcfa985cc2c1a3b5032b7609983b4"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/IsoSampleTableBox.cs",
+      "bytes": 2595,
+      "sha256": "e7a1a7d944caa71724c09d5a9e031baa43b449f835461572dbb5e2bd0f6e25f8"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/IsoUserDataBox.cs",
+      "bytes": 3307,
+      "sha256": "20f739995f0e7955e7ac42bd41864b64f86c48b24f351568821ad072c44d1914"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/IsoVisualSampleEntry.cs",
+      "bytes": 5229,
+      "sha256": "3ba811993b5b5bfcec7e8eaa31571704ba07128778a29c8f098335ed34ee4ba7"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/TextBox.cs",
+      "bytes": 2563,
+      "sha256": "73e1af22067d9418be0d8f0eaee9cd8eca53dabc99ac2b0c176ea3a2689d941f"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/UnknownBox.cs",
+      "bytes": 2664,
+      "sha256": "1ce2aec8f782637e5b41b85d8ce0e567fd03d3a858237a5ee137ae169db71a1e"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/Boxes/UrlBox.cs",
+      "bytes": 2558,
+      "sha256": "cc8aa22e358610f033495e43824133912bad91eb9cc177c57038c56fd6c8c8a1"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/File.cs",
+      "bytes": 13553,
+      "sha256": "abb4f18689a5bb04b1cd208663c3be36e5efa7faef2e6bccd27b5f6772d16760"
+    },
+    {
+      "file": "src/TaglibSharp/Mpeg4/FileParser.cs",
+      "bytes": 18578,
+      "sha256": "733ad17a3e52f0adb45a956548e134c9e0c209506beebc298a197db07cfed8e1"
+    },
+    {
+      "file": "src/TaglibSharp/NonContainer/EndTag.cs",
+      "bytes": 10502,
+      "sha256": "92d68298e78b0100cf4390a7ef05fad2df8d94b2e88f47dd82b53bbf2cbd0a3c"
+    },
+    {
+      "file": "src/TaglibSharp/NonContainer/File.cs",
+      "bytes": 12825,
+      "sha256": "235ea766ef7cc49d6c621d562a933182283240f3507c6c47cd9c9163bcfb23c0"
+    },
+    {
+      "file": "src/TaglibSharp/NonContainer/StartTag.cs",
+      "bytes": 9361,
+      "sha256": "21d49bf3c0747bc67b5b156be340917769d05d78c79624570ca01bd45ff986ee"
+    },
+    {
+      "file": "src/TaglibSharp/NonContainer/Tag.cs",
+      "bytes": 7594,
+      "sha256": "f1d46df6ffdc56008617e0f9a4e59773ac8a7d5ea9ae4b8735b60553c02df75c"
+    },
+    {
+      "file": "src/TaglibSharp/Ogg/Bitstream.cs",
+      "bytes": 6087,
+      "sha256": "974c4f0abd5d880bea90ae2ae0e35b5de5840a1001ffb19ff49257060854cbce"
+    },
+    {
+      "file": "src/TaglibSharp/Ogg/Codec.cs",
+      "bytes": 9245,
+      "sha256": "d8e78219342938491a7a493bcd45c0b3b1e6f7218e5c43b104235bb0b839b3a9"
+    },
+    {
+      "file": "src/TaglibSharp/Ogg/Codecs/Opus.cs",
+      "bytes": 10684,
+      "sha256": "4e40e9f82c15eebf5f5e4c7d074dd240d4b76440e193c26ad4974ca3cc0ccadf"
+    },
+    {
+      "file": "src/TaglibSharp/Ogg/Codecs/Theora.cs",
+      "bytes": 10445,
+      "sha256": "3695a36e772f72d46a8b7db1edeb3deb1cd7e805d8e49346ff5b8c31a3aa1073"
+    },
+    {
+      "file": "src/TaglibSharp/Ogg/Codecs/Vorbis.cs",
+      "bytes": 9564,
+      "sha256": "8291e21dbba77d9890e94a97c9d00bfbf48f435120b76cb85c0856d614966bf8"
+    },
+    {
+      "file": "src/TaglibSharp/Ogg/File.cs",
+      "bytes": 12182,
+      "sha256": "f075aea8dd3733b95089c643029667ca70658da82cc29a9327ec3f2e01bcb072"
+    },
+    {
+      "file": "src/TaglibSharp/Ogg/GroupedComment.cs",
+      "bytes": 45947,
+      "sha256": "c2f57334a98429d208ea55eb37fc6fe64ba957c001c8cf4a2f21869c115a8c90"
+    },
+    {
+      "file": "src/TaglibSharp/Ogg/Page.cs",
+      "bytes": 8301,
+      "sha256": "bde08357a52181da9c84001edb174cbdf246203c409aae6241621aa40d58035e"
+    },
+    {
+      "file": "src/TaglibSharp/Ogg/PageHeader.cs",
+      "bytes": 14973,
+      "sha256": "59f1f14c16bc3dd13a499be041f146414c3afae5f2b75e4fd82a2b892b96d1d4"
+    },
+    {
+      "file": "src/TaglibSharp/Ogg/Paginator.cs",
+      "bytes": 7222,
+      "sha256": "880b5eb3053645fe6c12ca9573996c7745187ab09c004d25344da50be4a19ff9"
+    },
+    {
+      "file": "src/TaglibSharp/Ogg/XiphComment.cs",
+      "bytes": 52171,
+      "sha256": "25e757f3e1eda590fbb7127c87ff9762e38c7be03f6a0eadf77f7bd42296076d"
+    },
+    {
+      "file": "src/TaglibSharp/Picture.cs",
+      "bytes": 19260,
+      "sha256": "2e63de781580f5370706c4ea8ab68ab635441527bf146c99170b1fcf6965a70f"
+    },
+    {
+      "file": "src/TaglibSharp/PictureLazy.cs",
+      "bytes": 9789,
+      "sha256": "cc2780f0837faa6060f099d30c3f870d72cb6bd477a65c85132b3bc754e1939a"
+    },
+    {
+      "file": "src/TaglibSharp/Png/Codec.cs",
+      "bytes": 1713,
+      "sha256": "b99a301fae40680e10c70b2a0f0a0d8d1b84d308ab8ceddd26af4b4f01495d25"
+    },
+    {
+      "file": "src/TaglibSharp/Png/File.cs",
+      "bytes": 26599,
+      "sha256": "9c90fdb1228d704e8fc29d4ed36a11966b55a013d2b04e915634d18b2ecf9dcc"
+    },
+    {
+      "file": "src/TaglibSharp/Png/PngTag.cs",
+      "bytes": 7444,
+      "sha256": "e52f18074ac2d5a5a624689921efd37f5fa2ed0ce0ab383ec536490323cd9e04"
+    },
+    {
+      "file": "src/TaglibSharp/Properties.cs",
+      "bytes": 11721,
+      "sha256": "995db65c564ef8b0c0a1719da4b0e8c5785b27a16273f2de2dfaca9f7970679c"
+    },
+    {
+      "file": "src/TaglibSharp/ReadOnlyByteVector.cs",
+      "bytes": 6443,
+      "sha256": "daeb3ef946858a546a2a5f344374ce2e928a28c67a59ba768712369824b5e103"
+    },
+    {
+      "file": "src/TaglibSharp/Riff/AviHeaderList.cs",
+      "bytes": 9023,
+      "sha256": "1ae23822207d147f922bb5bb4c54060b75ea3b9e83d00e2c1a5ad4a9569e248a"
+    },
+    {
+      "file": "src/TaglibSharp/Riff/AviStream.cs",
+      "bytes": 13921,
+      "sha256": "cba1183e9a57ce1b5f0e029cf195bc8e7e38ae13578d13a46d0470dedfff58d0"
+    },
+    {
+      "file": "src/TaglibSharp/Riff/BitmapInfoHeader.cs",
+      "bytes": 23605,
+      "sha256": "b5055709d236c8d452b5af726fcf408aeab876e80a00f325b826da7efeed0512"
+    },
+    {
+      "file": "src/TaglibSharp/Riff/DivXTag.cs",
+      "bytes": 10925,
+      "sha256": "2fac9d2006ca434f98c03638c05f16692df77309884305b9d9a9d4a1ea6763d9"
+    },
+    {
+      "file": "src/TaglibSharp/Riff/File.cs",
+      "bytes": 17450,
+      "sha256": "8ff0d8d84d70d103ab8bf46602c140bf93a0ddb25d9770127f6b55b79708f91b"
+    },
+    {
+      "file": "src/TaglibSharp/Riff/InfoTag.cs",
+      "bytes": 11729,
+      "sha256": "7164dcd5f967e5e22f8cfc81d61f72814a36f9a1cd6200299c0625fe7187e5fa"
+    },
+    {
+      "file": "src/TaglibSharp/Riff/List.cs",
+      "bytes": 18440,
+      "sha256": "7dc3ce1e1ac39143443b9e4f59b89493d5c179e93e3c05069484183ad9c00625"
+    },
+    {
+      "file": "src/TaglibSharp/Riff/ListTag.cs",
+      "bytes": 15315,
+      "sha256": "63ea4055338a7ded21fc7564c14c8c22e187658b1f123dd240d0f79df488ad8b"
+    },
+    {
+      "file": "src/TaglibSharp/Riff/MovieIdTag.cs",
+      "bytes": 7002,
+      "sha256": "c26b25157a2daa3fb0934325abae75121a8209d9ef53c6824b2f4db7078650f2"
+    },
+    {
+      "file": "src/TaglibSharp/Riff/WaveFormatEx.cs",
+      "bytes": 21212,
+      "sha256": "42bc73fe45cf80eb0dfccf78a86d1d48328c2d45ebcd8add5d12b83edf500a6f"
+    },
+    {
+      "file": "src/TaglibSharp/StringList.cs",
+      "bytes": 4874,
+      "sha256": "0c5cc457b0f69fa0571c921e2dab91aa32846d43b6e4c7a72a29fe12d242b959"
+    },
+    {
+      "file": "src/TaglibSharp/SupportedMimeType.cs",
+      "bytes": 6429,
+      "sha256": "bf35106b8f4bb4c5d0b823716802815d015bbb083c31e858587092a49bb88883"
+    },
+    {
+      "file": "src/TaglibSharp/Tag.cs",
+      "bytes": 53324,
+      "sha256": "4c79f7352000d6703a8e0d29119ac134b147e1fabd9451d766736389734f1961"
+    },
+    {
+      "file": "src/TaglibSharp/TaglibSharp.csproj",
+      "bytes": 3134,
+      "sha256": "becc71872a061e3a32798f9a4f7842bae2079dab0d8cde13fadc80678a369078"
+    },
+    {
+      "file": "src/TaglibSharp/Tiff/Arw/File.cs",
+      "bytes": 4893,
+      "sha256": "2a713b8a5b18d7bb5fa78ee43996690d4a9a509b05e3e108574e65b12c202d0b"
+    },
+    {
+      "file": "src/TaglibSharp/Tiff/BaseTiffFile.cs",
+      "bytes": 7254,
+      "sha256": "c7f6d4335f3f8e72512a0fdbe5649225079be99c33a7435f13aa33dc94a96715"
+    },
+    {
+      "file": "src/TaglibSharp/Tiff/Codec.cs",
+      "bytes": 2340,
+      "sha256": "8cec97b1c47de9464e9446f06175544f860a29cd6fae1a78cef11ea6148f3aa9"
+    },
+    {
+      "file": "src/TaglibSharp/Tiff/Cr2/File.cs",
+      "bytes": 8065,
+      "sha256": "743b4da9fb84f1ec338311d7991a5b2f87c3535679d9e00681676b6ee3612a80"
+    },
+    {
+      "file": "src/TaglibSharp/Tiff/Dng/File.cs",
+      "bytes": 6252,
+      "sha256": "ccf36c94439b1b53a9bea69e5067fc6a9fbdd39150f42d567d34373b1f44767c"
+    },
+    {
+      "file": "src/TaglibSharp/Tiff/File.cs",
+      "bytes": 8161,
+      "sha256": "6395c708cc661b8c62637c14f5074c8ea175f21882a677baf2b2a563733b7102"
+    },
+    {
+      "file": "src/TaglibSharp/Tiff/Nef/File.cs",
+      "bytes": 4893,
+      "sha256": "737eb5ff3079b9c1f1b39d6988aba99d763feaa340eff6c796ee4b6cd417cd5a"
+    },
+    {
+      "file": "src/TaglibSharp/Tiff/Pef/File.cs",
+      "bytes": 4908,
+      "sha256": "26b0cba6362b404f710d9567bdeef67032a86b6de2f0d224d90c758e84a5551f"
+    },
+    {
+      "file": "src/TaglibSharp/Tiff/Rw2/File.cs",
+      "bytes": 10443,
+      "sha256": "b419cbd3cb40eee890fe673c86a6ee5fbf35ab1004af277b7d907c5b57326c4a"
+    },
+    {
+      "file": "src/TaglibSharp/Tiff/Rw2/IFDReader.cs",
+      "bytes": 4413,
+      "sha256": "0d6c712c0ffea407f2a3991d5742eb655b8429b673c7836c14e7ff341d91946a"
+    },
+    {
+      "file": "src/TaglibSharp/Tiff/Rw2/IFDTag.cs",
+      "bytes": 2635,
+      "sha256": "e1b46b106d403b0d1ac0bfab0c6518d348144fa99bb69c6b0acd4255d45102c3"
+    },
+    {
+      "file": "src/TaglibSharp/UnsupportedFormatException.cs",
+      "bytes": 5005,
+      "sha256": "466309fbf3a99b3af9a53ddbd810c9831d96a8ebc2ffac51ce929616d212995b"
+    },
+    {
+      "file": "src/TaglibSharp/WavPack/File.cs",
+      "bytes": 8758,
+      "sha256": "1136bfdd2258a8d87318c1d0c64fe354461fc571d738845c389d9bf447e1a041"
+    },
+    {
+      "file": "src/TaglibSharp/WavPack/StreamHeader.cs",
+      "bytes": 10065,
+      "sha256": "1f531ead69d0f1697b9cb0ff4ecfa949ab003808d4df78555fa617dc88e64da7"
+    },
+    {
+      "file": "src/TaglibSharp/Xmp/XmlNodeExtensions.cs",
+      "bytes": 2845,
+      "sha256": "91cad62dcc0ecbb0f2b54742a01bf0ed420179110289025ecaad2a7ebd47d7bb"
+    },
+    {
+      "file": "src/TaglibSharp/Xmp/XmpNode.cs",
+      "bytes": 11859,
+      "sha256": "116bbc600ff7a09693096f6d28f6f75ab8df9e452f44a25362d0e8a7d244a4d5"
+    },
+    {
+      "file": "src/TaglibSharp/Xmp/XmpNodeType.cs",
+      "bytes": 1299,
+      "sha256": "f8d8fb9cad5df1cce5eba8d175c9f449236cec8780d269c35236b36d0547f3f5"
+    },
+    {
+      "file": "src/TaglibSharp/Xmp/XmpNodeVisitor.cs",
+      "bytes": 1289,
+      "sha256": "362b6fe70eedc43c25592dece33430ba46dac1f039402b893c268cb8aa208b70"
+    },
+    {
+      "file": "src/TaglibSharp/Xmp/XmpTag.cs",
+      "bytes": 41432,
+      "sha256": "add3d67973b78ea6de9902aeddb8e6f0526e4f9627e8624c49fa02c7fc557252"
+    },
+    {
+      "file": "taglib-sharp.pc.in",
+      "bytes": 295,
+      "sha256": "5346f65da3f699fe6b45a4278a5a66417497727c07cdc0a69523f38ace636ec3"
+    },
+    {
+      "file": "taglib-sharp.snk",
+      "bytes": 596,
+      "sha256": "a201e2950a33883b01d58119ccb9137f5b86332ce050faa7bb169a031171eb78"
+    }
+  ],
+  "omitted_test_media": [
+    {
+      "file": "src/TaglibSharp.Tests/raw-samples/ARW/RAW_SONY_A700.ARW",
+      "bytes": 12934656
+    },
+    {
+      "file": "src/TaglibSharp.Tests/raw-samples/CR2/sample_canon_350d_broken.cr2",
+      "bytes": 9724334
+    },
+    {
+      "file": "src/TaglibSharp.Tests/raw-samples/CR2/sample_canon_400d1.cr2",
+      "bytes": 10895669
+    },
+    {
+      "file": "src/TaglibSharp.Tests/raw-samples/DNG/RAW_LEICA_M8.DNG",
+      "bytes": 10575296
+    },
+    {
+      "file": "src/TaglibSharp.Tests/raw-samples/NEF/RAW_NIKON_D90.NEF",
+      "bytes": 11008655
+    },
+    {
+      "file": "src/TaglibSharp.Tests/raw-samples/PEF/RAW_PENTAX_KD10.PEF",
+      "bytes": 10326365
+    },
+    {
+      "file": "src/TaglibSharp.Tests/raw-samples/RAW/RAW_LEICA_DIGILUX2_SRGB.RAW",
+      "bytes": 9903232
+    },
+    {
+      "file": "src/TaglibSharp.Tests/raw-samples/README.md",
+      "bytes": 240
+    },
+    {
+      "file": "src/TaglibSharp.Tests/raw-samples/RW2/RAW_PANASONIC_G1.RW2",
+      "bytes": 14697984
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/LICENSE",
+      "bytes": 261
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/Turning Lime.mkv",
+      "bytes": 134814
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/Turning Lime.mpg",
+      "bytes": 348160
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/apple_tags.m4a",
+      "bytes": 102400
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/audible/first.aa",
+      "bytes": 10240
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/audible/fourth.aa",
+      "bytes": 10240
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/audible/second.aax",
+      "bytes": 10240
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/audible/third.aa",
+      "bytes": 10240
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/bgo_658920.m4a",
+      "bytes": 457971
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/bgo_676934.m4a",
+      "bytes": 204800
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/bgo_701689.m4a",
+      "bytes": 102400
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/a.aac",
+      "bytes": 0
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/a.aif",
+      "bytes": 0
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/a.ape",
+      "bytes": 0
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/a.dsf",
+      "bytes": 0
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/a.flac",
+      "bytes": 0
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/a.m4a",
+      "bytes": 0
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/a.mkv",
+      "bytes": 0
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/a.mp3",
+      "bytes": 0
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/a.mpc",
+      "bytes": 0
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/a.mpg",
+      "bytes": 0
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/a.ogg",
+      "bytes": 0
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/a.wav",
+      "bytes": 0
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/a.wma",
+      "bytes": 0
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/missing_flag.ogg",
+      "bytes": 262144
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/corrupt/null_title_v2.mp3",
+      "bytes": 12294
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/remove_tags.mp3",
+      "bytes": 9977
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.aac",
+      "bytes": 149869
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.aif",
+      "bytes": 177704
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.ape",
+      "bytes": 395624
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.avi",
+      "bytes": 71680
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.dsf",
+      "bytes": 3695908
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.flac",
+      "bytes": 456548
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.jpg",
+      "bytes": 40862
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.m4a",
+      "bytes": 44035
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.m4v",
+      "bytes": 1208756
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.mp3",
+      "bytes": 11815
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.mpc",
+      "bytes": 60648
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.ogg",
+      "bytes": 39379
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.opus",
+      "bytes": 93340
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.wav",
+      "bytes": 186992
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample.wma",
+      "bytes": 68655
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_badifdentrytype.jpg",
+      "bytes": 11153
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_bgo493530.jpg",
+      "bytes": 133433
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_bgo624097.jpg",
+      "bytes": 30635
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_bgo625367.jpg",
+      "bytes": 6363
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_bgo631333.jpg",
+      "bytes": 10210
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_both.mp3",
+      "bytes": 43008
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_canon_bibble5.jpg",
+      "bytes": 6173
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_canon_bibble5_16bit.tiff",
+      "bytes": 8910
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_canon_bibble5_8bit.tiff",
+      "bytes": 6894
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_canon_dpp_16bit.tiff",
+      "bytes": 146324
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_canon_dpp_8bit.tiff",
+      "bytes": 138008
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_canon_zoombrowser.jpg",
+      "bytes": 5249
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_emptycomment.jpg",
+      "bytes": 13468
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_exiftool.gif",
+      "bytes": 3219
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_exiftool_long_comment.gif",
+      "bytes": 4170
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_exiftool_tangled1.gif",
+      "bytes": 3219
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_exiftool_tangled2.gif",
+      "bytes": 3198
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_exiftool_tangled3.gif",
+      "bytes": 73
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_gimp.gif",
+      "bytes": 73
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_gimp.png",
+      "bytes": 1309
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_gimp.tiff",
+      "bytes": 7030
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_gimp_exiftool.jpg",
+      "bytes": 4706
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_gimp_lzw.tiff",
+      "bytes": 1525160
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_gimp_pngcrush.png",
+      "bytes": 1261
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_invalidifdoffset.jpg",
+      "bytes": 63363
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_iptc1.jpg",
+      "bytes": 1867
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_iptc2.jpg",
+      "bytes": 1885
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_iptc3.jpg",
+      "bytes": 5063
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_nikon1.jpg",
+      "bytes": 41921
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_nikon1_bibble5.jpg",
+      "bytes": 6213
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_nikon1_bibble5_16bit.tiff",
+      "bytes": 9054
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_nikon1_bibble5_8bit.tiff",
+      "bytes": 7038
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_nikon1_viewnx_16bit.tiff",
+      "bytes": 513889
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_nikon1_viewnx_8bit.tiff",
+      "bytes": 309409
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_nikon2.jpg",
+      "bytes": 14338
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_nikon2_bibble5.jpg",
+      "bytes": 7086
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_nikon2_bibble5_16bit.tiff",
+      "bytes": 9142
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_nikon2_bibble5_8bit.tiff",
+      "bytes": 7126
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_nikon2_viewnx_16bit.tiff",
+      "bytes": 497348
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_nikon2_viewnx_8bit.tiff",
+      "bytes": 292868
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_nikon3.jpg",
+      "bytes": 68472
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_nikon4.jpg",
+      "bytes": 65923
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_no_metadata.jpg",
+      "bytes": 285
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_null_orientation.jpg",
+      "bytes": 47492
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_olympus1.jpg",
+      "bytes": 12515
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_olympus2.jpg",
+      "bytes": 17253
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_olympus3.jpg",
+      "bytes": 14057
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_olympus_corrupt_mn.jpg",
+      "bytes": 10332
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_panasonic.jpg",
+      "bytes": 11902
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_recursive_ifd.jpg",
+      "bytes": 11712
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_replaygain.flac",
+      "bytes": 112844
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_replaygain.m4a",
+      "bytes": 48227
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_replaygain.mp3",
+      "bytes": 20743
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_sony1.jpg",
+      "bytes": 2435549
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_sony2.jpg",
+      "bytes": 417916
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_sony_DSC-RX100M4.jpg",
+      "bytes": 50322
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_tangled1.jpg",
+      "bytes": 2927
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_tangled2.jpg",
+      "bytes": 381
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_tangled3.jpg",
+      "bytes": 2927
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_tangled4.jpg",
+      "bytes": 2853
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_tangled5.jpg",
+      "bytes": 2853
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_tangled6.jpg",
+      "bytes": 307
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_unicode5.jpg",
+      "bytes": 10991
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_v1_only.mp3",
+      "bytes": 10784
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_v2_3_ext_header.mp3",
+      "bytes": 65674
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_v2_4_unsynch.mp3",
+      "bytes": 12288
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_v2_only.mp3",
+      "bytes": 12288
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_v8.mpc",
+      "bytes": 86023
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_xap.jpg",
+      "bytes": 21402
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_xmpcrash.jpg",
+      "bytes": 2143
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/sample_xmpnullended.jpg",
+      "bytes": 4511
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite.aac",
+      "bytes": 149869
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite.aif",
+      "bytes": 177704
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite.avi",
+      "bytes": 71680
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite.dsf",
+      "bytes": 3695908
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite.flac",
+      "bytes": 456548
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite.m4a",
+      "bytes": 46851
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite.m4v",
+      "bytes": 1208756
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite.mkv",
+      "bytes": 136003
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite.mpc",
+      "bytes": 61063
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite.mpg",
+      "bytes": 349135
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite.ogg",
+      "bytes": 40117
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite.opus",
+      "bytes": 93138
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite.wav",
+      "bytes": 189866
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite.wma",
+      "bytes": 73293
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_both.mp3",
+      "bytes": 44750
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_exceed_segment_size.jpg",
+      "bytes": 40862
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_nikon2.jpg",
+      "bytes": 14199
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_nikon3.jpg",
+      "bytes": 48862
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_nikon4.jpg",
+      "bytes": 34713
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_olympus1.jpg",
+      "bytes": 12352
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_olympus2.jpg",
+      "bytes": 14837
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_olympus3.jpg",
+      "bytes": 12190
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_bgo631333.jpg",
+      "bytes": 9742
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_canon_bibble5.jpg",
+      "bytes": 6185
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_canon_bibble5_16bit.tiff",
+      "bytes": 8936
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_canon_bibble5_8bit.tiff",
+      "bytes": 6920
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_canon_dpp_16bit.tiff",
+      "bytes": 146318
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_canon_dpp_8bit.tiff",
+      "bytes": 138002
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_canon_zoombrowser.jpg",
+      "bytes": 5279
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_emptycomment.jpg",
+      "bytes": 16491
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_exiftool.gif",
+      "bytes": 622
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_exiftool_long_comment.gif",
+      "bytes": 1055
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_exiftool_tangled1.gif",
+      "bytes": 73
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_exiftool_tangled2.gif",
+      "bytes": 52
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_exiftool_tangled3.gif",
+      "bytes": 52
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_gimp.gif",
+      "bytes": 52
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_gimp.png",
+      "bytes": 1272
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_gimp.tiff",
+      "bytes": 4392
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_gimp_exiftool.jpg",
+      "bytes": 2070
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_gimp_lzw.tiff",
+      "bytes": 1525160
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_gimp_pngcrush.png",
+      "bytes": 1154
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_nikon1.jpg",
+      "bytes": 40278
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_nikon1_bibble5.jpg",
+      "bytes": 6411
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_nikon1_bibble5_16bit.tiff",
+      "bytes": 9068
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_nikon1_bibble5_8bit.tiff",
+      "bytes": 7052
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_nikon1_viewnx_16bit.tiff",
+      "bytes": 514252
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_nikon1_viewnx_8bit.tiff",
+      "bytes": 309772
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_nikon2_bibble5.jpg",
+      "bytes": 7281
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_nikon2_bibble5_16bit.tiff",
+      "bytes": 9154
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_nikon2_bibble5_8bit.tiff",
+      "bytes": 7138
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_nikon2_viewnx_16bit.tiff",
+      "bytes": 497710
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_nikon2_viewnx_8bit.tiff",
+      "bytes": 293230
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_no_metadata.jpg",
+      "bytes": 674
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_null_orientation.jpg",
+      "bytes": 47667
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_panasonic.jpg",
+      "bytes": 12020
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sample_xap.jpg",
+      "bytes": 15671
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sony1.jpg",
+      "bytes": 2413990
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_sony2.jpg",
+      "bytes": 398353
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_tangled1.jpg",
+      "bytes": 722
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_tangled2.jpg",
+      "bytes": 381
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_tangled3.jpg",
+      "bytes": 722
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_tangled4.jpg",
+      "bytes": 648
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_tangled5.jpg",
+      "bytes": 648
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_tangled6.jpg",
+      "bytes": 307
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_v1_only.mp3",
+      "bytes": 12849
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_v2_4_unsynch.mp3",
+      "bytes": 12416
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_v2_only.mp3",
+      "bytes": 12416
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/tmpwrite_v8.mpc",
+      "bytes": 86469
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/unsupported/sample.it",
+      "bytes": 74708
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/unsupported/sample.mod",
+      "bytes": 39874
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/unsupported/sample.s3m",
+      "bytes": 8288
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/unsupported/sample.xm",
+      "bytes": 48000
+    },
+    {
+      "file": "src/TaglibSharp.Tests/samples/vector.bin",
+      "bytes": 241664
+    }
+  ],
+  "modifications": "Library source and build inputs are byte-for-byte unchanged. Test media fixtures and their sample README were omitted; all library code, root build inputs, license, authors and signing input are retained.",
+  "build_command": "dotnet build src/TaglibSharp/TaglibSharp.csproj -c Release -p:LibTargetFrameworks=netstandard2.0",
+  "verification": "Archive source hashes checked against official commit archive. Rebuilding does not promise a byte-identical NuGet binary."
+}

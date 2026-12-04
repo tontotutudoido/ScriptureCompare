@@ -20,5 +20,7 @@ public sealed class PassageRow
 
     public string Reference => Selection.Reference;
 
-    public string Body => string.Join(" ", Selection.Verses.Select(verse => $"{verse.Number} {verse.Text}"));
+    public string Translation => Block.Snapshot?.BibleTitle ?? string.Empty;
+
+    public string Body => string.Join(" ", Selection.Verses.Select(verse => $"{verse.Label} {verse.Text}"));
 }
