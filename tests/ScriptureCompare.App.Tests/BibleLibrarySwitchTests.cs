@@ -158,7 +158,7 @@ internal static class BibleLibrarySwitchTests
         Check(headers.Any(header => header.Contains("圣经译本", StringComparison.Ordinal)) &&
             headers.Any(header => header.Contains("歌词", StringComparison.Ordinal)), "Import menu lost Bible or existing file import.");
         Check(((TextBlock)controller.FindName("CurrentBibleText")).Text.Contains(fixture.Beta.Entry.Name, StringComparison.Ordinal) &&
-            ((Button)controller.FindName("BibleImportReportButton")).Content.ToString()!.Contains("圣经译本", StringComparison.Ordinal), "The active Bible or switch menu is missing.");
+            Equals(((Button)controller.FindName("BibleImportReportButton")).Content, UiText.T("译本 ▾")), "The active Bible or switch menu is missing.");
         var originalAlphaReport = fixture.Library.GetReport(fixture.Alpha.Entry.Id).ToText();
         var originalBetaReport = fixture.Library.GetReport(fixture.Beta.Entry.Id).ToText();
         File.Delete(fixture.AlphaSource);

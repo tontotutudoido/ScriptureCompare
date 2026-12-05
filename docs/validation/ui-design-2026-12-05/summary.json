@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-05",
+  "feature": "Local main-window design refresh",
+  "published": false,
+  "design_source": "https://chatgpt.com/c/6b12de5e-c4dc-83e9-9626-ace92181cc0f?messageId=784ec23c-27b7-5c46-a552-1f9b3262cfe2",
+  "design_access": "Read the exact message and viewed the blue reference image returned with its chat",
+  "primary_color": "#007AFF",
+  "editor_base_color": "#F4F6F9",
+  "native_corner_dip": 6,
+  "core_tests": "163/163",
+  "app_tests": "85/85",
+  "build_warnings": 0,
+  "build_errors": 0,
+  "coverage": [
+    "All eight UI languages at supported sizes including 400x300",
+    "Current live/prepared state and raw scripture/lyrics preserved during language switching",
+    "Original scripture-card palette and source text",
+    "Placeholder display and real text input/select-all",
+    "Empty-library import and normal add-scripture actions",
+    "Native resize-band calculation at 75%-300% DPI including negative coordinates",
+    "Native window load, position/size persistence and restore"
+  ],
+  "native_preview": "A separate app/profile was launched and its actual main-window presentation was observed. Mouse checks encountered user-input/window-bounds safeguards, so no successful mouse resize/maximize claim is made.",
+  "not_verified": [
+    "Mouse-driven native edge/corner resizing",
+    "Maximize/restore and taskbar boundary through real clicks",
+    "Mixed-DPI and multi-screen interaction",
+    "Full external-entry UIA suite for this refresh",
+    "Installation/upgrade/uninstallation"
+  ],
+  "screenshots_scope": "WPF render snapshots of isolated regression fixtures; they verify layout appearance, not native outer frame behavior.",
+  "preview_launcher": "preview-ui.cmd",
+  "preview_executable": "obj/ui-design-build/bin/ScriptureCompare.exe",
+  "preview_profile": "local-data/ui-design-preview-latest",
+  "old_release_artifacts_unchanged": {
+    "ScriptureCompare-1.0.0-Setup.exe": "a312c9ece153b72b03b1ce60938113bdb6db15f0c8621d3d33a4f33378bb153e",
+    "ScriptureCompare-1.0.0-Windows-x64.zip": "7c3b9a9ea72573d6b408dcb00e0dfa4da23a31b2c6b71e7e28fbd67416f6e910"
+  },
+  "dependency_note": "No dependencies added. Network access to NuGet advisory index failed; per-command NuGetAudit=false reused existing dependencies without changing repository security configuration.",
+  "installed_program_overwritten": false,
+  "installer_executed": false,
+  "github_pushed": false,
+  "temporary_paths_note": "obj/bin paths may be cleaned and rebuilt. Open the preview via the dedicated launcher to keep test data separate."
+}

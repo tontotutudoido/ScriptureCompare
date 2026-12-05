@@ -1,9 +1,25 @@
 {
+  "经文": "Écriture",
+  "译本 ▾": "Version ▾",
+  "加入本页": "Ajouter à la page",
+  "快捷输入，如“约3:16”、“赛53:7-8”": "Saisie rapide, ex. « Jn3:16 », « Es53:7-8 »",
+  "本页显示": "Affichage de la page",
+  "小页": "Partie",
+  "大页": "Page",
+  "外观 ▾": "Apparence ▾",
+  "字号": "Taille du texte",
+  "单显示器": "Un seul écran",
+  "多显示器": "Plusieurs écrans",
+  "一键投屏": "Projeter",
+  "单屏全屏": "Plein écran",
+  "最小化": "Réduire",
+  "最大化或还原": "Agrandir ou restaurer",
   "界面语言 ▾": "Langue ▾",
   "选择界面语言，立即生效": "Choisir la langue de l’interface ; effet immédiat",
   "界面语言已切换；经文和歌词保持原样。": "Langue de l’interface modifiée. Les textes bibliques et les paroles restent inchangés.",
   "圣经投影已经在运行，但原窗口暂时没有响应。请稍候再试。": "Bible Projection est déjà ouvert, mais sa fenêtre ne répond pas. Réessayez dans un instant.",
   "程序暂时无法启动。\n\n{0}": "Impossible de démarrer l’application.\n\n{0}",
   "暂时无法读取已保存的译本列表。现有资料已保留。\n\n{0}\n\n仍可进入主界面使用其他功能，恢复译本库后再选择译本。": "Impossible de lire la liste des Bibles enregistrées. Les données sont conservées.\n\n{0}\n\nLes autres fonctions restent disponibles. Choisissez une Bible après la restauration de la bibliothèque.",
-  "圣经投影 · 圣经译本": "Projection biblique · Versions"
+  "圣经投影 · 圣经译本": "Projection biblique · Versions",
+  "编辑聚会标题": "Modifier le titre de la réunion"
 }

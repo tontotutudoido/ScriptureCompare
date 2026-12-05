@@ -1,9 +1,25 @@
 {
+  "经文": "Escritura",
+  "译本 ▾": "Versión ▾",
+  "加入本页": "Añadir a la página",
+  "快捷输入，如“约3:16”、“赛53:7-8”": "Entrada rápida, p. ej. «Jn3:16», «Is53:7-8»",
+  "本页显示": "Vista de la página",
+  "小页": "Parte",
+  "大页": "Página",
+  "外观 ▾": "Apariencia ▾",
+  "字号": "Tamaño de letra",
+  "单显示器": "Una pantalla",
+  "多显示器": "Varias pantallas",
+  "一键投屏": "Proyectar",
+  "单屏全屏": "Pantalla completa",
+  "最小化": "Minimizar",
+  "最大化或还原": "Maximizar o restaurar",
   "界面语言 ▾": "Idioma ▾",
   "选择界面语言，立即生效": "Elegir el idioma de la interfaz; se aplica al instante",
   "界面语言已切换；经文和歌词保持原样。": "Idioma de la interfaz cambiado. Los textos bíblicos y las letras no cambian.",
   "圣经投影已经在运行，但原窗口暂时没有响应。请稍候再试。": "La aplicación ya está abierta, pero su ventana no responde. Inténtelo de nuevo en un momento.",
   "程序暂时无法启动。\n\n{0}": "No se pudo iniciar la aplicación.\n\n{0}",
   "暂时无法读取已保存的译本列表。现有资料已保留。\n\n{0}\n\n仍可进入主界面使用其他功能，恢复译本库后再选择译本。": "No se pudo leer la lista guardada de Biblias. Los datos se han conservado.\n\n{0}\n\nPuede usar las demás funciones y elegir una Biblia tras restaurar la biblioteca.",
-  "圣经投影 · 圣经译本": "Proyección bíblica · Versiones"
+  "圣经投影 · 圣经译本": "Proyección bíblica · Versiones",
+  "编辑聚会标题": "Editar el título de la reunión"
 }

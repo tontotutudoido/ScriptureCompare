@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-05",
+  "version": "1.1.0",
+  "status": "Local UI update packaged; manual GitHub publication pending",
+  "core_tests": {
+    "passed": 163,
+    "total": 163
+  },
+  "app_tests": {
+    "passed": 88,
+    "total": 88
+  },
+  "build_warnings": 0,
+  "build_errors": 0,
+  "installer_directory_tests": {
+    "passed": 14,
+    "total": 14
+  },
+  "tests_run_separately_before_packaging": true,
+  "pipeline_skipped_core_and_interface_tests": true,
+  "setup_sha256": "68d3b6fae5551d10385967c5892ddbc095351a4973012d96228fe1695ab50fb2",
+  "portable_sha256": "2debc3cd11d212df4bfda74dcee050ec531f7872401735fb15b891c496d41e0b",
+  "setup_bytes": 293682279,
+  "portable_bytes": 331365879,
+  "installer_payload_files_verified": 654,
+  "portable_members_verified": 655,
+  "file_versions": {
+    "release\\ScriptureCompare-1.1.0-Setup.exe": "1.1.0.0",
+    "obj\\installer-verification\\68d3b6fae5551d10385967c5\\ScriptureCompare.exe": "1.1.0.0",
+    "obj\\installer-verification\\68d3b6fae5551d10385967c5\\ScriptureCompare.dll": "1.1.0.0",
+    "obj\\portable-verification\\1.1.0-2debc3cd11d212df4bfda74d\\ScriptureCompare.exe": "1.1.0.0",
+    "obj\\portable-verification\\1.1.0-2debc3cd11d212df4bfda74d\\ScriptureCompare.dll": "1.1.0.0"
+  },
+  "actual_executable_entry_tests": {
+    "installer": {
+      "executable": "D:\\圣经投影\\obj\\installer-verification\\68d3b6fae5551d10385967c5\\ScriptureCompare.exe",
+      "summary": "installer-entry-summary.json",
+      "startup_cases": 3,
+      "normal_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "live_language_switch": true,
+      "maximize_restore_close_buttons": true,
+      "deletion_confirmation_and_empty_restart": true,
+      "regular_data_unchanged": true
+    },
+    "portable": {
+      "executable": "D:\\圣经投影\\obj\\portable-verification\\1.1.0-2debc3cd11d212df4bfda74d\\ScriptureCompare.exe",
+      "summary": "portable-entry-summary.json",
+      "startup_cases": 3,
+      "normal_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "live_language_switch": true,
+      "maximize_restore_close_buttons": true,
+      "deletion_confirmation_and_empty_restart": true,
+      "regular_data_unchanged": true
+    }
+  },
+  "native_hwnd_checks": [
+    "WM_NCHITTEST for eight edges/corners and caption controls including negative coordinates",
+    "Actual maximized bounds equal monitor working area and restore to previous rectangle"
+  ],
+  "layout_scope": "Isolated WPF snapshots/checks; eight UI languages and supported small-window sizes. Not physical mouse acceptance.",
+  "user_data_verification": {
+    "C:\\Users\\Administrator\\AppData\\Local\\ScriptureCompare": {
+      "before_files": 5,
+      "after_files": 5,
+      "differences": [],
+      "unchanged": true
+    },
+    "C:\\Users\\Administrator\\Documents\\圣经投影\\歌篇库": {
+      "before_files": 0,
+      "after_files": 0,
+      "differences": [],
+      "unchanged": true
+    }
+  },
+  "core_source_unchanged": true,
+  "data_schema_changed": false,
+  "v1_0_0_artifacts_retained_unchanged": {
+    "ScriptureCompare-1.0.0-Setup.exe": "a312c9ece153b72b03b1ce60938113bdb6db15f0c8621d3d33a4f33378bb153e",
+    "ScriptureCompare-1.0.0-Windows-x64.zip": "7c3b9a9ea72573d6b408dcb00e0dfa4da23a31b2c6b71e7e28fbd67416f6e910"
+  },
+  "source_checkpoint": "source-checkpoint.json",
+  "source_files_hashed": 289,
+  "installer_executed": false,
+  "installed_program_overwritten": false,
+  "github_committed_or_pushed": false,
+  "not_verified": [
+    "Actual installation, upgrade and uninstallation",
+    "Installed shortcuts and registry entries",
+    "Physical mouse dragging of native window edges",
+    "Mixed-DPI and multiple-monitor transition",
+    "Dual-screen live projection",
+    "Interactive first import and file chooser",
+    "Clean Windows without developer tools",
+    "Native-speaker review of all translations"
+  ],
+  "dependency_note": "Existing pinned dependencies reused. NuGet advisory network was unavailable; per-command NuGetAudit=false, no repository configuration change.",
+  "temporary_paths_note": "obj/bin locations are execution-time evidence and may later be regenerated; archived summaries and logs retained."
+}

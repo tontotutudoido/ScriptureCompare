@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-05",
+  "feature": "Seven annotated main-window refinements",
+  "app_tests": "86/86",
+  "coverage": [
+    "Compact title and pencil group with long text",
+    "Language and Bible tools grouped at the trailing rendered edge, including RTL root mirror",
+    "Large-page group closer to small-page controls without moving the small-page group",
+    "Complete globe/fullscreen/stop icon render and layout slots",
+    "Single add-scripture entry in each empty/populated/library-empty state",
+    "Light pagination/scroll colors and selected radio markers",
+    "Existing eight-language layout and live-state checks",
+    "Original scripture-card palette and raw content"
+  ],
+  "core_changed": false,
+  "core_tests_rerun": false,
+  "build_warnings": 0,
+  "build_errors": 0,
+  "preview_launcher": "preview-ui.cmd",
+  "preview_profile": "local-data/ui-design-preview-latest",
+  "screenshots_scope": "WPF layout snapshots of isolated fixtures; not an installation or dual-screen acceptance test.",
+  "installed_program_overwritten": false,
+  "installer_executed": false,
+  "github_pushed": false,
+  "formal_release_artifacts_unchanged": {
+    "ScriptureCompare-1.0.0-Setup.exe": "a312c9ece153b72b03b1ce60938113bdb6db15f0c8621d3d33a4f33378bb153e",
+    "ScriptureCompare-1.0.0-Windows-x64.zip": "7c3b9a9ea72573d6b408dcb00e0dfa4da23a31b2c6b71e7e28fbd67416f6e910"
+  },
+  "not_verified_this_round": [
+    "Actual installation and upgrade",
+    "Dual-screen live use",
+    "Mouse-driven outer-frame acceptance"
+  ]
+}

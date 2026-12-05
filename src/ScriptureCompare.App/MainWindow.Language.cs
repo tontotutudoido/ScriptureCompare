@@ -57,6 +57,7 @@ public partial class MainWindow
     {
         UiText.ApplyDirection(this);
         UpdateActiveBibleUi();
+        RefreshEmptyBiblePresentation();
         UpdateDisplayRecommendationText();
         // Notify existing rows instead of reloading lists, moving selections or
         // rebuilding any editor preview / frozen projection snapshot.

@@ -32,6 +32,9 @@ def release_metadata():
                            ('InformationalVersion', metadata['version'])):
         if project.findtext('.//' + name) != expected:
             raise ValueError('App.csproj and installer/release.json disagree on ' + name)
+    identity = ET.parse(WORKSPACE / 'src' / 'ScriptureCompare.App' / 'app.manifest').find('{urn:schemas-microsoft-com:asm.v1}assemblyIdentity')
+    if identity is None or identity.get('version') != metadata['file_version']:
+        raise ValueError('App.manifest and installer/release.json disagree on the file version.')
     metadata['setup_filename'] = f"ScriptureCompare-{metadata['version']}-Setup.exe"
     return metadata
 

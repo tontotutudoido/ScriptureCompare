@@ -13,6 +13,7 @@ internal static class Program
     [STAThread]
     private static int Main()
     {
+        Console.OutputEncoding = new System.Text.UTF8Encoding(false);
         // Fail once with the real resource error instead of allowing an
         // uninitialized Application.Current to cause many missing-style errors.
         try { new TestApplication().InitializeComponent(); }
@@ -37,7 +38,7 @@ internal static class Program
             ("Projection navigation updates only the matching live page", ProjectionSelection),
             ("Clear selected lyrics and reselect without changing another live page", ClearLyricsSelection),
             ("Main UI remains in view as its viewport is resized", MainWindowLayoutTests.ResizingKeepsWholeInterfaceVisible)
-        }.Concat(BibleLibrarySwitchTests.All()).Concat(BibleRenameTests.All()).Concat(BibleDeleteTests.All()).Concat(ExtendedBookPickerTests.All()).Concat(BibleImportReportWindowTests.All()).Concat(UiLocalizationTests.All()).Concat(LibraryLocalizationTests.All()).Concat(LocalizedAuxiliaryWindowTests.All()).Concat(MainWindowLocalizationTests.All()).Concat(StartupProfileTests.All()).Concat(WindowPlacementLifecycleTests.All()).ToArray();
+        }.Concat(BibleLibrarySwitchTests.All()).Concat(BibleRenameTests.All()).Concat(BibleDeleteTests.All()).Concat(DesignRefreshTests.All()).Concat(NativeChromeReleaseTests.All()).Concat(ExtendedBookPickerTests.All()).Concat(BibleImportReportWindowTests.All()).Concat(UiLocalizationTests.All()).Concat(LibraryLocalizationTests.All()).Concat(LocalizedAuxiliaryWindowTests.All()).Concat(MainWindowLocalizationTests.All()).Concat(StartupProfileTests.All()).Concat(WindowPlacementLifecycleTests.All()).ToArray();
 
         var failed = 0;
         foreach (var (name, run) in tests)

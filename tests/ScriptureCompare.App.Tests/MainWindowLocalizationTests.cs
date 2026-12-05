@@ -41,6 +41,7 @@ internal static class MainWindowLocalizationTests
                 var content = (FrameworkElement)window.Content;
                 content.FlowDirection = window.FlowDirection; // Preserve inherited direction after detach.
                 if (content is Panel panel) panel.Background = window.Background;
+                content.Resources.MergedDictionaries.Add(window.Resources);
                 window.Content = null;
                 var expectedDirection = language.Id == "ar" ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
                 Check(window.FlowDirection == expectedDirection && content.FlowDirection == expectedDirection,
@@ -158,6 +159,7 @@ internal static class MainWindowLocalizationTests
                 // Detached layout remains offscreen. Copy the direction that the
                 // real attached root would inherit after each window update.
                 content.FlowDirection = window.FlowDirection;
+                content.Resources.MergedDictionaries.Add(window.Resources);
                 window.Content = null;
                 Console.WriteLine("CHECK " + context + ": before initial binding drain");
                 DrainBindings();

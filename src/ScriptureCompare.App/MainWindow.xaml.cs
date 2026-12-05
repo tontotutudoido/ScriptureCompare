@@ -57,6 +57,7 @@ public partial class MainWindow : Window
     {
         _hymnLibrary = hymnLibrary ?? new HymnLibraryService();
         InitializeComponent();
+        InitializeShellChrome();
         UiText.ApplyDirection(this);
         _bible = bible;
         Title = UiText.F("圣经投影 — {0}", bible.Title);
@@ -214,23 +215,21 @@ public partial class MainWindow : Window
     private void UpdateUiContentSize(double viewportWidth, double viewportHeight)
     {
         if (!double.IsFinite(viewportWidth) || !double.IsFinite(viewportHeight) ||
-            viewportWidth <= 38 || viewportHeight <= 38) return;
-        // Prefer scaling with either window dimension, but never enlarge the
-        // three-column layout beyond the space available in either direction.
-        // The 18 DIP margin may be measured inside or outside the transform;
-        // reserve the larger of the two possibilities and a little rounding room.
+            viewportWidth <= 2 || viewportHeight <= 2) return;
+        // The blue caption and console share one scalable surface. Fit both
+        // dimensions, then fill the viewport without the former outer margin.
         var widthRatio = viewportWidth / 1200d;
         var heightRatio = viewportHeight / 800d;
         var preferredScale = Math.Min(0.95 * Math.Sqrt(widthRatio * heightRatio), 2.0);
-        var widthLimit = Math.Min((viewportWidth - 38) / 1120, viewportWidth / 1156);
-        var heightLimit = Math.Min((viewportHeight - 38) / 700, viewportHeight / 736);
+        var widthLimit = viewportWidth / 1120;
+        var heightLimit = viewportHeight / 700;
         var scale = Math.Min(preferredScale, Math.Min(widthLimit, heightLimit)) * 0.999;
         if (!double.IsFinite(scale) || scale < 0.0001) return;
         _effectiveUiScale = scale;
         UiScaleService.Apply(UiContent, scale);
-        var reservedMargin = 36 * Math.Max(1, scale) + 2;
-        var width = Math.Clamp((viewportWidth - reservedMargin) / scale, 1120, 10000);
-        var height = Math.Clamp((viewportHeight - reservedMargin) / scale, 700, 10000);
+        UpdateShellChromeMetrics(scale);
+        var width = Math.Clamp(viewportWidth / scale, 1120, 10000);
+        var height = Math.Clamp(viewportHeight / scale, 700, 10000);
         if (Math.Abs(UiContent.Width - width) > 0.5) UiContent.Width = width;
         if (Math.Abs(UiContent.Height - height) > 0.5) UiContent.Height = height;
     }
@@ -1192,6 +1191,7 @@ public partial class MainWindow : Window
 
     private void RefreshPassages()
     {
+        RefreshEmptyBiblePresentation();
         var lyrics = _currentPage.ContentType == PageContentType.Lyrics;
         var image = _currentPage.ContentType == PageContentType.HymnImage;
         LyricsEditorPanel.Visibility = lyrics ? Visibility.Visible : Visibility.Collapsed;
@@ -1770,12 +1770,12 @@ public partial class MainWindow : Window
 
     private void UpdateProjectionStatus()
     {
+        UpdateProjectionAction();
         UpdateLyricsOperationStatus();
         UpdateNavigationLabels();
         if (_projectionWindow is null)
         {
             PreviewStatusText.Text = UiText.T("尚未开始投影");
-            GoLiveButton.Content = UiText.T("一键投到二屏");
             return;
         }
 
@@ -1796,7 +1796,6 @@ public partial class MainWindow : Window
             var liveDescription = liveNumber > 0 ? UiText.F("第 {0} 页", liveNumber) : UiText.T("已冻结的现场页面");
             PreviewStatusText.Text = UiText.F("{0}正在预备第 {1} 页 · 二屏显示{2}", prefix, _currentPlan.Pages.IndexOf(_currentPage) + 1, liveDescription);
         }
-        GoLiveButton.Content = UiText.T("一键投到二屏");
     }
 
     private void UpdateNavigationLabels()

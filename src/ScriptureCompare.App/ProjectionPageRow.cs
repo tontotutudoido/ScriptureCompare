@@ -36,7 +36,8 @@ public sealed class ProjectionPageRow : INotifyPropertyChanged
         // changes cannot disturb list selection or resolve a different Bible.
         Summary = CreateSummary();
         foreach (var property in new[] { nameof(Title), nameof(Summary), nameof(ContentLabel),
-                     nameof(PaginatedLabel), nameof(ScrollLabel), nameof(LiveLabel) })
+                     nameof(PaginatedLabel), nameof(ScrollLabel), nameof(LiveLabel),
+                     nameof(IsPaginatedSelected), nameof(IsScrollSelected) })
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property));
     }
 
@@ -64,17 +65,25 @@ public sealed class ProjectionPageRow : INotifyPropertyChanged
         ? PageDisplayMode.Scroll
         : Page.DisplayMode;
 
-    public Brush PaginatedBackground => EffectiveMode == PageDisplayMode.Paginated
-        ? new SolidColorBrush(Color.FromRgb(49, 94, 251))
-        : new SolidColorBrush(Color.FromRgb(231, 234, 240));
+    public bool IsPaginatedSelected => EffectiveMode == PageDisplayMode.Paginated;
 
-    public Brush PaginatedForeground => EffectiveMode == PageDisplayMode.Paginated ? Brushes.White : Brushes.DimGray;
+    public bool IsScrollSelected => EffectiveMode == PageDisplayMode.Scroll;
 
-    public Brush ScrollBackground => EffectiveMode == PageDisplayMode.Scroll
-        ? new SolidColorBrush(Color.FromRgb(49, 94, 251))
-        : new SolidColorBrush(Color.FromRgb(231, 234, 240));
+    public Brush PaginatedBackground => IsPaginatedSelected
+        ? new SolidColorBrush(Color.FromRgb(238, 245, 255))
+        : new SolidColorBrush(Color.FromRgb(250, 251, 253));
 
-    public Brush ScrollForeground => EffectiveMode == PageDisplayMode.Scroll ? Brushes.White : Brushes.DimGray;
+    public Brush PaginatedForeground => IsPaginatedSelected
+        ? new SolidColorBrush(Color.FromRgb(0, 122, 255))
+        : new SolidColorBrush(Color.FromRgb(75, 85, 99));
+
+    public Brush ScrollBackground => IsScrollSelected
+        ? new SolidColorBrush(Color.FromRgb(238, 245, 255))
+        : new SolidColorBrush(Color.FromRgb(250, 251, 253));
+
+    public Brush ScrollForeground => IsScrollSelected
+        ? new SolidColorBrush(Color.FromRgb(0, 122, 255))
+        : new SolidColorBrush(Color.FromRgb(75, 85, 99));
 
     public bool IsLive { get; }
 

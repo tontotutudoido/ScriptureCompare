@@ -58,6 +58,7 @@ internal static class Program
         var beforeHymns = Snapshot(regularHymns);
         var results = new List<object>();
         var liveLanguageSwitchVerified = false;
+        var nativeCaptionButtonsVerified = false;
         foreach (var (language, format, source) in sources)
         {
             var profile = Path.Combine(output, language + "-" + format);
@@ -93,6 +94,7 @@ internal static class Program
                 var windowPattern = (WindowPattern)window.GetCurrentPattern(WindowPattern.Pattern);
                 Console.WriteLine($"Actual owned window: {windowPattern.Current.WindowVisualState}, {window.Current.BoundingRectangle}; profile: {profile}");
                 Require(window.Current.ProcessId == process.Id, "UI check targeted a different process.");
+                var ownedMainHandle = new IntPtr(window.Current.NativeWindowHandle);
                 var languageButton = Find(window, "LanguageButton");
                 var importButton = Find(window, "ImportButton");
                 var presentButton = Find(window, "GoLiveButton");
@@ -104,6 +106,10 @@ internal static class Program
                 var startupSeconds = ready.Elapsed.TotalSeconds;
                 IReadOnlyList<object> liveLanguageSwitches = Array.Empty<object>();
                 var caseLiveLanguageSwitchVerified = false;
+                var caseNativeCaptionButtonsVerified = false;
+                WindowVisualState? maximizedState = null;
+                WindowVisualState? restoredState = null;
+                var closeButtonInvoked = false;
                 if (language == "en" && format == "USFM")
                 {
                     // UI Automation runs on a background MTA thread. The hard
@@ -113,10 +119,25 @@ internal static class Program
                         .WaitAsync(TimeSpan.FromSeconds(60)).GetAwaiter().GetResult();
                     caseLiveLanguageSwitchVerified = true;
                     liveLanguageSwitchVerified = true;
+                    var captionStates = Task.Run(() => VerifyNativeCaptionButtons(process, ownedMainHandle))
+                        .WaitAsync(TimeSpan.FromSeconds(45)).GetAwaiter().GetResult();
+                    maximizedState = captionStates.Maximized;
+                    restoredState = captionStates.Restored;
+                    caseNativeCaptionButtonsVerified = true;
+                    nativeCaptionButtonsVerified = true;
                 }
                 // Close the verified application window, not the transient WPF
                 // popup that Process.MainWindowHandle may heuristically choose.
-                ((WindowPattern)window.GetCurrentPattern(WindowPattern.Pattern)).Close();
+                if (caseNativeCaptionButtonsVerified)
+                {
+                    Task.Run(() =>
+                    {
+                        AssertOwnedMainWindow(process, ownedMainHandle);
+                        InvokeOwned(Find(AutomationElement.FromHandle(ownedMainHandle), "CloseShellButton"), process.Id);
+                    }).WaitAsync(TimeSpan.FromSeconds(15)).GetAwaiter().GetResult();
+                    closeButtonInvoked = true;
+                }
+                else ((WindowPattern)window.GetCurrentPattern(WindowPattern.Pattern)).Close();
                 var exited = process.WaitForExit(15000);
                 if (!exited)
                 {
@@ -137,7 +158,10 @@ internal static class Program
                 Require(sourceHash == Hash(source), "Actual startup changed the original download.");
                 results.Add(new { language, format, source, executable, profile, title, startupSeconds, exitCode = process.ExitCode,
                     actualMainWindowVerified = true, savedLanguageVerified = true, mainActionsVisible = true, windowSettingsPersisted = true,
-                    liveLanguageSwitchVerified = caseLiveLanguageSwitchVerified, liveLanguageSwitches });
+                    liveLanguageSwitchVerified = caseLiveLanguageSwitchVerified, liveLanguageSwitches,
+                    nativeCaptionButtonsVerified = caseNativeCaptionButtonsVerified,
+                    maximized = maximizedState == WindowVisualState.Maximized, restored = restoredState == WindowVisualState.Normal,
+                    maximizedState = maximizedState?.ToString(), restoredState = restoredState?.ToString(), closeButtonInvoked });
                 Console.WriteLine($"PASS actual EXE: {language}/{format}; main actions visible, isolated Bible loaded, normal exit 0.");
             }
             catch
@@ -161,6 +185,8 @@ internal static class Program
             regularApplicationDataUnchanged = true, regularHymnDataUnchanged = true,
             liveLanguageSwitchVerified,
             liveLanguageSwitchScope = "First en/USFM case only: UIA menu English -> Arabic -> English in the same process and native main window; no projection started.",
+            nativeCaptionButtonsVerified,
+            nativeCaptionButtonsScope = "First en/USFM case only: UIA InvokePattern on the verified native main window's MaximizeShellButton maximizes and restores; CloseShellButton closes normally with exit 0 and saved language/window settings. No physical mouse/keyboard input or dual-screen acceptance.",
             actualBibleDeletionVerified = true,
             bibleDeletionScope = "Separate en/USFM profile: native No cancels, native Yes deletes the last translation; empty-library actions and a normal restart are checked. No meeting or projection is created.",
             installerExecuted = false, installedOrUninstalled = false, projectionStarted = false, notVerified };
@@ -496,6 +522,37 @@ internal static class Program
     [DllImport("user32.dll")]
     private static extern IntPtr GetWindow(IntPtr window, uint command);
 
+    private static (WindowVisualState Maximized, WindowVisualState Restored) VerifyNativeCaptionButtons(Process process, IntPtr handle)
+    {
+        AssertOwnedMainWindow(process, handle);
+        GetWindowThreadProcessId(handle, out var nativeProcessId);
+        Require(handle != IntPtr.Zero && nativeProcessId == (uint)process.Id,
+            "Refusing caption-button actions on a native window outside the launched test process.");
+        var window = AutomationElement.FromHandle(handle);
+        var pattern = (WindowPattern)window.GetCurrentPattern(WindowPattern.Pattern);
+        Require(pattern.Current.WindowVisualState == WindowVisualState.Normal,
+            "The isolated caption-button fixture did not start in the normal window state.");
+
+        InvokeOwned(Find(window, "MaximizeShellButton"), process.Id);
+        WaitForOwnedState(process, handle, () =>
+            ((WindowPattern)AutomationElement.FromHandle(handle).GetCurrentPattern(WindowPattern.Pattern))
+                .Current.WindowVisualState == WindowVisualState.Maximized,
+            "The owned MaximizeShellButton did not maximize the actual main window.");
+        var maximized = ((WindowPattern)AutomationElement.FromHandle(handle).GetCurrentPattern(WindowPattern.Pattern))
+            .Current.WindowVisualState;
+
+        AssertOwnedMainWindow(process, handle);
+        InvokeOwned(Find(AutomationElement.FromHandle(handle), "MaximizeShellButton"), process.Id);
+        WaitForOwnedState(process, handle, () =>
+            ((WindowPattern)AutomationElement.FromHandle(handle).GetCurrentPattern(WindowPattern.Pattern))
+                .Current.WindowVisualState == WindowVisualState.Normal,
+            "The owned MaximizeShellButton did not restore the actual main window.");
+        var restored = ((WindowPattern)AutomationElement.FromHandle(handle).GetCurrentPattern(WindowPattern.Pattern))
+            .Current.WindowVisualState;
+        Console.WriteLine($"PASS owned caption button UIA Invoke: maximize={maximized}; restore={restored}; PID={process.Id}; HWND={handle}.");
+        return (maximized, restored);
+    }
+
     private static IReadOnlyList<object> VerifyLiveLanguageSwitch(Process process, string marker, LocalDataStore store)
     {
         var handle = process.MainWindowHandle;
@@ -504,8 +561,8 @@ internal static class Program
         var checks = new List<object>();
         foreach (var target in new[]
         {
-            (Id: "ar", NativeName: "العربية", Language: "اللغة", Present: "عرض على الشاشة الثانية", Import: "استيراد"),
-            (Id: "en", NativeName: "English", Language: "Language", Present: "Present to second screen", Import: "Import")
+            (Id: "ar", NativeName: "العربية", Language: "اللغة", Present: ExpectedProjectionAction("ar"), Import: "استيراد"),
+            (Id: "en", NativeName: "English", Language: "Language", Present: ExpectedProjectionAction("en"), Import: "Import")
         })
         {
             AssertOwnedMainWindow(process, handle);
@@ -623,6 +680,19 @@ internal static class Program
     }
 
     private sealed record ActionNames(string Language, string Present, string Import);
+
+    private static string ExpectedProjectionAction(string language)
+    {
+        var resource = Path.Combine(FindRoot(), "src", "ScriptureCompare.App", "Localization", $"Startup.{language}.json");
+        var labels = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(resource))
+            ?? throw new InvalidDataException("Missing current interface labels.");
+        // Forms.Screen.AllScreens and SM_CMONITORS both count active desktop
+        // display areas; duplicate mode supplies a single projection area.
+        return labels[GetSystemMetrics(80) > 1 ? "一键投屏" : "单屏全屏"];
+    }
+
+    [DllImport("user32.dll")]
+    private static extern int GetSystemMetrics(int index);
 
     private static string FindRoot()
     {

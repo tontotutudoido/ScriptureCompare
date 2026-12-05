@@ -1,9 +1,25 @@
 {
+  "经文": "Scripture",
+  "译本 ▾": "Version ▾",
+  "加入本页": "Add to page",
+  "快捷输入，如“约3:16”、“赛53:7-8”": "Quick entry, e.g. “Jn3:16”, “Isa53:7-8”",
+  "本页显示": "Page display",
+  "小页": "Part",
+  "大页": "Page",
+  "外观 ▾": "Appearance ▾",
+  "字号": "Font size",
+  "单显示器": "Single display",
+  "多显示器": "Multiple displays",
+  "一键投屏": "Present",
+  "单屏全屏": "Fullscreen",
+  "最小化": "Minimize",
+  "最大化或还原": "Maximize or restore",
   "界面语言 ▾": "Language ▾",
   "选择界面语言，立即生效": "Choose the interface language; applies immediately",
   "界面语言已切换；经文和歌词保持原样。": "Interface language changed. Scripture and lyrics stay unchanged.",
   "圣经投影已经在运行，但原窗口暂时没有响应。请稍候再试。": "Bible Projection is already running, but its window is not responding. Please try again shortly.",
   "程序暂时无法启动。\n\n{0}": "The app could not start.\n\n{0}",
   "暂时无法读取已保存的译本列表。现有资料已保留。\n\n{0}\n\n仍可进入主界面使用其他功能，恢复译本库后再选择译本。": "The saved Bible list could not be read. Existing data has been retained.\n\n{0}\n\nYou can use the other features and select a Bible after restoring the library.",
-  "圣经投影 · 圣经译本": "Bible Projection · Bible versions"
+  "圣经投影 · 圣经译本": "Bible Projection · Bible versions",
+  "编辑聚会标题": "Edit service title"
 }

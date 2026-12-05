@@ -23,6 +23,7 @@ internal static class MainWindowLayoutTests
         var testStore = Path.Combine(repo, "tests", "ScriptureCompare.App.Tests", "obj", "isolated", Guid.NewGuid().ToString("N"));
         var window = new MainWindow(bible, new LocalDataStore(testStore), new DisplaySettings());
         var root = (FrameworkElement)window.Content;
+        root.Resources.MergedDictionaries.Add(window.Resources);
         window.Content = null;
         var viewport = (ScrollViewer)window.FindName("UiViewport");
         var content = (FrameworkElement)window.FindName("UiContent");
@@ -52,6 +53,8 @@ internal static class MainWindowLayoutTests
                     Require(scale < normalScale, $"{label}: contents did not shrink from the normal window size.");
                 if (width == 660 && height == 900)
                     SaveScreenshot(root, repo, lyrics ? "narrow-lyrics.png" : "narrow-scripture.png", width, height);
+                if (width == 1200 && height == 760)
+                    SaveScreenshot(root, repo, lyrics ? "normal-lyrics.png" : "normal-scripture.png", width, height);
                 Require(viewport.ScrollableWidth < 0.75 && viewport.ScrollableHeight < 0.75,
                     $"{label}: outer scrolling remains ({viewport.ScrollableWidth:F2}, {viewport.ScrollableHeight:F2}).");
                 Inside(content, root, label + " content");
@@ -72,12 +75,20 @@ internal static class MainWindowLayoutTests
                     }
                 }
 
-                foreach (var text in new[] { "歌篇库", "导入 ▾", "导出", "圣经译本 ▾", "主题 ▾", "文字颜色", "背景颜色", "黑屏", "结束投影" })
+                foreach (var text in new[] { "歌篇库", "导入 ▾", "导出", "译本 ▾", "外观 ▾", "黑屏", "结束投影" })
                 {
                     var control = Descendants(content).OfType<Button>().FirstOrDefault(b => Equals(b.Content, text));
                     Require(control is not null, $"{label}: missing button {text}.");
                     Inside(control!, root, label + " " + text);
                     Inside(control!, content, label + " " + text + " within content");
+                }
+
+                var appearanceMenu = ((Button)window.FindName("ThemeButton")).ContextMenu;
+                Require(appearanceMenu is not null, $"{label}: the appearance menu is missing.");
+                foreach (var text in new[] { "文字颜色", "背景颜色" })
+                {
+                    var item = appearanceMenu!.Items.OfType<MenuItem>().SingleOrDefault(menuItem => Equals(menuItem.Header, text));
+                    Require(item is { IsEnabled: true }, $"{label}: missing or disabled appearance action {text}.");
                 }
 
                 // ScrollChanged is a bubbling event. A change inside a list or

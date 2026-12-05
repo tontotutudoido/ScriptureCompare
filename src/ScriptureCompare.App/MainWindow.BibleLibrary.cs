@@ -25,12 +25,13 @@ public partial class MainWindow
 
     private void UpdateActiveBibleUi()
     {
+        RefreshEmptyBiblePresentation();
         var name = _bible.Books.Count == 0 ? UiText.T("尚未导入译本 · 点击“导入”添加") : UiText.F("当前圣经：{0}", _bible.Title);
         CurrentBibleText.Text = name;
         CurrentBibleText.ToolTip = name;
         Title = _bible.Books.Count == 0 ? UiText.T("圣经投影") : UiText.F("圣经投影 — {0}", _bible.Title);
         BibleImportReportButton.Visibility = Visibility.Visible;
-        BibleImportReportButton.Content = UiText.T("圣经译本 ▾");
+        BibleImportReportButton.Content = UiText.T("译本 ▾");
         BibleImportReportButton.ToolTip = _bibleImportReport is not null
             ? UiText.F("当前译本：{0}\n读取报告已保存，可查看读取范围与编号说明，或切换译本。", _bible.Title)
             : UiText.T("管理已导入的圣经译本，并查看读取报告。");
