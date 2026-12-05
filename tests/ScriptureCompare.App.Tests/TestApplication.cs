@@ -40,7 +40,9 @@ internal sealed class TestApplication : Application
             var dictionary = new XElement(presentation + "ResourceDictionary",
                 application.Attributes().Where(attribute => attribute.IsNamespaceDeclaration)
                     .Select(attribute => new XAttribute(attribute)),
-                resources.Elements().Select(element => new XElement(element)));
+                // App resources may be inline or an explicit merged dictionary.
+                (resources.Element(presentation + "ResourceDictionary") ?? resources)
+                    .Elements().Select(element => new XElement(element)));
             var context = new ParserContext { BaseUri = new Uri(source, UriKind.Absolute) };
             Resources = XamlReader.Parse(dictionary.ToString(SaveOptions.DisableFormatting), context) as ResourceDictionary
                 ?? throw new InvalidDataException("App.xaml resources did not produce a ResourceDictionary.");

@@ -1,0 +1,13 @@
+{
+  "product": "ScriptureCompare",
+  "version": "1.1.1",
+  "zip": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-Windows-x64.zip",
+  "zip_bytes": 331372398,
+  "zip_sha256": "26fc9d5fcbe372e474cb025405a5b6b5c0b7319f8f87f487ff9d957de957b236",
+  "files_verified": 655,
+  "all_crc_checks_passed": true,
+  "all_file_hashes_match": true,
+  "installer_executed": false,
+  "application_executed": false,
+  "checksum_file": "D:\\圣经投影\\release\\SHA256SUMS.txt"
+}

@@ -1,0 +1,22 @@
+{
+  "product": "ScriptureCompare",
+  "version": "1.1.1",
+  "setup": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-Setup.exe",
+  "setup_bytes": 293685289,
+  "setup_sha256": "b87b9bf9032d6e243e742a8ceb4a13ab29b46b8441d6bd4401ea76bba45c3895",
+  "payload": "D:\\圣经投影\\release\\ScriptureCompare-Installer-Payload",
+  "payload_files": 654,
+  "payload_bytes": 520974915,
+  "components": {
+    "CORE": 538,
+    "SWORD": 112,
+    "BIBLE": 1,
+    "GUIDES": 3
+  },
+  "manifest": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-INSTALL-MANIFEST.json",
+  "compiler_version": "3.13",
+  "compiler_sha256": "4ec390d0f96f9728507fbc2f4e91311dd90bfc6c8ddfe2159357b3651ae151c0",
+  "installer_executed": false,
+  "uninstaller_executed": false,
+  "compiler_log": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-build-logs\\nsis-compiler.log"
+}

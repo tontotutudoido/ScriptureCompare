@@ -1,0 +1,21 @@
+{
+  "product": "ScriptureCompare",
+  "version": "1.1.1",
+  "setup": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-Setup.exe",
+  "setup_sha256": "b87b9bf9032d6e243e742a8ceb4a13ab29b46b8441d6bd4401ea76bba45c3895",
+  "setup_bytes": 293685289,
+  "extract_directory": "D:\\圣经投影\\obj\\installer-verification\\b87b9bf9032d6e243e742a8c",
+  "extracted_payload": "D:\\圣经投影\\obj\\installer-verification\\b87b9bf9032d6e243e742a8c",
+  "payload_files_verified": 654,
+  "payload_bytes": 520974915,
+  "archive_type": "Nsis",
+  "archive_paths_checked": 659,
+  "all_payload_hashes_match": true,
+  "manifest_bytes_match": true,
+  "managed_packages_verified": 23,
+  "managed_distribution_materials_verified": 52,
+  "installer_executed": false,
+  "uninstaller_executed": false,
+  "installation_and_uninstallation_tested": false,
+  "sevenzip": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\7z.exe"
+}

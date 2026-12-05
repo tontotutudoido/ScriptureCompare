@@ -42,13 +42,17 @@ public sealed class BibleLibraryWindow : Window
         Height = 680;
         MinWidth = 360;
         MinHeight = 300;
-        Background = new SolidColorBrush(Color.FromRgb(247, 248, 251));
+        Background = ThemeBrush("PageBrush");
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
-        var layout = new Grid { Margin = new Thickness(16) };
+        var layout = new Grid { Margin = new Thickness(20) };
         layout.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        var body = new StackPanel();
+        var body = new Grid();
+        body.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        body.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        body.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+        body.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         body.Children.Add(new TextBlock
         {
             Text = UiText.T("已导入的圣经译本"),
@@ -56,14 +60,16 @@ public sealed class BibleLibraryWindow : Window
             FontWeight = FontWeights.SemiBold,
             TextWrapping = TextWrapping.Wrap
         });
-        body.Children.Add(new TextBlock
+        var help = new TextBlock
         {
             Text = UiText.T("切换只影响之后选取的经文。已有经文页和当前投影保持原样。"),
             FontSize = 14,
-            Foreground = new SolidColorBrush(Color.FromRgb(81, 96, 122)),
+            Foreground = ThemeBrush("MutedTextBrush"),
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 8, 0, 12)
-        });
+        };
+        Grid.SetRow(help, 1);
+        body.Children.Add(help);
         _emptyMessage = new TextBlock
         {
             Text = UiText.T("还没有导入译本。点击下方“导入译本”，选择下载的圣经文件；导入后会保存在本机列表中。"),
@@ -71,12 +77,15 @@ public sealed class BibleLibraryWindow : Window
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(8, 24, 8, 24)
         };
+        Grid.SetRow(_emptyMessage, 2);
         body.Children.Add(_emptyMessage);
         _entries = new ListBox
         {
-            Height = 365,
-            BorderBrush = new SolidColorBrush(Color.FromRgb(217, 222, 232)),
-            Background = Brushes.White,
+            MinHeight = 72,
+            MaxHeight = 365,
+            BorderBrush = ThemeBrush("BorderBrush"),
+            Background = ThemeBrush("SurfaceBrush"),
+            BorderThickness = new Thickness(0),
             HorizontalContentAlignment = HorizontalAlignment.Stretch
         };
         ScrollViewer.SetHorizontalScrollBarVisibility(_entries, ScrollBarVisibility.Disabled);
@@ -96,20 +105,30 @@ public sealed class BibleLibraryWindow : Window
                 await UseSelectedAsync();
             }
         };
+        Grid.SetRow(_entries, 2);
         body.Children.Add(_entries);
         _selectionDetail = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
             FontSize = 13,
-            Foreground = new SolidColorBrush(Color.FromRgb(81, 96, 122)),
+            Foreground = ThemeBrush("MutedTextBrush"),
             Margin = new Thickness(2, 10, 2, 0)
         };
+        Grid.SetRow(_selectionDetail, 3);
         body.Children.Add(_selectionDetail);
-        layout.Children.Add(new ScrollViewer
+        layout.Children.Add(new Border
         {
-            Content = body,
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Auto
+            Child = new ScrollViewer
+            {
+                Content = body,
+                VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
+            },
+            Padding = new Thickness(16),
+            Background = ThemeBrush("SurfaceBrush"),
+            BorderBrush = ThemeBrush("BorderBrush"),
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(8)
         });
 
         var actions = new UniformGrid
@@ -121,7 +140,7 @@ public sealed class BibleLibraryWindow : Window
         _reportButton = ActionButton(UiText.T("查看读取报告"), (_, _) => ShowSelectedReport());
         _renameButton = ActionButton(UiText.T("重命名"), (_, _) => RenameSelected());
         _deleteButton = ActionButton(UiText.T("删除译本"), (_, _) => DeleteSelected());
-        _deleteButton.Foreground = Brushes.Firebrick;
+        _deleteButton.SetResourceReference(StyleProperty, "DangerButton");
         _useButton = ActionButton(UiText.T("使用此译本"), async (_, _) => await UseSelectedAsync(), primary: true);
         actions.Children.Add(_importButton);
         actions.Children.Add(_reportButton);
@@ -132,6 +151,7 @@ public sealed class BibleLibraryWindow : Window
         Grid.SetRow(actions, 1);
         layout.Children.Add(actions);
         Content = layout;
+        DialogTheme.Apply(this);
 
         var scale = UiScaleService.GetScale(UiScaleService.CurrentKey);
         UiScaleService.Apply(layout, scale);
@@ -155,6 +175,7 @@ public sealed class BibleLibraryWindow : Window
                 Text = (entry.Id == activeId ? UiText.T("当前使用 · ") : "") + entry.Name,
                 FontWeight = FontWeights.SemiBold,
                 FontSize = 17,
+                Foreground = ThemeBrush(entry.Id == activeId ? "AccentBrush" : "TextBrush"),
                 TextWrapping = TextWrapping.Wrap
             });
             panel.Children.Add(new TextBlock
@@ -162,10 +183,14 @@ public sealed class BibleLibraryWindow : Window
                 Text = entry.SourceFileName + " · " + entry.Format + UiText.T(" · 读取报告已保存"),
                 FontSize = 13,
                 TextWrapping = TextWrapping.Wrap,
-                Foreground = new SolidColorBrush(Color.FromRgb(81, 96, 122)),
+                Foreground = ThemeBrush("MutedTextBrush"),
                 Margin = new Thickness(0, 5, 0, 0)
             });
-            var row = new ListBoxItem { Content = panel, Tag = entry, Padding = new Thickness(10) };
+            var row = new ListBoxItem
+            {
+                Content = panel, Tag = entry,
+                Padding = new Thickness(12), Margin = new Thickness(0, 2, 0, 2)
+            };
             _entries.Items.Add(row);
             if (entry.Id == selectedId) _entries.SelectedItem = row;
         }
@@ -314,6 +339,8 @@ public sealed class BibleLibraryWindow : Window
         else MessageBox.Show(this, message, title, MessageBoxButton.OK, MessageBoxImage.Warning);
     }
 
+    private static Brush ThemeBrush(string key) => (Brush)Application.Current.FindResource(key);
+
     private static Button ActionButton(string label, RoutedEventHandler action, bool primary = false)
     {
         var text = new FrameworkElementFactory(typeof(TextBlock));
@@ -332,9 +359,7 @@ public sealed class BibleLibraryWindow : Window
         };
         if (primary)
         {
-            button.Background = new SolidColorBrush(Color.FromRgb(49, 94, 251));
-            button.Foreground = Brushes.White;
-            button.BorderThickness = new Thickness(0);
+            button.SetResourceReference(StyleProperty, "PrimaryButton");
         }
         button.Click += action;
         return button;

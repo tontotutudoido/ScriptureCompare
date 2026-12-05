@@ -6,26 +6,29 @@
         Width="1180" Height="760" MinWidth="920" MinHeight="620"
         WindowStartupLocation="CenterOwner" Background="{StaticResource PageBrush}"
         PreviewKeyDown="Window_PreviewKeyDown" ShowInTaskbar="False">
+    <Window.Resources>
+        <DataTemplate x:Key="DialogButtonLabel"><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" /></DataTemplate>
+    </Window.Resources>
     <ScrollViewer x:Name="ContentScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
     <Grid x:Name="ContentRoot" Margin="22" MinWidth="800" MinHeight="440">
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
         <Grid>
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
             <StackPanel>
-                <TextBlock Text="{local:Loc '歌篇库'}" FontSize="30" FontWeight="Bold" />
-                <TextBlock x:Name="LibraryPathText" Foreground="#65708A" Margin="0,5,0,0" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{local:Loc '歌篇库'}" FontSize="25" FontWeight="SemiBold" />
+                <TextBlock x:Name="LibraryPathText" Foreground="{StaticResource MutedTextBrush}" Margin="0,5,0,0" TextTrimming="CharacterEllipsis" />
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal">
-                <Button Content="{local:Loc '批量导入已整理文件夹'}" MinWidth="210" MinHeight="48"
+                <Button ContentTemplate="{StaticResource DialogButtonLabel}" Content="{local:Loc '批量导入已整理文件夹'}" MinWidth="180" MaxWidth="240" MinHeight="48"
                         Click="ImportFolder_Click" />
-                <Button Content="{local:Loc '＋ 导入并裁剪'}" Style="{StaticResource PrimaryButton}"
-                        MinWidth="170" MinHeight="48" Margin="8,0,0,0" Click="Import_Click" />
+                <Button ContentTemplate="{StaticResource DialogButtonLabel}" Content="{local:Loc '＋ 导入并裁剪'}" Style="{StaticResource PrimaryButton}"
+                        MinWidth="150" MaxWidth="220" MinHeight="48" Margin="8,0,0,0" Click="Import_Click" />
             </StackPanel>
         </Grid>
 
         <Grid Grid.Row="1" Margin="0,18,0,14">
             <Grid.ColumnDefinitions><ColumnDefinition Width="0.95*" /><ColumnDefinition Width="14" /><ColumnDefinition Width="1.05*" /></Grid.ColumnDefinitions>
-            <Border Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="14">
+            <Border Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14">
                 <Grid>
                     <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
                     <TextBlock Text="{local:Loc '输入名称、任意字符或编号'}" FontSize="16" FontWeight="SemiBold" />
@@ -35,22 +38,22 @@
                              MouseDoubleClick="HymnList_MouseDoubleClick" ScrollViewer.VerticalScrollBarVisibility="Auto">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <Border Padding="14,12" Margin="2,3" Background="#F8F9FC" BorderBrush="#DCE1EA" BorderThickness="1" CornerRadius="8">
-                                    <TextBlock Text="{Binding Title}" FontSize="23" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <Border Padding="4,3" Background="Transparent">
+                                    <TextBlock Text="{Binding Title}" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap" />
                                 </Border>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
                 </Grid>
             </Border>
-            <Border Grid.Column="2" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="16">
+            <Border Grid.Column="2" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
                 <Grid>
                     <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
                     <TextBlock x:Name="SelectedTitleText" Text="{local:Loc '请选择一首歌篇'}" FontSize="25" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" />
-                    <Border Grid.Row="1" Background="#E7F0E7" CornerRadius="9" Margin="0,14" ClipToBounds="True">
+                    <Border Grid.Row="1" Background="#EDF2F7" CornerRadius="6" Margin="0,14" ClipToBounds="True">
                         <Image x:Name="PreviewImage" Stretch="Uniform" Margin="14" />
                     </Border>
-                    <TextBlock Grid.Row="2" Text="{local:Loc '双击左侧名称可直接加入当前页后面'}" Foreground="#315EFB" TextAlignment="Center" TextWrapping="Wrap" />
+                    <TextBlock Grid.Row="2" Text="{local:Loc '双击左侧名称可直接加入当前页后面'}" Foreground="{StaticResource AccentBrush}" TextAlignment="Center" TextWrapping="Wrap" />
                 </Grid>
             </Border>
         </Grid>
@@ -58,8 +61,8 @@
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal">
-                <Button Content="{local:Loc '打开歌篇库文件夹'}" MinHeight="44" Click="OpenFolder_Click" />
-                <Button Content="{local:Loc '删除所选歌篇'}" MinHeight="44" Foreground="#A32323" Click="Delete_Click" />
+                <Button ContentTemplate="{StaticResource DialogButtonLabel}" Content="{local:Loc '打开歌篇库文件夹'}" MinHeight="44" Click="OpenFolder_Click" />
+                <Button ContentTemplate="{StaticResource DialogButtonLabel}" Content="{local:Loc '删除所选歌篇'}" MinHeight="44" Style="{StaticResource DangerButton}" Click="Delete_Click" />
             </StackPanel>
             <Button Grid.Column="1" Content="{local:Loc '关闭'}" HorizontalAlignment="Center" MinWidth="110" MinHeight="44" Click="Close_Click" />
             <Button Grid.Column="2" Content="{local:Loc '加入当前页后'}" Style="{StaticResource PrimaryButton}"

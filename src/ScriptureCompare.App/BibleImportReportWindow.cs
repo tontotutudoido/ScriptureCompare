@@ -29,7 +29,7 @@ public sealed class BibleImportReportWindow : Window
         _canUse = usable;
         var presentation = report.CreatePresentation(_canUse);
         Title = UiText.T(presentation.Title) + " — " + Path.GetFileName(report.SourcePath);
-        Background = new SolidColorBrush(Color.FromRgb(247, 248, 251));
+        Background = ThemeBrush("PageBrush");
         Width = 860;
         Height = 680;
         MinWidth = 360;
@@ -38,7 +38,7 @@ public sealed class BibleImportReportWindow : Window
         SourceInitialized += (_, _) => UiScaleService.FitToWorkArea(this, 860, 680, 360, 300);
 
         // Keep decisions outside the scrolling report, including when details are expanded.
-        var layout = new Grid { Margin = new Thickness(16), Background = Background };
+        var layout = new Grid { Margin = new Thickness(20), Background = Background };
         layout.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var body = new StackPanel();
@@ -48,7 +48,7 @@ public sealed class BibleImportReportWindow : Window
             Text = UiText.T(presentation.StatusTitle),
             FontSize = 24,
             FontWeight = FontWeights.SemiBold,
-            Foreground = usable ? new SolidColorBrush(Color.FromRgb(23, 32, 51)) : Brushes.Firebrick,
+            Foreground = usable ? ThemeBrush("TextBrush") : ThemeBrush("DangerBrush"),
             TextWrapping = TextWrapping.Wrap
         });
         body.Children.Add(new TextBlock
@@ -56,7 +56,7 @@ public sealed class BibleImportReportWindow : Window
             Text = UiText.T(presentation.Description),
             TextWrapping = TextWrapping.Wrap,
             FontSize = 15,
-            Foreground = new SolidColorBrush(Color.FromRgb(81, 96, 122)),
+            Foreground = ThemeBrush("MutedTextBrush"),
             Margin = new Thickness(0, 9, 0, 14)
         });
         var summary = new StackPanel();
@@ -66,7 +66,7 @@ public sealed class BibleImportReportWindow : Window
             Text = UiText.F("本次读取：{0} 卷，{1} 章，{2} 段正文，{3} 组合节", report.BookCount, report.ChapterCount, report.VerseCount, report.BridgeCount),
             FontSize = 17,
             FontWeight = FontWeights.SemiBold,
-            Foreground = new SolidColorBrush(Color.FromRgb(23, 32, 51)),
+            Foreground = ThemeBrush("TextBrush"),
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 0, 0, 8)
         });
@@ -75,22 +75,22 @@ public sealed class BibleImportReportWindow : Window
             Text = UiText.F("文件：{0}\n格式：{1}", Path.GetFileName(report.SourcePath), report.Format),
             TextWrapping = TextWrapping.Wrap,
             FontSize = 14,
-            Foreground = new SolidColorBrush(Color.FromRgb(81, 96, 122))
+            Foreground = ThemeBrush("MutedTextBrush")
         });
         summary.Children.Add(new TextBlock
         {
             Text = UiText.T(presentation.ScopeNote),
             TextWrapping = TextWrapping.Wrap,
             FontSize = 14,
-            Foreground = new SolidColorBrush(Color.FromRgb(81, 96, 122)),
+            Foreground = ThemeBrush("MutedTextBrush"),
             Margin = new Thickness(0, 10, 0, 0)
         });
         var sourceSummary = new Border
         {
             Child = summary,
             Padding = new Thickness(12),
-            Background = Brushes.White,
-            BorderBrush = new SolidColorBrush(Color.FromRgb(217, 222, 232)),
+            Background = ThemeBrush("SurfaceBrush"),
+            BorderBrush = ThemeBrush("BorderBrush"),
             BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(7),
             Margin = new Thickness(0, 0, 0, 14)
@@ -104,10 +104,10 @@ public sealed class BibleImportReportWindow : Window
                 Text = UiText.T("本次未能读取的原因"),
                 FontSize = 17,
                 FontWeight = FontWeights.SemiBold,
-                Foreground = Brushes.Firebrick,
+                Foreground = ThemeBrush("DangerBrush"),
                 Margin = new Thickness(0, 0, 0, 8)
             });
-            body.Children.Add(DetailsBox(presentation.Blocking, "ReportBlockingDetails", Brushes.Firebrick));
+            body.Children.Add(DetailsBox(presentation.Blocking, "ReportBlockingDetails", ThemeBrush("DangerBrush")));
         }
         body.Children.Add(sourceSummary);
         AddNotes(body, UiText.T("参考编号提示"), presentation.ReferenceNoteDescription, presentation.ReferenceNotes, "ReportReferenceDetails");
@@ -118,7 +118,7 @@ public sealed class BibleImportReportWindow : Window
             FontSize = 13,
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 8, 0, 0),
-            Foreground = new SolidColorBrush(Color.FromRgb(49, 94, 251))
+            Foreground = ThemeBrush("AccentBrush")
         };
         body.Children.Add(_operationStatus);
         layout.Children.Add(new ScrollViewer
@@ -162,6 +162,7 @@ public sealed class BibleImportReportWindow : Window
         Grid.SetRow(actions, 1);
         layout.Children.Add(actions);
         Content = layout;
+        DialogTheme.Apply(this);
     }
 
     private static void AddNotes(Panel body, string title, string description,
@@ -174,7 +175,7 @@ public sealed class BibleImportReportWindow : Window
             Text = title,
             FontSize = 17,
             FontWeight = FontWeights.SemiBold,
-            Foreground = new SolidColorBrush(Color.FromRgb(23, 32, 51)),
+            Foreground = ThemeBrush("TextBrush"),
             Margin = new Thickness(0, 0, 0, 5)
         });
         section.Children.Add(new TextBlock
@@ -182,7 +183,7 @@ public sealed class BibleImportReportWindow : Window
             Text = UiText.T(description),
             TextWrapping = TextWrapping.Wrap,
             FontSize = 14,
-            Foreground = new SolidColorBrush(Color.FromRgb(81, 96, 122)),
+            Foreground = ThemeBrush("MutedTextBrush"),
             Margin = new Thickness(0, 0, 0, 7)
         });
         foreach (var group in issues.GroupBy(issue => issue.Title))
@@ -220,11 +221,13 @@ public sealed class BibleImportReportWindow : Window
         FontSize = 14,
         MaxHeight = 260,
         Padding = new Thickness(10),
-        Background = Brushes.White,
-        Foreground = foreground ?? new SolidColorBrush(Color.FromRgb(23, 32, 51)),
-        BorderBrush = new SolidColorBrush(Color.FromRgb(217, 222, 232)),
+        Background = ThemeBrush("SurfaceBrush"),
+        Foreground = foreground ?? ThemeBrush("TextBrush"),
+        BorderBrush = ThemeBrush("BorderBrush"),
         Margin = new Thickness(0, 0, 0, 5)
     };
+
+    private static Brush ThemeBrush(string key) => (Brush)Application.Current.FindResource(key);
 
     private static Button ActionButton(string label, RoutedEventHandler action, bool primary = false)
     {
@@ -239,9 +242,7 @@ public sealed class BibleImportReportWindow : Window
         };
         if (primary)
         {
-            button.Background = new SolidColorBrush(Color.FromRgb(49, 94, 251));
-            button.Foreground = Brushes.White;
-            button.BorderThickness = new Thickness(0);
+            button.SetResourceReference(StyleProperty, "PrimaryButton");
         }
         button.Click += action;
         return button;

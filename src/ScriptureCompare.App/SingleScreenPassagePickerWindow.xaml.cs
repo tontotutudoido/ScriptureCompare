@@ -19,6 +19,7 @@ public partial class SingleScreenPassagePickerWindow : Window
     public SingleScreenPassagePickerWindow(IBible bible, PassageBlock? existing = null)
     {
         InitializeComponent();
+        DialogTheme.Apply(this);
         UiText.ApplyDirection(this);
         SourceInitialized += (_, _) =>
         {
@@ -194,9 +195,10 @@ public partial class SingleScreenPassagePickerWindow : Window
         };
         if (selected)
         {
-            button.Background = new SolidColorBrush(Color.FromRgb(49, 94, 251));
-            button.Foreground = Brushes.White;
-            button.FontWeight = FontWeights.Bold;
+            button.SetResourceReference(BackgroundProperty, "AccentSoftBrush");
+            button.SetResourceReference(ForegroundProperty, "AccentBrush");
+            button.SetResourceReference(BorderBrushProperty, "AccentBrush");
+            button.FontWeight = FontWeights.SemiBold;
         }
         button.Click += (_, _) => action();
         return button;

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-05",
+  "change": "Give AddPassageButton a light blue surface, blue label/border, semibold text and 42 DIP minimum height",
+  "scope": "Visual properties only; AddPassage_Click and all scripture/data behavior unchanged",
+  "targeted_checks": {
+    "layout": "1/1",
+    "actions": "1/1",
+    "toolbar": "1/1",
+    "cards": "1/1"
+  },
+  "build_warnings": 0,
+  "build_errors": 0,
+  "previous_full_ui_checks": "106/106, before this final visual-only adjustment; not rerun",
+  "preview_executable": "obj/ui-complete-build/bin/ScriptureCompare.exe",
+  "preview_profile": "local-data/inner-ui-preview-2026-12-05",
+  "mainwindow_xaml_sha256": "2d180316bb056a6a138298eb6bf13cc7e0759873cfafe655d1c23ec8036ccae6",
+  "screenshot_scope": "Isolated WPF layout snapshot; does not verify physical input or dual-screen live use",
+  "installed_program_overwritten": false,
+  "github_pushed": false
+}

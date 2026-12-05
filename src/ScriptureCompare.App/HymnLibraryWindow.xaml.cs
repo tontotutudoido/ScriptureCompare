@@ -21,6 +21,7 @@ public partial class HymnLibraryWindow : Window
     public HymnLibraryWindow(HymnLibraryService library)
     {
         InitializeComponent();
+        DialogTheme.Apply(this);
         UiText.ApplyDirection(this);
         PreviewImage.FlowDirection = FlowDirection.LeftToRight;
         SourceInitialized += (_, _) =>

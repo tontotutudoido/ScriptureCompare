@@ -21,6 +21,7 @@ public partial class PassagePickerWindow : Window
     public PassagePickerWindow(IBible bible, PassageBlock? existing = null)
     {
         InitializeComponent();
+        DialogTheme.Apply(this);
         UiText.ApplyDirection(this);
         SourceInitialized += (_, _) =>
         {
@@ -184,9 +185,11 @@ public partial class PassagePickerWindow : Window
         var button = new Button
         {
             Content = text,
+            ContentTemplate = (DataTemplate)FindResource("PickerChoiceLabel"),
             MinWidth = wide ? 300 : 150,
-            MinHeight = 58,
-            Margin = new Thickness(7),
+            MaxWidth = wide ? 340 : 190,
+            MinHeight = 50,
+            Margin = new Thickness(6),
             FontSize = 17,
             Tag = action
         };

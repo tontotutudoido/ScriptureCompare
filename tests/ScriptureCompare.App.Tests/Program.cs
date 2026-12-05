@@ -11,7 +11,7 @@ internal static class Program
     private static readonly Size LogicalSize = new(1920, 1080);
 
     [STAThread]
-    private static int Main()
+    private static int Main(string[] args)
     {
         Console.OutputEncoding = new System.Text.UTF8Encoding(false);
         // Fail once with the real resource error instead of allowing an
@@ -38,7 +38,14 @@ internal static class Program
             ("Projection navigation updates only the matching live page", ProjectionSelection),
             ("Clear selected lyrics and reselect without changing another live page", ClearLyricsSelection),
             ("Main UI remains in view as its viewport is resized", MainWindowLayoutTests.ResizingKeepsWholeInterfaceVisible)
-        }.Concat(BibleLibrarySwitchTests.All()).Concat(BibleRenameTests.All()).Concat(BibleDeleteTests.All()).Concat(DesignRefreshTests.All()).Concat(NativeChromeReleaseTests.All()).Concat(ExtendedBookPickerTests.All()).Concat(BibleImportReportWindowTests.All()).Concat(UiLocalizationTests.All()).Concat(LibraryLocalizationTests.All()).Concat(LocalizedAuxiliaryWindowTests.All()).Concat(MainWindowLocalizationTests.All()).Concat(StartupProfileTests.All()).Concat(WindowPlacementLifecycleTests.All()).ToArray();
+        }.Concat(BibleLibrarySwitchTests.All()).Concat(BibleRenameTests.All()).Concat(BibleDeleteTests.All()).Concat(DesignRefreshTests.All()).Concat(InnerMenuThemeTests.All()).Concat(NativeChromeReleaseTests.All()).Concat(ExtendedBookPickerTests.All()).Concat(BibleImportReportWindowTests.All()).Concat(UiLocalizationTests.All()).Concat(LibraryLocalizationTests.All()).Concat(LocalizedAuxiliaryWindowTests.All()).Concat(MainWindowLocalizationTests.All()).Concat(StartupProfileTests.All()).Concat(WindowPlacementLifecycleTests.All()).ToArray();
+
+        if (args.Length == 2 && args[0] == "--filter")
+        {
+            tests = tests.Where(test => test.Name.Contains(args[1], StringComparison.OrdinalIgnoreCase)).ToArray();
+            if (tests.Length == 0) { Console.Error.WriteLine("No checks match the requested filter."); return 2; }
+        }
+        else if (args.Length != 0) { Console.Error.WriteLine("Usage: ScriptureCompare.App.Tests [--filter text]"); return 2; }
 
         var failed = 0;
         foreach (var (name, run) in tests)

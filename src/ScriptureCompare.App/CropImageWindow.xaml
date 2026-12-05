@@ -3,8 +3,11 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:ScriptureCompare.App"
         Title="{local:Loc '裁剪并命名歌篇'}" Width="1120" Height="790" MinWidth="820" MinHeight="620"
-        WindowStartupLocation="CenterOwner" Background="#F4F6FA"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource PageBrush}"
         PreviewKeyDown="Window_PreviewKeyDown">
+    <Window.Resources>
+        <DataTemplate x:Key="DialogButtonLabel"><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" /></DataTemplate>
+    </Window.Resources>
     <ScrollViewer x:Name="ContentScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
     <Grid x:Name="ContentRoot" Margin="18" MinWidth="700" MinHeight="400">
         <Grid.RowDefinitions>
@@ -36,14 +39,14 @@
                     <Rectangle x:Name="MaskBottom" Fill="#99000000" IsHitTestVisible="False" />
                     <Border x:Name="CropBorder" BorderBrush="#FFFFFF" BorderThickness="3" CornerRadius="2"
                             Background="#01FFFFFF" IsHitTestVisible="False" />
-                    <Border x:Name="HandleTL" Width="20" Height="20" CornerRadius="4" Background="White" BorderBrush="#315EFB" BorderThickness="3" IsHitTestVisible="False" />
-                    <Border x:Name="HandleTR" Width="20" Height="20" CornerRadius="4" Background="White" BorderBrush="#315EFB" BorderThickness="3" IsHitTestVisible="False" />
-                    <Border x:Name="HandleBL" Width="20" Height="20" CornerRadius="4" Background="White" BorderBrush="#315EFB" BorderThickness="3" IsHitTestVisible="False" />
-                    <Border x:Name="HandleBR" Width="20" Height="20" CornerRadius="4" Background="White" BorderBrush="#315EFB" BorderThickness="3" IsHitTestVisible="False" />
-                    <Border x:Name="HandleT" Width="28" Height="14" CornerRadius="4" Background="White" BorderBrush="#315EFB" BorderThickness="3" IsHitTestVisible="False" />
-                    <Border x:Name="HandleB" Width="28" Height="14" CornerRadius="4" Background="White" BorderBrush="#315EFB" BorderThickness="3" IsHitTestVisible="False" />
-                    <Border x:Name="HandleL" Width="14" Height="28" CornerRadius="4" Background="White" BorderBrush="#315EFB" BorderThickness="3" IsHitTestVisible="False" />
-                    <Border x:Name="HandleR" Width="14" Height="28" CornerRadius="4" Background="White" BorderBrush="#315EFB" BorderThickness="3" IsHitTestVisible="False" />
+                    <Border x:Name="HandleTL" Width="20" Height="20" CornerRadius="4" Background="White" BorderBrush="{StaticResource AccentBrush}" BorderThickness="3" IsHitTestVisible="False" />
+                    <Border x:Name="HandleTR" Width="20" Height="20" CornerRadius="4" Background="White" BorderBrush="{StaticResource AccentBrush}" BorderThickness="3" IsHitTestVisible="False" />
+                    <Border x:Name="HandleBL" Width="20" Height="20" CornerRadius="4" Background="White" BorderBrush="{StaticResource AccentBrush}" BorderThickness="3" IsHitTestVisible="False" />
+                    <Border x:Name="HandleBR" Width="20" Height="20" CornerRadius="4" Background="White" BorderBrush="{StaticResource AccentBrush}" BorderThickness="3" IsHitTestVisible="False" />
+                    <Border x:Name="HandleT" Width="28" Height="14" CornerRadius="4" Background="White" BorderBrush="{StaticResource AccentBrush}" BorderThickness="3" IsHitTestVisible="False" />
+                    <Border x:Name="HandleB" Width="28" Height="14" CornerRadius="4" Background="White" BorderBrush="{StaticResource AccentBrush}" BorderThickness="3" IsHitTestVisible="False" />
+                    <Border x:Name="HandleL" Width="14" Height="28" CornerRadius="4" Background="White" BorderBrush="{StaticResource AccentBrush}" BorderThickness="3" IsHitTestVisible="False" />
+                    <Border x:Name="HandleR" Width="14" Height="28" CornerRadius="4" Background="White" BorderBrush="{StaticResource AccentBrush}" BorderThickness="3" IsHitTestVisible="False" />
                 </Canvas>
             </Grid>
         </Border>
@@ -52,20 +55,20 @@
             <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
             <StackPanel>
                 <TextBlock x:Name="SmartCropStatusText" Text="{local:Loc '正在识别歌谱主体……'}"
-                           Foreground="#315EFB" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                           Foreground="{StaticResource AccentBrush}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
                 <TextBlock Text="{local:Loc '智能框选后仍可拖动框内、四边或四角进行微调。'}"
-                           Foreground="#566176" FontSize="14" Margin="0,4,0,0" TextWrapping="Wrap" />
+                           Foreground="{StaticResource MutedTextBrush}" FontSize="14" Margin="0,4,0,0" TextWrapping="Wrap" />
                 <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
-                    <Button Content="{local:Loc '重新智能识别'}" HorizontalAlignment="Left" MinHeight="38"
+                    <Button ContentTemplate="{StaticResource DialogButtonLabel}" Content="{local:Loc '重新智能识别'}" HorizontalAlignment="Left" MinHeight="38"
                             Padding="16,5" Click="SmartCrop_Click" />
-                    <Button Content="{local:Loc '恢复整张图片'}" HorizontalAlignment="Left" MinHeight="38" Margin="8,0,0,0"
+                    <Button ContentTemplate="{StaticResource DialogButtonLabel}" Content="{local:Loc '恢复整张图片'}" HorizontalAlignment="Left" MinHeight="38" Margin="8,0,0,0"
                             Padding="16,5" Click="ResetCrop_Click" />
                 </StackPanel>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom">
-                <Button Content="{local:Loc '取消'}" MinWidth="100" MinHeight="42" Click="Cancel_Click" />
-                <Button Content="{local:Loc '确认导入'}" MinWidth="130" MinHeight="42" Margin="8,0,0,0"
-                        Background="#315EFB" Foreground="White" FontWeight="SemiBold" Click="Confirm_Click" />
+                <Button ContentTemplate="{StaticResource DialogButtonLabel}" Content="{local:Loc '取消'}" MinWidth="100" MinHeight="42" Click="Cancel_Click" />
+                <Button ContentTemplate="{StaticResource DialogButtonLabel}" Content="{local:Loc '确认导入'}" MinWidth="130" MinHeight="42" Margin="8,0,0,0"
+                        Style="{StaticResource PrimaryButton}" Click="Confirm_Click" />
             </StackPanel>
         </Grid>
     </Grid>

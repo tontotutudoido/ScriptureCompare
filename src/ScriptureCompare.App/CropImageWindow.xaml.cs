@@ -24,6 +24,7 @@ public partial class CropImageWindow : Window
     public CropImageWindow(ProjectionPage source)
     {
         InitializeComponent();
+        DialogTheme.Apply(this);
         UiText.ApplyDirection(this);
         ImageStage.FlowDirection = FlowDirection.LeftToRight;
         SourceInitialized += (_, _) =>

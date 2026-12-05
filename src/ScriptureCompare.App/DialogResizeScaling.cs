@@ -56,9 +56,15 @@ internal sealed class DialogResizeScaling
 
     private void Update()
     {
-        if (_updating || _referenceWidth <= 0 || _referenceHeight <= 0 ||
-            _viewport.ActualWidth <= 0 || _viewport.ActualHeight <= 0)
+        if (_updating || _viewport.ActualWidth <= 0 || _viewport.ActualHeight <= 0)
             return;
+        // A templated window can raise Loaded before its content presenter has
+        // allocated the viewport. Initialize on the first real layout as well.
+        if (_referenceWidth <= 0 || _referenceHeight <= 0)
+        {
+            _referenceWidth = _viewport.ActualWidth;
+            _referenceHeight = _viewport.ActualHeight;
+        }
         _updating = true;
         try
         {

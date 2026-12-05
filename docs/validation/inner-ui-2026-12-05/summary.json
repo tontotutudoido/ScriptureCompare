@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-05",
+  "base_version": "1.1.0",
+  "feature": "Inner menu/dialog UI consistency and two main-window fixes",
+  "status": "Local preview; existing release packages untouched",
+  "build_warnings": 0,
+  "build_errors": 0,
+  "core_tests": "163/163",
+  "app_tests": "106/106",
+  "new_ui_checks": 18,
+  "languages": [
+    "ar",
+    "zh",
+    "en",
+    "fr",
+    "ru",
+    "es",
+    "ja",
+    "ko"
+  ],
+  "actual_dialogs": [
+    "PassagePickerWindow",
+    "SingleScreenPassagePickerWindow",
+    "HymnLibraryWindow",
+    "CropImageWindow",
+    "BibleLibraryWindow",
+    "BibleImportReportWindow",
+    "BibleRenameWindow"
+  ],
+  "dialog_sizes": [
+    "900x680",
+    "400x300"
+  ],
+  "coverage": [
+    "Actual themed menu/submenu popups and UIA menu command, check state and disabled actions",
+    "Own real dialog windows retain content, RTL and reachable actions with expanded report details",
+    "Actual dialog caption close buttons via UIA",
+    "One accessible delete icon per page with bound page identity, duplicate footer removed",
+    "Real focus on empty quick-reference input hides the hint and retains caret index zero",
+    "Existing scripture palette and content preserved",
+    "Compiled EXE: three real startup cases, live language menu, maximize/restore/close, deletion and empty restart"
+  ],
+  "entry_tests": "entry-summary.json",
+  "regular_user_data_unchanged": true,
+  "preview_launcher": "preview-ui.cmd",
+  "preview_executable": "obj/ui-complete-build/bin/ScriptureCompare.exe",
+  "preview_profile": "local-data/inner-ui-preview-2026-12-05",
+  "original_release_hashes_unchanged": {
+    "ScriptureCompare-1.1.0-Setup.exe": "68d3b6fae5551d10385967c5892ddbc095351a4973012d96228fe1695ab50fb2",
+    "ScriptureCompare-1.1.0-Windows-x64.zip": "2debc3cd11d212df4bfda74dcee050ec531f7872401735fb15b891c496d41e0b"
+  },
+  "core_source_unchanged": true,
+  "data_schema_changed": false,
+  "native_system_dialogs_retained": [
+    "File open/save",
+    "Color selector",
+    "MessageBox confirmations"
+  ],
+  "not_verified": [
+    "Physical mouse/keyboard/touch interaction",
+    "Mixed-DPI and multiple-monitor movement",
+    "Dual-screen live use",
+    "Actual install/upgrade/uninstall",
+    "Clean Windows runtime installation",
+    "Native-speaker review of translations"
+  ],
+  "installer_executed": false,
+  "installed_program_overwritten": false,
+  "github_pushed": false,
+  "dependency_note": "No new dependencies. Existing pinned dependencies reused with per-command NuGetAudit=false due unavailable advisory network.",
+  "source_files_hashed": 160,
+  "screenshots_scope": "WPF rendering of owned real test windows/popups. No physical UI input or live projection.",
+  "final_button_emphasis": "button-emphasis/summary.json",
+  "final_button_checks_scope": "4 targeted existing checks passed after final visual-only button change. Original 106/106 remains the preceding complete UI run."
+}

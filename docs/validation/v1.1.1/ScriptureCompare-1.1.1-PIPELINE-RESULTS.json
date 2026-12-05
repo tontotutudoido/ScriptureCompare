@@ -1,0 +1,84 @@
+{
+  "product": "ScriptureCompare",
+  "version": "1.1.1",
+  "setup": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-Setup.exe",
+  "setup_bytes": 293685289,
+  "setup_sha256": "b87b9bf9032d6e243e742a8ceb4a13ab29b46b8441d6bd4401ea76bba45c3895",
+  "portable_zip": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-Windows-x64.zip",
+  "portable_zip_bytes": 331372398,
+  "portable_zip_sha256": "26fc9d5fcbe372e474cb025405a5b6b5c0b7319f8f87f487ff9d957de957b236",
+  "core_and_interface_tests_run_in_this_pipeline": false,
+  "static_package_verified": true,
+  "portable_zip_crc_and_hashes_verified": true,
+  "installer_executed": false,
+  "uninstaller_executed": false,
+  "actual_install_upgrade_uninstall_tested": false,
+  "stages": [
+    {
+      "step": "Verify SWORD native dependencies",
+      "exit_code": 0,
+      "log": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-build-logs\\01-verify-sword-native-dependencies.log",
+      "seconds": 0.315
+    },
+    {
+      "step": "Verify SWORD corresponding sources",
+      "exit_code": 0,
+      "log": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-build-logs\\02-verify-sword-corresponding-sources.log",
+      "seconds": 0.774
+    },
+    {
+      "step": "Build SWORD reader",
+      "exit_code": 0,
+      "log": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-build-logs\\03-build-sword-reader.log",
+      "seconds": 0.923
+    },
+    {
+      "step": "Prepare pinned NSIS compiler",
+      "exit_code": 0,
+      "log": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-build-logs\\04-prepare-pinned-nsis-compiler.log",
+      "seconds": 0.53
+    },
+    {
+      "step": "Check installer directory guard",
+      "exit_code": 0,
+      "log": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-build-logs\\05-check-installer-directory-guard.log",
+      "seconds": 0.331
+    },
+    {
+      "step": "Generate installer language labels",
+      "exit_code": 0,
+      "log": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-build-logs\\06-generate-installer-language-labels.log",
+      "seconds": 0.032
+    },
+    {
+      "step": "Publish multi-file Windows app",
+      "exit_code": 0,
+      "log": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-build-logs\\07-publish-multi-file-windows-app.log",
+      "seconds": 1.789
+    },
+    {
+      "step": "Prepare and verify release resources",
+      "exit_code": 0,
+      "log": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-build-logs\\08-prepare-and-verify-release-resources.log",
+      "seconds": 3.657
+    },
+    {
+      "step": "Compile installer",
+      "exit_code": 0,
+      "log": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-build-logs\\09-compile-installer.log",
+      "seconds": 195.866
+    },
+    {
+      "step": "Statically verify installer",
+      "exit_code": 0,
+      "log": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-build-logs\\10-statically-verify-installer.log",
+      "seconds": 13.0
+    },
+    {
+      "step": "Create and verify portable ZIP",
+      "exit_code": 0,
+      "log": "D:\\圣经投影\\release\\ScriptureCompare-1.1.1-build-logs\\11-create-and-verify-portable-zip.log",
+      "seconds": 17.424
+    }
+  ]
+}

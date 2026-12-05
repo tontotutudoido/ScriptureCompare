@@ -177,17 +177,19 @@ public sealed class BibleLibraryWorkflow
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 12, 0, 16)
         });
-        content.Children.Add(new ProgressBar { IsIndeterminate = true, Height = 6 });
+        content.Children.Add(new ProgressBar { IsIndeterminate = true, Height = 6,
+            Foreground = (System.Windows.Media.Brush)Application.Current.FindResource("AccentBrush") });
         var loading = new Window
         {
             Title = UiText.T("圣经投影 · 圣经译本"),
             Width = 460,
-            Height = 200,
+            Height = 250,
             ResizeMode = ResizeMode.NoResize,
             Content = content
         };
+        DialogTheme.Apply(loading);
         SetOwner(loading, owner);
-        loading.SourceInitialized += (_, _) => UiScaleService.FitToWorkArea(loading, 460, 200, 240, 150);
+        loading.SourceInitialized += (_, _) => UiScaleService.FitToWorkArea(loading, 460, 250, 240, 180);
         var finished = false;
         var cancelled = false;
         loading.Closing += (_, args) =>

@@ -644,7 +644,12 @@ public partial class MainWindow : Window
     }
 
     private void DeletePage_Click(object sender, RoutedEventArgs e)
-        => DeletePage(_currentPage);
+    {
+        // Each page owns its delete action, including pages that are not selected.
+        var page = sender is FrameworkElement { Tag: ProjectionPage target } ? target : _currentPage;
+        e.Handled = true;
+        DeletePage(page);
+    }
 
     private void DeletePage(ProjectionPage page)
     {

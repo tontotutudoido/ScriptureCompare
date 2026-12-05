@@ -1,4 +1,4 @@
-# Windows 1.1.0 安装包
+# Windows 1.1.1 安装包
 
 使用固定版本 NSIS 3.13 的标准 MUI2 界面构建，仅当前用户安装，无须管理员权限。安装器提供阿拉伯语、简体中文、英语、法语、俄语、西班牙语、日语和韩语。
 
@@ -7,6 +7,8 @@
 默认安装目录为 `%LOCALAPPDATA%\Programs\ScriptureCompare`，开始菜单与可选桌面快捷方式名为 **ScriptureCompare**。正式版采用固定 Stable 产品登记及目录归属标记，不接管旧 Preview 的安装登记。每个用户只登记一个正式版目录；更换位置须先卸载原登记。安装器只接受空目录或带有本产品标记的安装目录，结束后不会自动启动应用。
 
 重装时不覆盖现有同名示例 ZIP。卸载同时核对产品标记与登记目录，只按生成的程序文件清单删除；未知文件、经文 ZIP、设置、译本库、文档歌篇库和聚会文件均保留，目录只在空时移除。
+
+1.1.1 纳入已确认的内层菜单与七类弹窗统一、页签垃圾桶、快捷输入聚焦提示修复和添加经文按钮强调。原操作和资料格式保留，系统文件选择及确认提示继续使用 Windows 原生样式。更新前先正常退出旧程序，无需先卸载或删除个人资料；实际安装升级的验收范围以同版本记录为准。
 
 ## 一键本地构建
 
@@ -22,17 +24,17 @@ python installer/build_release.py
 python installer/build_release.py --sevenzip "C:/Program Files/7-Zip/7z.exe"
 ```
 
-执行顺序为：校验托管依赖资料 → 准备固定 SWORD 原生依赖及对应源码 → 构建独立 SWORD 读取器 → 运行 Core/App 测试 → 准备固定 NSIS → 多文件发布应用 → 自动复制示例译本、三份说明和托管依赖资料 → 构建安装包 → 静态解包并逐文件验证大小和 SHA256 → 生成完整便携 ZIP 并核验。任何步骤失败都会停止，日志保存在 `release/ScriptureCompare-1.1.0-build-logs`。
+执行顺序为：校验托管依赖资料 → 准备固定 SWORD 原生依赖及对应源码 → 构建独立 SWORD 读取器 → 运行 Core/App 测试 → 准备固定 NSIS → 多文件发布应用 → 自动复制示例译本、三份说明和托管依赖资料 → 构建安装包 → 静态解包并逐文件验证大小和 SHA256 → 生成完整便携 ZIP 并核验。任何步骤失败都会停止，日志保存在 `release/ScriptureCompare-1.1.1-build-logs`。
 
 只有已对完全相同源码运行完测试时，才使用 `--skip-tests` 复用测试结果；流水线会明确记录本次跳过，没有将其记作本次通过。
 
 `release/ScriptureCompare-Installer-Payload` 是构建输出，会在重新构建时重新生成，不要在其中放聚会或个人文件。脚本检查绝对路径、输出归属和链接，并拒绝清理含可疑用户资料的目录；初次接手旧 Preview payload 时还要求其完整文件集与已有生成清单一致。
 
-版本信息由 `release.json` 与 App.csproj 显式元数据核对，当前版本为 **1.1.0**。原生 DLL、对应依赖源码、托管 DLL 和分发资料都必须与各自固定清单一致，缺项或哈希变化会阻止打包。
+版本信息由 `release.json` 与 App.csproj 显式元数据核对，当前版本为 **1.1.1**。原生 DLL、对应依赖源码、托管 DLL 和分发资料都必须与各自固定清单一致，缺项或哈希变化会阻止打包。
 
 ## 产物与单步操作
 
-主要产物是 `release/ScriptureCompare-1.1.0-Setup.exe` 和 `release/ScriptureCompare-1.1.0-Windows-x64.zip`，`SHA256SUMS.txt` 记录二者校验值。同目录还保存安装文件清单、构建结果、流水线结果和静态验包结果；这些小型记录可以移入验证文档归档，`obj` 中的中间记录不需要随最终文件保留。
+主要产物是 `release/ScriptureCompare-1.1.1-Setup.exe` 和 `release/ScriptureCompare-1.1.1-Windows-x64.zip`，`SHA256SUMS.txt` 记录二者校验值。同目录还保存安装文件清单、构建结果、流水线结果和静态验包结果；这些小型记录可以移入验证文档归档，`obj` 中的中间记录不需要随最终文件保留。
 
 需要分步调试时，完成多文件 `dotnet publish` 后可以运行：
 

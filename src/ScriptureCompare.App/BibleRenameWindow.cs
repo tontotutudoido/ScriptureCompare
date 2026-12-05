@@ -25,8 +25,8 @@ public sealed class BibleRenameWindow : Window
         MinWidth = 320;
         MinHeight = 240;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        Background = new SolidColorBrush(Color.FromRgb(247, 248, 251));
-        var layout = new Grid { Margin = new Thickness(18) };
+        Background = ThemeBrush("PageBrush");
+        var layout = new Grid { Margin = new Thickness(20) };
         layout.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var body = new StackPanel();
@@ -42,7 +42,7 @@ public sealed class BibleRenameWindow : Window
             Text = UiText.T("原文件：") + entry.SourceFileName,
             FontSize = 14,
             TextWrapping = TextWrapping.Wrap,
-            Foreground = new SolidColorBrush(Color.FromRgb(81, 96, 122)),
+            Foreground = ThemeBrush("MutedTextBrush"),
             Margin = new Thickness(0, 10, 0, 10)
         });
         _name = new TextBox
@@ -62,7 +62,7 @@ public sealed class BibleRenameWindow : Window
         _validation = new TextBlock
         {
             FontSize = 13,
-            Foreground = Brushes.Firebrick,
+            Foreground = ThemeBrush("DangerBrush"),
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 7, 0, 0)
         };
@@ -71,7 +71,7 @@ public sealed class BibleRenameWindow : Window
         {
             Text = UiText.T("只修改列表中的显示名称，不改变原始文件、读取报告或已添加的经文。"),
             FontSize = 13,
-            Foreground = new SolidColorBrush(Color.FromRgb(81, 96, 122)),
+            Foreground = ThemeBrush("MutedTextBrush"),
             TextWrapping = TextWrapping.Wrap,
             Margin = new Thickness(0, 9, 0, 0)
         });
@@ -91,8 +91,8 @@ public sealed class BibleRenameWindow : Window
         actions.Children.Add(cancel);
         _save = ActionButton(UiText.T("保存名称"));
         _save.IsDefault = true;
-        _save.Background = new SolidColorBrush(Color.FromRgb(49, 94, 251));
-        _save.Foreground = Brushes.White;
+        _save.Background = ThemeBrush("AccentBrush");
+        _save.Foreground = ThemeBrush("SurfaceBrush");
         _save.BorderThickness = new Thickness(0);
         _save.Click += (_, _) =>
         {
@@ -104,6 +104,7 @@ public sealed class BibleRenameWindow : Window
         Grid.SetRow(actions, 1);
         layout.Children.Add(actions);
         Content = layout;
+        DialogTheme.Apply(this);
         _name.TextChanged += (_, _) => ValidateName();
         ValidateName();
         Loaded += (_, _) =>
@@ -129,6 +130,8 @@ public sealed class BibleRenameWindow : Window
         _save.IsEnabled = message.Length == 0;
         return _save.IsEnabled;
     }
+
+    private static Brush ThemeBrush(string key) => (Brush)Application.Current.FindResource(key);
 
     private static Button ActionButton(string label) => new()
     {

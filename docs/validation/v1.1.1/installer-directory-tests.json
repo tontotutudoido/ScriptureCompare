@@ -1,0 +1,210 @@
+{
+  "production_source": "installer/ScriptureCompare.nsi",
+  "production_source_sha256": "a00099419e590f524d00dd2f8e305922a36d4930d50c9854048804eabd95a197",
+  "production_source_unchanged": true,
+  "compiler_sha256": "4ec390d0f96f9728507fbc2f4e91311dd90bfc6c8ddfe2159357b3651ae151c0",
+  "fixtures_before": {
+    "files": {
+      "foreign/.scripturecompare-install": "98f15b64af0d122cd28febb8f174a0e44199267b19695fcd2abd50e8834857d3",
+      "nonempty/user-file.txt": "fcd4b9afcd051d011b0bd5d2944544482870d9b8111187a6cd5a2e673949d1d4",
+      "owned/.scripturecompare-install": "1dd45b844ad77caf04158d6dc3cb3e60a9686dbf24d36e46da329f615906dd96",
+      "registered/.scripturecompare-install": "1dd45b844ad77caf04158d6dc3cb3e60a9686dbf24d36e46da329f615906dd96"
+    },
+    "directories": [
+      "empty",
+      "foreign",
+      "nonempty",
+      "owned",
+      "registered"
+    ]
+  },
+  "fixtures_after": {
+    "files": {
+      "foreign/.scripturecompare-install": "98f15b64af0d122cd28febb8f174a0e44199267b19695fcd2abd50e8834857d3",
+      "nonempty/user-file.txt": "fcd4b9afcd051d011b0bd5d2944544482870d9b8111187a6cd5a2e673949d1d4",
+      "owned/.scripturecompare-install": "1dd45b844ad77caf04158d6dc3cb3e60a9686dbf24d36e46da329f615906dd96",
+      "registered/.scripturecompare-install": "1dd45b844ad77caf04158d6dc3cb3e60a9686dbf24d36e46da329f615906dd96"
+    },
+    "directories": [
+      "empty",
+      "foreign",
+      "nonempty",
+      "owned",
+      "registered"
+    ]
+  },
+  "fixture_files_and_directories_unchanged": true,
+  "fixed_cases_passed": 14,
+  "fixed_cases_total": 14,
+  "old_missing_directory_bug_reproduced": null,
+  "real_setup_executed": false,
+  "uninstaller_executed": false,
+  "registry_written": false,
+  "installation_target_written": false,
+  "modes": [
+    {
+      "mode": "fixed",
+      "functions_sha256": "fc324bf907f1d1e7b102e6429d83918178b012d5fad71fa75fdfe69b5f35a42e",
+      "executable_sha256": "af224f5a5d8e1cb548000615c6de2ed85b98b3e0da8726175ef77cfd3bb55abb",
+      "script": "obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixed.nsi",
+      "ledger": "obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixed.utf16.tsv",
+      "results": [
+        {
+          "id": "missing_leaf",
+          "candidate": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\new-app",
+          "registered_input": "",
+          "expected_accept": true,
+          "outcome": "accepted",
+          "normalized": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\new-app",
+          "registered_directory": "",
+          "accepted_path_preserved": true,
+          "passed": true
+        },
+        {
+          "id": "missing_parents",
+          "candidate": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\missing-a\\missing-b\\app",
+          "registered_input": "",
+          "expected_accept": true,
+          "outcome": "accepted",
+          "normalized": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\missing-a\\missing-b\\app",
+          "registered_directory": "",
+          "accepted_path_preserved": true,
+          "passed": true
+        },
+        {
+          "id": "missing_chinese",
+          "candidate": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\未创建父目录\\圣经投影",
+          "registered_input": "",
+          "expected_accept": true,
+          "outcome": "accepted",
+          "normalized": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\未创建父目录\\圣经投影",
+          "registered_directory": "",
+          "accepted_path_preserved": true,
+          "passed": true
+        },
+        {
+          "id": "existing_empty",
+          "candidate": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\empty",
+          "registered_input": "",
+          "expected_accept": true,
+          "outcome": "accepted",
+          "normalized": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\empty",
+          "registered_directory": "",
+          "accepted_path_preserved": true,
+          "passed": true
+        },
+        {
+          "id": "empty_trailing_separator",
+          "candidate": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\empty\\",
+          "registered_input": "",
+          "expected_accept": true,
+          "outcome": "accepted",
+          "normalized": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\empty",
+          "registered_directory": "",
+          "accepted_path_preserved": true,
+          "passed": true
+        },
+        {
+          "id": "existing_nonempty",
+          "candidate": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\nonempty",
+          "registered_input": "",
+          "expected_accept": false,
+          "outcome": "rejected:ChooseInstallFolder",
+          "normalized": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\nonempty",
+          "registered_directory": "",
+          "accepted_path_preserved": true,
+          "passed": true
+        },
+        {
+          "id": "valid_ownership_marker",
+          "candidate": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\owned",
+          "registered_input": "",
+          "expected_accept": true,
+          "outcome": "accepted",
+          "normalized": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\owned",
+          "registered_directory": "",
+          "accepted_path_preserved": true,
+          "passed": true
+        },
+        {
+          "id": "foreign_ownership_marker",
+          "candidate": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\foreign",
+          "registered_input": "",
+          "expected_accept": false,
+          "outcome": "rejected:ChooseInstallFolder",
+          "normalized": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\foreign",
+          "registered_directory": "",
+          "accepted_path_preserved": true,
+          "passed": true
+        },
+        {
+          "id": "drive_root",
+          "candidate": "D:\\",
+          "registered_input": "",
+          "expected_accept": false,
+          "outcome": "rejected:ChooseInstallFolder",
+          "normalized": "D:",
+          "registered_directory": "",
+          "accepted_path_preserved": true,
+          "passed": true
+        },
+        {
+          "id": "registered_update",
+          "candidate": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\registered",
+          "registered_input": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\registered",
+          "expected_accept": true,
+          "outcome": "accepted",
+          "normalized": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\registered",
+          "registered_directory": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\registered",
+          "accepted_path_preserved": true,
+          "passed": true
+        },
+        {
+          "id": "registered_update_trailing_separator",
+          "candidate": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\registered\\",
+          "registered_input": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\registered",
+          "expected_accept": true,
+          "outcome": "accepted",
+          "normalized": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\registered",
+          "registered_directory": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\registered",
+          "accepted_path_preserved": true,
+          "passed": true
+        },
+        {
+          "id": "registered_elsewhere",
+          "candidate": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\new-app",
+          "registered_input": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\registered",
+          "expected_accept": false,
+          "outcome": "rejected:RegisteredElsewhere",
+          "normalized": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\new-app",
+          "registered_directory": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\registered",
+          "accepted_path_preserved": true,
+          "passed": true
+        },
+        {
+          "id": "stale_registration_missing_directory",
+          "candidate": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\new-app",
+          "registered_input": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\removed-install",
+          "expected_accept": true,
+          "outcome": "accepted",
+          "normalized": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\new-app",
+          "registered_directory": "",
+          "accepted_path_preserved": true,
+          "passed": true
+        },
+        {
+          "id": "stale_registration_foreign_marker",
+          "candidate": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\new-app",
+          "registered_input": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\foreign",
+          "expected_accept": true,
+          "outcome": "accepted",
+          "normalized": "D:\\圣经投影\\obj\\installer-directory-tests\\aa7ea9eaacc749e59da6506ca1687997\\fixtures\\new-app",
+          "registered_directory": "",
+          "accepted_path_preserved": true,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "all_checks_passed": true
+}

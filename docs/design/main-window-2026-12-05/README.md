@@ -2,7 +2,7 @@
 
 依据[指定设计消息](https://chatgpt.com/c/6b12de5e-c4dc-83e9-9626-ace92181cc0f?messageId=784ec23c-27b7-5c46-a552-1f9b3262cfe2)及聊天中的蓝色三栏设计图实施。原图保存为 `reference-blue.png`；本次用户指定的主色 `#007AFF` 优先于设计聊天里的旧色值。
 
-本设计及后续七处微调已纳入 1.1.0 的本地正式包准备，待维护者手动发布。下方保留设计阶段的实现及验证记录；辅助预览入口仍使用独立资料，与正式发布包分开。
+本设计及后续七处微调已纳入维护者手动上传的 1.1.0 程序包。下方保留设计阶段的实现及验证记录；辅助预览入口仍使用独立资料，与正式发布包分开。
 
 ## 已实现
 
@@ -33,12 +33,12 @@
 
 ## 本机预览
 
-双击项目根目录的 `preview-ui.cmd`。程序从 `obj/ui-design-build/bin` 运行，使用 `local-data/ui-design-preview-latest` 隔离设置、译本库和歌篇库，不使用现用版资料。此入口保留为本机辅助预览，清理或重新构建后需重新生成；正式使用应取完整安装包或便携包，不能只拷贝此处EXE给其他电脑。
+双击项目根目录的 `preview-ui.cmd`。程序从 `obj/ui-111-release-tests/bin` 运行，使用 `local-data/inner-ui-preview-2026-12-05` 隔离设置、译本库和歌篇库，不使用现用版资料。此入口保留为本机辅助预览，清理或重新构建后需重新生成；正式使用应取完整安装包或便携包，不能只拷贝此处EXE给其他电脑。
 
 清理生成物后，重新生成：
 
 ```text
-dotnet build ScriptureCompare.sln -c Release -p:NuGetAudit=false --ignore-failed-sources -p:OutputPath=D:\圣经投影\obj\ui-design-build\bin\
+dotnet build ScriptureCompare.sln -c Release -p:NuGetAudit=false --ignore-failed-sources -p:OutputPath=D:\圣经投影\obj\ui-111-release-tests\bin\
 ```
 
 这里的 `NuGetAudit=false` 仅用于本次网络无法读取NuGet漏洞索引时复用本机已有依赖，不是修改仓库的依赖安全配置。此次没有引入新依赖。
@@ -50,3 +50,9 @@ dotnet build ScriptureCompare.sln -c Release -p:NuGetAudit=false --ignore-failed
 详细结果和截图见 `docs/validation/ui-design-2026-12-05`。离屏布局截图用于对照排版，不证明系统外边框和实际鼠标操作已通过。
 
 本次实际窗口检查中遇到工具提示用户正在操作／窗口边界变化，未继续争用鼠标。实际边框拖动、最大化后的任务栏边界、多屏及不同DPI切换仍需人工检查；不会把纯计算和离屏布局检查当成这些项目通过。
+
+当前独立预览已包含后续[内层菜单与弹窗更新](../inner-menu-2026-12-05/README.md)，该部分尚未打入现有发布包。
+
+## 1.1.1 定稿包
+
+本设计及内层菜单、页签垃圾桶、输入提示和添加经文按钮的最终样式已纳入1.1.1本地安装包与便携包，待维护者手动发布。上述预览阶段的未打包说明是历史状态；最终包重新通过核心163/163、界面106/106、目录14/14及两种包真实入口验证，详见 `docs/validation/v1.1.1`。没有执行安装或替换现用版。
