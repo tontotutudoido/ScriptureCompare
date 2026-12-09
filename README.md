@@ -46,7 +46,7 @@ python installer/build_release.py
 
 该入口运行正式测试、发布多文件程序、生成安装包并静态验包，不会安装或卸载软件。单独测试可运行 `test-windows.ps1`；真实程序入口验收见 [Entry.Tests](tests/ScriptureCompare.Entry.Tests/README.md)。
 
-发布操作由维护者手动进行，步骤见[GitHub 发布](docs/GitHub发布.md)。测试范围与仍需人工验收的内容见[项目现状](docs/项目现状.md)，不能仅以“构建成功”代表现场或双屏已通过。
+发布操作由维护者手动进行，步骤见[GitHub 发布](docs/GitHub发布.md)。测试范围与仍需人工验收的内容见[项目现状](docs/项目现状.md)。
 
 用户设置、译本库保存在 `%LOCALAPPDATA%\ScriptureCompare`，歌篇库在“文档\圣经投影\歌篇库”；它们与项目生成物分开保存。聚会文件需自行导出。
 
