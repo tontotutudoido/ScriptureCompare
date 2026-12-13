@@ -9,7 +9,7 @@
     <Window.Resources>
         <DataTemplate x:Key="DialogButtonLabel"><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" /></DataTemplate>
     </Window.Resources>
-    <ScrollViewer x:Name="ContentScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+    <ScrollViewer x:Name="ContentScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
     <Grid x:Name="ContentRoot" Margin="22" MinWidth="800" MinHeight="440">
         <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
         <Grid>
@@ -50,8 +50,11 @@
                 <Grid>
                     <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
                     <TextBlock x:Name="SelectedTitleText" Text="{local:Loc '请选择一首歌篇'}" FontSize="25" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" />
-                    <Border Grid.Row="1" Background="#EDF2F7" CornerRadius="6" Margin="0,14" ClipToBounds="True">
-                        <Image x:Name="PreviewImage" Stretch="Uniform" Margin="14" />
+                    <Border Grid.Row="1" Background="#EDF2F7" CornerRadius="6" Margin="0,14" Padding="14" ClipToBounds="True">
+                        <!-- Canvas contributes no native image size to the dialog's minimum layout. -->
+                        <Canvas x:Name="PreviewViewport" ClipToBounds="True" SizeChanged="PreviewViewport_SizeChanged">
+                            <Image x:Name="PreviewImage" Stretch="Fill" />
+                        </Canvas>
                     </Border>
                     <TextBlock Grid.Row="2" Text="{local:Loc '双击左侧名称可直接加入当前页后面'}" Foreground="{StaticResource AccentBrush}" TextAlignment="Center" TextWrapping="Wrap" />
                 </Grid>

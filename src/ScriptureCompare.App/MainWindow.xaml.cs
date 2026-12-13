@@ -70,6 +70,7 @@ public partial class MainWindow : Window
         _currentPlan = new ComparisonPlan { Name = UiText.T("当前聚会") };
         _currentPlan.Pages.Add(new ProjectionPage());
         _currentPage = _currentPlan.Pages[0];
+        InitializeImageNavigation();
         _settings.LastPlanId = _currentPlan.Id;
         SermonNameTextBox.Text = _currentPlan.Name;
 
@@ -804,6 +805,8 @@ public partial class MainWindow : Window
         if (page.ContentType != PageContentType.HymnImage) return;
         var zoom = resetZoom ? 1d : page.ImageZoom;
         if (page.ImageViewMode == mode && Math.Abs(page.ImageZoom - zoom) < 0.001) return;
+        _previewPan?.Cancel();
+        _editImageHorizontalPositions.Remove(page.Id);
 
         page.ImageViewMode = mode;
         page.ImageZoom = zoom;
@@ -878,7 +881,7 @@ public partial class MainWindow : Window
         _editScrollPositions[_currentPage.Id] = Math.Clamp(
             current - steps * step,
             0,
-            ScriptureLayoutEngine.MaximumScrollOffset(page));
+            ScriptureLayoutEngine.MaximumScrollOffset(page, page.IsImage ? SmoothImagePresenter.TargetSize(page).Height : null));
         RefreshPassages();
 
         e.Handled = true;
@@ -886,6 +889,7 @@ public partial class MainWindow : Window
 
     private void PreviewBorder_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
+        if (_previewPan?.IsSpaceHeld == true || Keyboard.IsKeyDown(Key.Space)) return;
         if (e.ChangedButton != MouseButton.Left || e.ClickCount != 2 || _currentPage.ContentType != PageContentType.HymnImage) return;
         ToggleImageViewMode(_currentPage.Id);
         e.Handled = true;
@@ -1003,7 +1007,7 @@ public partial class MainWindow : Window
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (Keyboard.FocusedElement is TextBox)
+        if (NavigationInput.IsEditing(e.OriginalSource))
         {
             return;
         }
@@ -1414,7 +1418,7 @@ public partial class MainWindow : Window
             var mode = EffectiveMode(_currentPage);
             var position = mode == PageDisplayMode.Scroll
                 ? Math.Clamp(_editScrollPositions.GetValueOrDefault(_currentPage.Id), 0,
-                    ScriptureLayoutEngine.MaximumScrollOffset(imagePage))
+                    ScriptureLayoutEngine.MaximumScrollOffset(imagePage, SmoothImagePresenter.TargetSize(imagePage).Height))
                 : 0;
             _editScrollPositions[_currentPage.Id] = position;
             RenderPreviewPage(imagePage, mode, 0, 1, position, _settings.TextColor, _settings.BackgroundColor);
@@ -1511,7 +1515,7 @@ public partial class MainWindow : Window
     {
         if (_currentPage.ContentType == PageContentType.HymnImage)
         {
-            ApplyImageZoom(_currentPage, Math.Clamp(_currentPage.ImageZoom + delta / 80d, 0.5, 2d));
+            ApplyImageZoom(_currentPage, Math.Clamp(_currentPage.ImageZoom + delta / 80d, ProjectionPage.MinImageZoom, ProjectionPage.MaxImageZoom));
             return;
         }
         var current = CurrentContextFontAdjustment();
@@ -1583,7 +1587,7 @@ public partial class MainWindow : Window
         _currentPage = page;
         if (page.ContentType == PageContentType.HymnImage)
         {
-            ApplyImageZoom(page, Math.Clamp(page.ImageZoom + Math.Sign(direction) * 0.05, 0.5, 2d));
+            ApplyImageZoom(page, Math.Clamp(page.ImageZoom + Math.Sign(direction) * 0.05, ProjectionPage.MinImageZoom, ProjectionPage.MaxImageZoom));
         }
         else
         {
@@ -1593,10 +1597,9 @@ public partial class MainWindow : Window
 
     private void ApplyImageZoom(ProjectionPage page, double zoom)
     {
-        zoom = Math.Round(Math.Clamp(zoom, 0.5, 2d), 2);
+        zoom = Math.Round(Math.Clamp(zoom, ProjectionPage.MinImageZoom, ProjectionPage.MaxImageZoom), 2);
         if (Math.Abs(page.ImageZoom - zoom) < 0.001) return;
         page.ImageZoom = zoom;
-        SavePlanWithoutChangingProjectionState();
         if (page.Id == _livePageId && _projectionWindow is { } projection)
         {
             projection.ApplyImageZoom(page.Id, zoom);
@@ -1615,6 +1618,11 @@ public partial class MainWindow : Window
                 StatusText.Text = UiText.T("本页图片缩放已保存");
             }
         }
+        // Start the image transition before persistence and refresh only the
+        // page labels. Rebuilding every image/verse on each repeat delays keys.
+        _settings.LastPlanId = _currentPlan.Id;
+        SavePageMetadata();
+        RefreshImagePageLabel(page.Id);
         UpdatePreviewControls();
         UpdateProjectionStatus();
     }
@@ -1644,23 +1652,29 @@ public partial class MainWindow : Window
         string textColor,
         string backgroundColor)
     {
+        var samePresentation = PreparePreviewNavigation(page, mode);
         PreviewSurface.Width = page.LogicalSize.Width;
         PreviewSurface.Height = page.LogicalSize.Height;
         PreviewBorder.Background = ColorBrush(backgroundColor);
         PreviewContent.Content = null;
-        PreviewScrollContent.Content = null;
+        if (!page.IsImage) { _previewImagePresenter.StopAnimation(); PreviewScrollContent.Content = null; }
         if (mode == PageDisplayMode.Scroll)
         {
-            var contentHeight = ScriptureLayoutEngine.MeasureVisualHeight(page);
+            var contentHeight = page.IsImage ? SmoothImagePresenter.TargetSize(page).Height : ScriptureLayoutEngine.MeasureVisualHeight(page);
             PreviewContent.Visibility = Visibility.Collapsed;
             PreviewScrollViewport.Visibility = Visibility.Visible;
             PreviewScrollContent.Height = double.NaN;
-            PreviewScrollContent.Content = ScriptureLayoutEngine.CreateScrollVisual(
-                page,
-                ColorBrush(textColor),
-                interactive: false);
+            if (page.IsImage)
+            {
+                _previewImagePresenter.Show(page, animate: samePresentation);
+                if (!ReferenceEquals(PreviewScrollContent.Content, _previewImagePresenter))
+                    PreviewScrollContent.Content = _previewImagePresenter;
+            }
+            else
+                PreviewScrollContent.Content = ScriptureLayoutEngine.CreateScrollVisual(page, ColorBrush(textColor), interactive: false);
             PreviewScrollViewport.UpdateLayout();
             PreviewScrollViewport.ScrollToVerticalOffset(scrollPosition);
+            if (page.IsImage) RestorePreviewHorizontalPosition();
             var maximum = ScriptureLayoutEngine.MaximumScrollOffset(page, contentHeight);
             var percent = maximum <= 0 ? 100 : (int)Math.Round(scrollPosition / maximum * 100);
             _previewScrollPercentage = percent;
@@ -1688,6 +1702,7 @@ public partial class MainWindow : Window
         string backgroundColor,
         double fontAdjustment)
     {
+        var livePageChanged = _livePageId != pageId;
         _livePageId = pageId;
         _livePreviewState = new LivePreviewState(
             pageId,
@@ -1707,7 +1722,8 @@ public partial class MainWindow : Window
             RenderPreviewPage(layout, mode, smallPageIndex, smallPageCount, scrollPosition, textColor, backgroundColor);
         }
 
-        RefreshPages(selectionOnly: true);
+        if (layout.IsImage && !livePageChanged) RefreshImagePageLabel(pageId);
+        else RefreshPages(selectionOnly: true);
         UpdatePreviewControls();
         UpdateNavigationLabels();
         UpdateProjectionStatus();
@@ -1724,6 +1740,7 @@ public partial class MainWindow : Window
 
     public void OnBlackoutChanged(bool isBlackout)
     {
+        _previewPan?.Cancel();
         _isBlackout = isBlackout;
         UpdateProjectionStatus();
     }

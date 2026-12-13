@@ -1,0 +1,79 @@
+{
+  "version": "1.2.0",
+  "channel": "stable",
+  "build_date": "2026-12-06",
+  "release_preparation_date": "2026-12-13",
+  "tests_rerun_on_release_preparation_date": false,
+  "source_checkpoint_files": 271,
+  "source_checkpoint_unchanged": true,
+  "build_warnings": 0,
+  "build_errors": 0,
+  "core_checks": {
+    "passed": 169,
+    "total": 169
+  },
+  "app_checks": {
+    "passed": 158,
+    "total": 158
+  },
+  "published_declaration_checks": {
+    "passed": 6,
+    "total": 6
+  },
+  "stable_profile_check_passed": true,
+  "layout_checks": {
+    "passed": 9,
+    "total": 9
+  },
+  "shortcut_identities_compiled": 3,
+  "setup": {
+    "file": "ScriptureCompare-1.2.0-Setup.exe",
+    "bytes": 293711936,
+    "sha256": "35a23e1f01ecc13b1707c16eabab0ef68ff9255ae874fc6705b19887a33c0a11",
+    "payload_files_verified": 654,
+    "all_file_hashes_match": true
+  },
+  "portable": {
+    "file": "ScriptureCompare-1.2.0-Windows-x64.zip",
+    "bytes": 331399451,
+    "sha256": "1826e2e25e27d957a05b50204a6eb15b531b6fce9a2b1c91825d71ab65cc2c82",
+    "members_verified": 655,
+    "all_crc_and_file_hashes_match": true
+  },
+  "actual_entry_checks": {
+    "setup-entry": {
+      "passed": true,
+      "record": "setup-entry.json"
+    },
+    "portable-entry": {
+      "passed": true,
+      "record": "portable-entry.json"
+    },
+    "setup-bundled-first-use": {
+      "passed": true,
+      "record": "setup-bundled-first-use.json"
+    },
+    "portable-bundled-first-use": {
+      "passed": true,
+      "record": "portable-bundled-first-use.json"
+    }
+  },
+  "preservation_record": "preservation.json",
+  "preservation_scope": "Snapshot during packaging on 2026-12-06, before the user installation.",
+  "user_feedback": {
+    "date": "2026-12-13",
+    "reported_installed": true,
+    "reported_experience": "已经安装了，感觉很好",
+    "installation_path_and_hash_independently_checked": false
+  },
+  "installer_executed_by_agent": false,
+  "uninstaller_executed_by_agent": false,
+  "github_written_by_agent": false,
+  "not_verified": [
+    "Independent fresh-install default/unselected desktop shortcut paths",
+    "Actual uninstall and shortcut cleanup",
+    "Clean Windows without developer tools",
+    "Mixed DPI and multiple-display movement",
+    "Physical input timing and dual-screen church use"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "production_source": "installer/ScriptureCompare.nsi",
+  "production_source_sha256": "48e46771269ad4e0029bb4f89238c05c4f23181f5ac5bd820af315eebf6715a7",
+  "production_source_unchanged_during_check": true,
+  "desktop_control_flow": {
+    "default_selected": true,
+    "user_may_uncheck": true,
+    "cleanup_requires_recorded_ownership": true,
+    "paths": [
+      {
+        "case": "fresh_default",
+        "selected": true,
+        "shortcut_instruction_reached": true,
+        "ownership_flag_instruction_reached": true,
+        "uninstall_shortcut_delete_reached": true,
+        "passed": true
+      },
+      {
+        "case": "user_unchecked",
+        "selected": false,
+        "shortcut_instruction_reached": false,
+        "ownership_flag_instruction_reached": false,
+        "uninstall_shortcut_delete_reached": false,
+        "passed": true
+      }
+    ]
+  },
+  "old_optional_default_detected": true,
+  "channels": [
+    {
+      "channel": "stable",
+      "compiled": true,
+      "preprocessed_identity_checked": true,
+      "default_install_directory": "$LOCALAPPDATA\\Programs\\ScriptureCompare",
+      "product_key": "Software\\ScriptureCompare\\Stable",
+      "shortcut_name": "ScriptureCompare",
+      "profile_arguments_checked": false,
+      "compile_only_package": "obj\\installer-desktop-tests\\a3d721d458304e5abf5bad706a1d26e9\\stable-compile-only-never-run.exe",
+      "sha256": "9bbc5996a17c622c1464ee0268b59dfab1f84a5e56020378b5d719448c7179c4",
+      "executable_run": false
+    },
+    {
+      "channel": "acceptance",
+      "compiled": true,
+      "preprocessed_identity_checked": true,
+      "default_install_directory": "$LOCALAPPDATA\\Programs\\ScriptureCompare-Acceptance",
+      "product_key": "Software\\ScriptureCompare\\Acceptance",
+      "shortcut_name": "ScriptureCompare Acceptance",
+      "profile_arguments_checked": true,
+      "compile_only_package": "obj\\installer-desktop-tests\\a3d721d458304e5abf5bad706a1d26e9\\acceptance-compile-only-never-run.exe",
+      "sha256": "e02582be9854483be5df17421c06ee5868a3d9baf50ff4b03d3bcfc7d52875df",
+      "executable_run": false
+    }
+  ],
+  "compiler_sha256": "4ec390d0f96f9728507fbc2f4e91311dd90bfc6c8ddfe2159357b3651ae151c0",
+  "installer_executed": false,
+  "uninstaller_executed": false,
+  "shortcut_or_registry_writes_executed": false,
+  "real_installer_checkbox_clicks_tested": false,
+  "all_static_and_compilation_checks_passed": true
+}

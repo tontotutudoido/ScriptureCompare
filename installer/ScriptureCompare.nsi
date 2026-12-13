@@ -30,13 +30,54 @@ ShowUninstDetails show
 !define PRODUCT_NAME "ScriptureCompare"
 !define PRODUCT_ID "ScriptureCompare.1F5B7F36-7C54-4E87-9EA4-2856FD428A62"
 !define PRODUCT_KEY "Software\ScriptureCompare\Stable"
-!define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PRODUCT_ID}"
 !define MARKER_FILE ".scripturecompare-install"
 !define START_MENU_FOLDER "ScriptureCompare"
+!define SHORTCUT_NAME "ScriptureCompare"
+!define DEFAULT_INSTALL_DIRECTORY "$LOCALAPPDATA\Programs\ScriptureCompare"
+!define APP_ARGUMENTS ""
+!ifdef ACCEPTANCE_BUILD
+  ; Explicitly opt in when compiling an isolated acceptance package. Stable
+  ; registration, program files, shortcuts and application data stay separate.
+  !undef PRODUCT_NAME
+  !undef PRODUCT_ID
+  !undef PRODUCT_KEY
+  !undef MARKER_FILE
+  !undef START_MENU_FOLDER
+  !undef SHORTCUT_NAME
+  !undef DEFAULT_INSTALL_DIRECTORY
+  !undef APP_ARGUMENTS
+  !define PRODUCT_NAME "ScriptureCompare Acceptance"
+  !define PRODUCT_ID "ScriptureCompare.Acceptance.7826AE1C-E433-4ED1-AE1E-C2DA799A144B"
+  !define PRODUCT_KEY "Software\ScriptureCompare\Acceptance"
+  !define MARKER_FILE ".scripturecompare-acceptance-install"
+  !define START_MENU_FOLDER "ScriptureCompare Acceptance"
+  !define SHORTCUT_NAME "ScriptureCompare Acceptance"
+  !define DEFAULT_INSTALL_DIRECTORY "$LOCALAPPDATA\Programs\ScriptureCompare-Acceptance"
+  !define APP_ARGUMENTS '--profile-directory "$LOCALAPPDATA\ScriptureCompare-Acceptance"'
+  !ifdef STRUCTURED_ACCEPTANCE_BUILD
+    !undef PRODUCT_NAME
+    !undef PRODUCT_ID
+    !undef PRODUCT_KEY
+    !undef MARKER_FILE
+    !undef START_MENU_FOLDER
+    !undef SHORTCUT_NAME
+    !undef DEFAULT_INSTALL_DIRECTORY
+    !undef APP_ARGUMENTS
+    !define PRODUCT_NAME "圣经投影（测试版）"
+    !define PRODUCT_ID "ScriptureCompare.Acceptance.Layout.9F5CC7C0-DC36-47A0-80E1-A58A609C04DF"
+    !define PRODUCT_KEY "Software\ScriptureCompare\Acceptance-Layout"
+    !define MARKER_FILE ".scripturecompare-layout-acceptance-install"
+    !define START_MENU_FOLDER "圣经投影（测试版）"
+    !define SHORTCUT_NAME "圣经投影（测试版）"
+    !define DEFAULT_INSTALL_DIRECTORY "$LOCALAPPDATA\Programs\ScriptureCompare-Acceptance-Layout"
+    !define APP_ARGUMENTS '--profile-directory "$LOCALAPPDATA\ScriptureCompare-Acceptance-Layout"'
+  !endif
+!endif
+!define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PRODUCT_ID}"
 
 Name "${PRODUCT_NAME} ${PRODUCT_VERSION}"
 OutFile "${OUTPUT_SETUP}"
-InstallDir "$LOCALAPPDATA\Programs\ScriptureCompare"
+InstallDir "${DEFAULT_INSTALL_DIRECTORY}"
 InstallDirRegKey HKCU "${PRODUCT_KEY}" "InstallDirectory"
 VIProductVersion "${PRODUCT_FILE_VERSION}"
 VIAddVersionKey /LANG=1033 "ProductName" "${PRODUCT_NAME}"
@@ -54,6 +95,9 @@ Var InstallPathLength
 Var InstalledComponent
 Var RegisteredDirectory
 Var RegisteredCandidate
+!ifdef ACCEPTANCE_BUILD
+  Var StableDirectory
+!endif
 
 !define MUI_ABORTWARNING
 !define MUI_LANGDLL_ALLLANGUAGES
@@ -115,6 +159,27 @@ Function ReadRegisteredDirectory
 registered_directory_done:
 FunctionEnd
 
+!ifdef ACCEPTANCE_BUILD
+Function ValidateAcceptanceDirectory
+  ; Even if a Stable directory is missing or empty, an acceptance setup must
+  ; not register over its configured destination. Reading this key never writes it.
+  ReadRegStr $StableDirectory HKCU "Software\ScriptureCompare\Stable" "InstallDirectory"
+  StrCmp $StableDirectory "" acceptance_check_stable_marker
+  GetFullPathName $StableDirectory "$StableDirectory\"
+  StrCpy $InstallPathLength $StableDirectory 1 -1
+  StrCmp $InstallPathLength "\" 0 acceptance_stable_path_normalized
+  StrCpy $StableDirectory $StableDirectory -1
+acceptance_stable_path_normalized:
+  StrCmp $INSTDIR $StableDirectory acceptance_reject_stable
+acceptance_check_stable_marker:
+  IfFileExists "$INSTDIR\.scripturecompare-install" acceptance_reject_stable acceptance_directory_done
+acceptance_reject_stable:
+  MessageBox MB_OK|MB_ICONSTOP "$(ChooseInstallFolder)"
+  Abort
+acceptance_directory_done:
+FunctionEnd
+!endif
+
 ; A stable installation can update its own marked directory only. It may not
 ; overwrite an existing application, arbitrary nonempty folder or a drive root.
 Function ValidateInstallDirectory
@@ -125,6 +190,9 @@ Function ValidateInstallDirectory
   StrCmp $InstallPathLength "\" 0 install_path_normalized
   StrCpy $INSTDIR $INSTDIR -1
 install_path_normalized:
+!ifdef ACCEPTANCE_BUILD
+  Call ValidateAcceptanceDirectory
+!endif
   Call ReadRegisteredDirectory
   StrCmp $RegisteredDirectory "" check_chosen_directory
   StrCmp $RegisteredDirectory $INSTDIR check_chosen_directory
@@ -210,8 +278,10 @@ Section "$(GuidesSection)" SEC_GUIDES
   !insertmacro INSTALL_GUIDES_FILES
 SectionEnd
 
-Section /o "$(DesktopSection)" SEC_DESKTOP
-  CreateShortCut "$DESKTOP\ScriptureCompare.lnk" "$INSTDIR\ScriptureCompare.exe"
+; Selected by default; deliberately not read-only so users can uncheck it.
+Section "$(DesktopSection)" SEC_DESKTOP
+  SetOutPath "$INSTDIR\app"
+  CreateShortCut "$DESKTOP\${SHORTCUT_NAME}.lnk" "$INSTDIR\app\ScriptureCompare.exe" '${APP_ARGUMENTS}'
   WriteRegDWORD HKCU "${PRODUCT_KEY}" "InstalledDesktop" 1
 SectionEnd
 
@@ -219,13 +289,15 @@ Section -Registration
   SetOutPath "$INSTDIR"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateDirectory "$SMPROGRAMS\${START_MENU_FOLDER}"
-  CreateShortCut "$SMPROGRAMS\${START_MENU_FOLDER}\ScriptureCompare.lnk" "$INSTDIR\ScriptureCompare.exe"
-  CreateShortCut "$SMPROGRAMS\${START_MENU_FOLDER}\Uninstall ScriptureCompare.lnk" "$INSTDIR\Uninstall.exe"
+  SetOutPath "$INSTDIR\app"
+  CreateShortCut "$SMPROGRAMS\${START_MENU_FOLDER}\${SHORTCUT_NAME}.lnk" "$INSTDIR\app\ScriptureCompare.exe" '${APP_ARGUMENTS}'
+  SetOutPath "$INSTDIR"
+  CreateShortCut "$SMPROGRAMS\${START_MENU_FOLDER}\Uninstall ${SHORTCUT_NAME}.lnk" "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "${PRODUCT_KEY}" "InstallDirectory" "$INSTDIR"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayName" "${PRODUCT_NAME} ${PRODUCT_VERSION}"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "${PRODUCT_VERSION}"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
-  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\ScriptureCompare.exe"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\app\ScriptureCompare.exe"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
   WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoModify" 1
   WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoRepair" 1
@@ -296,10 +368,10 @@ Section "Uninstall"
   Delete "$INSTDIR\Uninstall.exe"
   ReadRegDWORD $InstalledComponent HKCU "${PRODUCT_KEY}" "InstalledDesktop"
   ${If} $InstalledComponent == 1
-    Delete "$DESKTOP\ScriptureCompare.lnk"
+    Delete "$DESKTOP\${SHORTCUT_NAME}.lnk"
   ${EndIf}
-  Delete "$SMPROGRAMS\${START_MENU_FOLDER}\ScriptureCompare.lnk"
-  Delete "$SMPROGRAMS\${START_MENU_FOLDER}\Uninstall ScriptureCompare.lnk"
+  Delete "$SMPROGRAMS\${START_MENU_FOLDER}\${SHORTCUT_NAME}.lnk"
+  Delete "$SMPROGRAMS\${START_MENU_FOLDER}\Uninstall ${SHORTCUT_NAME}.lnk"
   RMDir "$SMPROGRAMS\${START_MENU_FOLDER}"
   Call un.RemoveDirectoryIfEmpty
   DeleteRegKey HKCU "${UNINSTALL_KEY}"

@@ -636,7 +636,7 @@ var tests = new (string Name, Action Run)[]
     })
 };
 
-var allTests = tests.Concat(UsfmTests.All()).Concat(VplImportTests.All()).Concat(XmlImportTests.All()).Concat(SwordImportTests.All()).Concat(BibleImportReportTests.All()).Concat(PassageSnapshotTests.All()).Concat(BibleLibraryTests.All()).Concat(BibleNamingTests.All()).Concat(BibleLibraryRenameTests.All()).Concat(BibleLibraryDeleteTests.All()).Concat(SourceBooksTests.All()).Concat(FlexibleReferenceTests.All()).Concat(SourceBookPersistenceTests.All()).Concat(AdditionalBookImportTests.All()).Concat(ReportPresentationTests.All()).Concat(UiLanguageSettingsTests.All()).Concat(BibleQueryIndexTests.All()).ToArray();
+var allTests = tests.Concat(UsfmTests.All()).Concat(VplImportTests.All()).Concat(XmlImportTests.All()).Concat(SwordImportTests.All()).Concat(BibleImportReportTests.All()).Concat(PassageSnapshotTests.All()).Concat(BibleLibraryTests.All()).Concat(BibleNamingTests.All()).Concat(BibleLibraryRenameTests.All()).Concat(BibleLibraryDeleteTests.All()).Concat(SourceBooksTests.All()).Concat(FlexibleReferenceTests.All()).Concat(SourceBookPersistenceTests.All()).Concat(AdditionalBookImportTests.All()).Concat(ReportPresentationTests.All()).Concat(UiLanguageSettingsTests.All()).Concat(BibleQueryIndexTests.All()).Concat(ImageZoomPersistenceTests.All()).Concat(BibleStorageSeparationTests.All()).ToArray();
 var failures = 0;
 foreach (var test in allTests)
 {

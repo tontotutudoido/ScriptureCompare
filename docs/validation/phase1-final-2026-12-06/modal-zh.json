@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "language": "zh",
+  "confirm": true,
+  "callbackCount": 1,
+  "actualOwnedModalEntry": true,
+  "actualSingleScreenSurface": true,
+  "physicalInputTested": false,
+  "originalHandle": 2426704,
+  "returnedToOriginalFullscreen": true,
+  "backDidNotCommit": true,
+  "isolatedProfile": true
+}

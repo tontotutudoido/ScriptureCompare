@@ -54,7 +54,9 @@ internal static class LocalizedAuxiliaryWindowTests
             if (language is "ar" or "fr" && size.Width == 640) Screenshot(root, $"{language}-stepped-640x400", size);
         }
         Click(choices, UiText.F("第{0}节", 7));
-        Click(choices, UiText.F("无（只显示第{0}节）", 7));
+        var singleVerse = (Button)picker.FindName("SingleVerseButton");
+        Check(Equals(singleVerse.Content, UiText.F("无（只显示第{0}节）", 7)), "Pinned single-verse action lost its source verse label.");
+        singleVerse.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         var summary = choices.Children.OfType<StackPanel>().Single();
         Check(summary.FlowDirection == FlowDirection.LeftToRight && summary.Children.OfType<TextBlock>().Any(block => block.Text.Contains(Fixture.Body, StringComparison.Ordinal)),
             "Localized confirmation changed the passage body or its existing display direction.");

@@ -48,6 +48,7 @@ public partial class ProjectionWindow : Window
         InitializeComponent();
         _controller = controller;
         _singleScreen = singleScreen;
+        InitializeImageNavigation();
         RefreshInterfaceLanguage();
         if (!singleScreen)
         {
@@ -79,6 +80,7 @@ public partial class ProjectionWindow : Window
 
     internal void RefreshInterfaceLanguage()
     {
+        _panGesture?.Cancel();
         UiText.ApplyDirection(this);
         // Refresh operator labels without rebuilding or mirroring the live
         // content, moving its scroll position, or notifying the controller.
@@ -195,6 +197,8 @@ public partial class ProjectionWindow : Window
     {
         var page = _livePages.FirstOrDefault(item => item.Source.Id == pageId);
         if (page?.Source.ContentType != PageContentType.HymnImage) return;
+        _panGesture?.Cancel();
+        _imageHorizontalPositions.Remove(pageId);
         page.Source.ImageViewMode = mode;
         _scrollPositions[pageId] = 0;
         RebuildLayouts();
@@ -205,7 +209,9 @@ public partial class ProjectionWindow : Window
         var page = _livePages.FirstOrDefault(item => item.Source.Id == pageId);
         if (page?.Source.ContentType != PageContentType.HymnImage) return;
         page.Source.ImageZoom = zoom;
-        RebuildLayouts();
+        var index = _livePages.IndexOf(page);
+        _livePages[index] = BuildLivePage(page.Source);
+        RenderCurrentPage();
     }
 
     public bool TryApplyLyricsSelection(ProjectionPage editorPage)
@@ -254,7 +260,7 @@ public partial class ProjectionWindow : Window
         if (source.ContentType == PageContentType.HymnImage)
         {
             var image = ScriptureLayoutEngine.BuildImagePage(source, _logicalSize);
-            var imageHeight = ScriptureLayoutEngine.MeasureVisualHeight(image);
+            var imageHeight = SmoothImagePresenter.TargetSize(image).Height;
             return new LivePage(source, [image], image,
                 ScriptureLayoutEngine.MaximumScrollOffset(image, imageHeight));
         }
@@ -289,6 +295,7 @@ public partial class ProjectionWindow : Window
 
     private void RebuildLayouts()
     {
+        _panGesture?.Cancel();
         if (_livePages.Count == 0)
         {
             return;
@@ -517,6 +524,7 @@ public partial class ProjectionWindow : Window
 
     public void ToggleBlackout()
     {
+        _panGesture?.Cancel();
         _isBlackout = !_isBlackout;
         BlackoutOverlay.Visibility = _isBlackout ? Visibility.Visible : Visibility.Collapsed;
         _controller.OnBlackoutChanged(_isBlackout);
@@ -531,9 +539,11 @@ public partial class ProjectionWindow : Window
 
         BeginAnimation(AnimatedScrollOffsetProperty, null);
         PassageContent.Content = null;
-        ScrollPassageContent.Content = null;
         var foreground = BrushFromHex(_textColor);
         var livePage = _livePages[_bigPageIndex];
+        var samePresentation = PrepareImageNavigation(livePage);
+        var image = livePage.Source.ContentType == PageContentType.HymnImage;
+        if (!image) { _imagePresenter.StopAnimation(); ScrollPassageContent.Content = null; }
         ScripturePage layout;
         var effectiveMode = EffectiveMode(livePage.Source);
         if (effectiveMode == PageDisplayMode.Scroll)
@@ -542,12 +552,15 @@ public partial class ProjectionWindow : Window
             PassageContent.Visibility = Visibility.Collapsed;
             ScrollViewport.Visibility = Visibility.Visible;
             ScrollPassageContent.Height = double.NaN;
-            ScrollPassageContent.Content = ScriptureLayoutEngine.CreateScrollVisual(
-                layout,
-                foreground,
-                interactive: _singleScreen,
-                selectedPassageId: _selectedPassageId,
-                initializeInteractiveBlock: _singleScreen ? InitializeInteractiveBlock : null);
+            if (image)
+            {
+                _imagePresenter.Show(layout, animate: samePresentation);
+                if (!ReferenceEquals(ScrollPassageContent.Content, _imagePresenter)) ScrollPassageContent.Content = _imagePresenter;
+            }
+            else
+                ScrollPassageContent.Content = ScriptureLayoutEngine.CreateScrollVisual(layout, foreground,
+                    interactive: _singleScreen, selectedPassageId: _selectedPassageId,
+                    initializeInteractiveBlock: _singleScreen ? InitializeInteractiveBlock : null);
             var position = Math.Clamp(
                 _scrollPositions.GetValueOrDefault(livePage.Source.Id),
                 0,
@@ -556,6 +569,7 @@ public partial class ProjectionWindow : Window
             ScrollViewport.UpdateLayout();
             AnimatedScrollOffset = position;
             ScrollViewport.ScrollToVerticalOffset(position);
+            if (image) RestoreImageHorizontalPosition();
         }
         else
         {
@@ -850,6 +864,7 @@ public partial class ProjectionWindow : Window
 
     private void RootGrid_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
+        if (_panGesture?.IsSpaceHeld == true || Keyboard.IsKeyDown(Key.Space)) return;
         if (!_singleScreen || e.ChangedButton != MouseButton.Left || e.ClickCount != 2 ||
             CurrentSourcePage().ContentType != PageContentType.HymnImage) return;
         _controller.ToggleImageViewMode(CurrentSourcePage().Id);
@@ -874,6 +889,7 @@ public partial class ProjectionWindow : Window
 
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
+        if (NavigationInput.IsEditing(e.OriginalSource)) return;
         switch (e.Key)
         {
             case Key.Escape:

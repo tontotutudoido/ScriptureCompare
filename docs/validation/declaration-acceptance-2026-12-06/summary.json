@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-06",
+  "scope": [
+    "editable default desktop shortcut",
+    "first-use declaration and caption icon review",
+    "operator-only free notice"
+  ],
+  "baseVersion": "1.1.1",
+  "channel": "acceptance",
+  "build": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "coreTests": {
+    "passed": 167,
+    "total": 167
+  },
+  "appTests": {
+    "passed": 151,
+    "total": 151
+  },
+  "acceptedFeatureFilesUnchanged": 20,
+  "setup": "D:\\圣经投影\\release\\declaration-acceptance-2026-12-06\\ScriptureCompare-1.1.1-Acceptance-Setup.exe",
+  "setup_bytes": 293705616,
+  "setup_sha256": "4b3b62194d8acfd548358cac7d39195a7442dd819fa5907296f0050dcd0eabf9",
+  "payloadFilesVerified": 655,
+  "allPayloadHashesMatch": true,
+  "actualEntryCases": 3,
+  "actualDeclarationVerified": true,
+  "declarationExitCodes": [
+    0,
+    0,
+    0
+  ],
+  "desktopChoicesStaticAndCompiled": {
+    "default": true,
+    "userUnchecked": true,
+    "identities": 2
+  },
+  "realDesktopShortcutCreationVerified": false,
+  "realShortcutTargetVerified": false,
+  "actualInstallationOrUninstallationExecuted": false,
+  "newWindowsAccountCreated": false,
+  "systemSettingsChanged": false,
+  "externalBrowserOpened": false,
+  "normalProfilesUnchanged": false,
+  "normalProfileFileCounts": [
+    17,
+    0
+  ],
+  "originalPackageHashes": {
+    "release\\ScriptureCompare-1.1.1-Setup.exe": "b87b9bf9032d6e243e742a8ceb4a13ab29b46b8441d6bd4401ea76bba45c3895",
+    "release\\ScriptureCompare-1.1.1-Windows-x64.zip": "26fc9d5fcbe372e474cb025405a5b6b5c0b7319f8f87f487ff9d957de957b236"
+  },
+  "gitHead": "84efff2b74732e9bff708638aa284acacd37dfec",
+  "gitWrites": false,
+  "repositoryVisibilityChanged": false,
+  "physicalMouseOrKeyboardTested": false,
+  "actualEntryIntervalNormalProfilesUnchanged": true,
+  "actualEntryIntervalHymnDataUnchanged": true,
+  "wholeTaskBaselineChangedFiles": [
+    "settings.json"
+  ],
+  "wholeTaskUnchangedOtherNormalFiles": 16,
+  "wholeTaskSettingsChangeObservedAt": "2026-12-06 10:16:56",
+  "settingsChangeWriterVerified": false,
+  "settingsRestoredOrRewrittenByThisTask": false
+}

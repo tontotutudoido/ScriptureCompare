@@ -1,12 +1,18 @@
 # 圣经投影 / ScriptureCompare
 
-面向教会现场的 Windows 离线投影软件，使用 C#、.NET 8 和 WPF 开发。当前源码版本为 **1.1.1**，支持经文、TXT 歌词及歌篇图片；已确认的[内层菜单与弹窗 UI 更新](docs/design/inner-menu-2026-12-05/README.md)已纳入本地安装包和便携包并完成本轮验证，待维护者手动发布。
+面向教会现场的 Windows 离线投影软件，使用 C#、.NET 8 和 WPF 开发。当前源码版本 **1.2.0**，作为第一阶段收官版本，合并详细选经、图片交互、大图预览、安装引导、免费声明及安装目录整理。正式版名称仍为“圣经投影 / ScriptureCompare”，不带 Acceptance 或测试版后缀；发布由维护者手动操作。
 
-界面采用 `#007AFF` 主色和三栏布局，主窗口、各级菜单及选经、歌篇库、裁剪、译本管理等弹窗保持一致风格。页签上的垃圾桶用于删除对应页面；快捷输入聚焦时隐藏提示；列表下方“添加经文”使用浅蓝强调。经文正文和列表原有配色保留，系统文件选择和确认提示沿用 Windows 样式。详见[界面设计记录](docs/design/main-window-2026-12-05/README.md)及[1.1.1 发布说明](docs/releases/v1.1.1.md)。独立预览入口继续使用隔离资料。
+- 选经提供“简略／详细”两档，详细档显示当前译本正文；结束节顶部固定单节入口，起始节及前文浅灰只读。单屏全屏另有宽正文与固定返回步骤，浏览和返回保留当前投影。
+- 图片支持 50%–800% 平滑缩放，空格＋左键上下左右拖动；滚动文本支持上下拖动。输入框的空格和 +/- 正常输入。歌篇库、导入和裁剪完整缩略大图，裁剪继续使用原图像素。
+- 新安装默认勾选桌面快捷方式且允许取消；首次声明可确认并记住，左上书本图标可复看。“我知道了”在底部居中并适度放大，功能窗口保留小号免费提示，投影输出不加提示。
+- 修复书本图标裁切，底部导航、状态和免费提示统一背景；主窗口与内层菜单沿用 `#007AFF`、浅底与轻边框风格。八语即时界面切换、TXT 选行分页、译本管理和已有经文快照保留。
+- 新包采用 `app/`、`resources/bibles/`、`docs/` 分区：程序依赖集中在 app，附带中文示例在 resources/bibles；实际导入副本与报告仍保存在用户资料库。旧版平铺安装目录的遗留文件不自动清理，不迁移或删除真实资料。
+
+版本功能及分发说明见 [1.2.0 发布说明](docs/releases/v1.2.0.md)，最终构建、验包与未验项目以[项目现状](docs/项目现状.md)及同版本记录为准。各批次的[选经和拖动](docs/validation/phase1-final-2026-12-06/README.md)、[图片优化](docs/validation/image-usability-2026-12-06/README.md)、[免费声明](docs/validation/declaration-acceptance-2026-12-06/README.md)、[目录整理](docs/validation/structured-layout-2026-12-06/README.md)和[按钮居中](docs/validation/declaration-centered-2026-12-06/README.md)保留为历史验证过程，不能代替本版最终包的检查。
 
 ## 使用
 
-使用 Windows 10 2004 或更新版本／Windows 11 x64。安装包包含运行环境，无须另装 .NET。安装版和便携版均采用多文件部署，不能只拷贝启动 EXE。
+使用 Windows 10 2004 或更新版本／Windows 11 x64。安装包包含运行环境，无须另装 .NET。安装版和便携版均采用多文件部署，从快捷方式或 `app/ScriptureCompare.exe` 启动，不能只拷贝启动 EXE。
 
 - 从“导入 → 圣经译本”添加下载的 ZIP 或 XML；查看读取报告并确认后加入本机译本列表，之后可以随时切换。附带可选的简体中文《新标点和合本》USFM 示例。
 - 支持 USFM、VPL XML／明确逐节编号的 VPL 文本、USFX、USX、OSIS 和支持范围内的 SWORD ZIP。译本 ZIP 保持原样，不必解压。可从 [Bible List](https://ebible.org/find/) 获取译本，使用前查看发布者说明。
@@ -46,7 +52,7 @@ python installer/build_release.py
 
 该入口运行正式测试、发布多文件程序、生成安装包并静态验包，不会安装或卸载软件。单独测试可运行 `test-windows.ps1`；真实程序入口验收见 [Entry.Tests](tests/ScriptureCompare.Entry.Tests/README.md)。
 
-发布操作由维护者手动进行，步骤见[GitHub 发布](docs/GitHub发布.md)。测试范围与仍需人工验收的内容见[项目现状](docs/项目现状.md)，不能仅以“构建成功”代表现场或双屏已通过。
+发布操作由维护者手动进行，步骤见[GitHub 发布](docs/GitHub发布.md)。测试范围与仍需人工验收的内容见[项目现状](docs/项目现状.md)。
 
 用户设置、译本库保存在 `%LOCALAPPDATA%\ScriptureCompare`，歌篇库在“文档\圣经投影\歌篇库”；它们与项目生成物分开保存。聚会文件需自行导出。
 

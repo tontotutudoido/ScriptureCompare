@@ -8,7 +8,7 @@
     <Window.Resources>
         <DataTemplate x:Key="DialogButtonLabel"><TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" /></DataTemplate>
     </Window.Resources>
-    <ScrollViewer x:Name="ContentScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+    <ScrollViewer x:Name="ContentScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
     <Grid x:Name="ContentRoot" Margin="18" MinWidth="700" MinHeight="400">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -26,7 +26,10 @@
         <Border Grid.Row="1" Background="#20242D" CornerRadius="10" BorderBrush="#BBC3D2" BorderThickness="1"
                 Padding="12" ClipToBounds="True">
             <Grid x:Name="ImageStage" SizeChanged="ImageStage_SizeChanged">
-                <Image x:Name="SourceImage" Stretch="Uniform" IsHitTestVisible="False" />
+                <!-- Keep source pixels out of layout measurement; crop and image use one fitted rectangle. -->
+                <Canvas ClipToBounds="True" IsHitTestVisible="False">
+                    <Image x:Name="SourceImage" Stretch="Fill" IsHitTestVisible="False" />
+                </Canvas>
                 <Canvas x:Name="CropCanvas" Background="#01000000"
                         MouseLeftButtonDown="CropCanvas_MouseLeftButtonDown"
                         MouseMove="CropCanvas_MouseMove"

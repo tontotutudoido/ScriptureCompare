@@ -33,7 +33,8 @@ internal static class ExtendedBookPickerTests
         Click(choices, text => text == "第1章");
         Check(Labels(choices).SequenceEqual(["第1节", "第2-3节"]), "The picker split or renumbered a bridge.");
         Click(choices, text => text == "第2-3节");
-        Click(choices, text => text.StartsWith("无", StringComparison.Ordinal));
+        // The single-verse action stays outside the scrolling context list.
+        ((Button)picker.FindName("SingleVerseButton")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         var summary = choices.Children.OfType<StackPanel>().Single();
         Check(summary.Children.OfType<TextBlock>().Any(block => block.Text.Contains("2-3", StringComparison.Ordinal)) &&
             summary.Children.OfType<TextBlock>().Any(block => block.Text.Contains("Tobit bridge.", StringComparison.Ordinal)), "Bridge confirmation lost its source reference or body.");

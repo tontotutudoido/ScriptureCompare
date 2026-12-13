@@ -1,0 +1,29 @@
+{
+  "normal_profiles": {
+    "C:\\Users\\Administrator\\AppData\\Local\\ScriptureCompare": {
+      "before_files": 17,
+      "after_files": 17,
+      "unchanged": true
+    },
+    "C:\\Users\\Administrator\\Documents\\圣经投影\\歌篇库": {
+      "before_files": 0,
+      "after_files": 0,
+      "unchanged": true
+    }
+  },
+  "previous_packages": {
+    "release/ScriptureCompare-1.1.1-Setup.exe": {
+      "sha256": "b87b9bf9032d6e243e742a8ceb4a13ab29b46b8441d6bd4401ea76bba45c3895",
+      "expected": "b87b9bf9032d6e243e742a8ceb4a13ab29b46b8441d6bd4401ea76bba45c3895"
+    },
+    "release/ScriptureCompare-1.1.1-Windows-x64.zip": {
+      "sha256": "26fc9d5fcbe372e474cb025405a5b6b5c0b7319f8f87f487ff9d957de957b236",
+      "expected": "26fc9d5fcbe372e474cb025405a5b6b5c0b7319f8f87f487ff9d957de957b236"
+    },
+    "release/declaration-acceptance-2026-12-06/ScriptureCompare-1.1.1-Acceptance-Setup.exe": {
+      "sha256": "4b3b62194d8acfd548358cac7d39195a7442dd819fa5907296f0050dcd0eabf9",
+      "expected": "4b3b62194d8acfd548358cac7d39195a7442dd819fa5907296f0050dcd0eabf9"
+    }
+  },
+  "rechecked_after_button_preview": true
+}

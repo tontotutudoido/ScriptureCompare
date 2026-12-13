@@ -7,9 +7,12 @@
         WindowStartupLocation="CenterOwner" Background="{StaticResource PageBrush}"
         ShowInTaskbar="False">
     <Window.Resources>
+        <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="pack://application:,,,/ScriptureCompare;component/VerseChoiceResources.xaml" /></ResourceDictionary.MergedDictionaries>
         <DataTemplate x:Key="PickerChoiceLabel">
             <TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" />
         </DataTemplate>
+        </ResourceDictionary>
     </Window.Resources>
     <ScrollViewer x:Name="ContentScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
     <Grid x:Name="ContentRoot" Margin="20" MinWidth="620" MinHeight="400">
@@ -39,16 +42,27 @@
         </Border>
 
         <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top">
+            <Grid><Grid.RowDefinitions><RowDefinition Height="42" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+            <local:VerseDisplaySwitch x:Name="VerseModeSwitch" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                      Visibility="Hidden" ModeChanged="VerseDisplayMode_Changed" />
+            <StackPanel x:Name="SingleVerseActions" Grid.Row="1" Visibility="Collapsed">
+                <Button x:Name="SingleVerseButton" Style="{StaticResource PrimaryButton}" ContentTemplate="{StaticResource PickerChoiceLabel}"
+                        MinHeight="46" Margin="6,0,6,8" Click="SingleVerse_Click" />
+                <Border Height="1" Background="{StaticResource BorderBrush}" Margin="6,0,6,8" />
+            </StackPanel>
+            <ScrollViewer x:Name="ChoicesScroll" Grid.Row="2" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled"
+                          ScrollChanged="VerseChoicesScroll_Changed">
+                <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Top">
                     <Button x:Name="WholeChapterButton" Content="{local:Loc '整章'}" Visibility="Collapsed"
                             Style="{StaticResource PrimaryButton}" HorizontalAlignment="Center"
                             ContentTemplate="{StaticResource PickerChoiceLabel}"
                             MinWidth="300" MaxWidth="340" MinHeight="50" FontSize="17" Margin="6,6,6,18"
                             Click="WholeChapter_Click" />
                     <WrapPanel x:Name="ChoicesPanel" HorizontalAlignment="Center" VerticalAlignment="Top" />
+                    <Border x:Name="EndVerseTail" Height="0" IsHitTestVisible="False" />
                 </StackPanel>
             </ScrollViewer>
+            </Grid>
         </Border>
 
         <Grid Grid.Row="3" Margin="0,14,0,0">

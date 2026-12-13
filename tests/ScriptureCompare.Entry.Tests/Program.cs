@@ -18,20 +18,26 @@ internal static class Program
 
     private static int Run(string[] args)
     {
-        if (args.Length is < 1 or > 2 || (args.Length == 2 && args[1] is not "--usfm-only" and not "--delete-only"))
-            throw new ArgumentException("Pass the extracted application executable, optionally --usfm-only or --delete-only; never an installer.");
+        if (args.Length is < 1 or > 2 || (args.Length == 2 && args[1] is not "--usfm-only" and not "--delete-only" and not "--declaration-only" and not "--bundled-first-use-only"))
+            throw new ArgumentException("Pass the extracted application executable, optionally --usfm-only, --delete-only, --declaration-only or --bundled-first-use-only; never an installer.");
         var root = FindRoot();
         var usfmOnly = args.Length == 2 && args[1] == "--usfm-only";
         var deleteOnly = args.Length == 2 && args[1] == "--delete-only";
+        var declarationOnly = args.Length == 2 && args[1] == "--declaration-only";
         var executable = Path.GetFullPath(args[0]);
         Require(Path.GetFileName(executable).Equals("ScriptureCompare.exe", StringComparison.OrdinalIgnoreCase) && File.Exists(executable),
             "Expected the application's actual ScriptureCompare.exe; never pass a setup or uninstaller.");
 
+        // This independent mode never snapshots or accesses the ordinary user's
+        // settings/library and does not pre-populate a Bible catalog.
+        if (args.Length == 2 && args[1] == "--bundled-first-use-only")
+            return BundledFirstUseChecks.Run(executable, root);
+
         var chineseUsfm = Path.Combine(root, "cmn-cu89s_usfm.zip");
         var draUsfm = Path.Combine(root, "local-data", "bibles", "engDRA_usfm.zip");
         var draSword = Path.Combine(root, "local-data", "bibles", "engDRA1899eb.zip");
-        Require(File.Exists(chineseUsfm), "Missing Chinese USFM sample: " + chineseUsfm);
-        if (!usfmOnly && !deleteOnly)
+        if (!declarationOnly) Require(File.Exists(chineseUsfm), "Missing Chinese USFM sample: " + chineseUsfm);
+        if (!usfmOnly && !deleteOnly && !declarationOnly)
         {
             var missing = new[] { draUsfm, draSword }.Where(path => !File.Exists(path)).ToArray();
             Require(missing.Length == 0,
@@ -48,7 +54,7 @@ internal static class Program
             ("ar", "USFM", arabicUsfm)
         };
         if (!usfmOnly) sources.Add(("en", "SWORD", draSword));
-        if (deleteOnly) sources.Clear();
+        if (deleteOnly || declarationOnly) sources.Clear();
 
         var output = Path.Combine(root, "obj", "entry-tests", "runs", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(output);
@@ -63,7 +69,9 @@ internal static class Program
         {
             var profile = Path.Combine(output, language + "-" + format);
             var store = new LocalDataStore(profile);
-            store.SaveSettings(new DisplaySettings { UiLanguage = language });
+            // First-run acknowledgement has a dedicated fresh-profile case.
+            // Unrelated language/Bible checks must not block behind its modal.
+            store.SaveSettings(new DisplaySettings { UiLanguage = language, HasAcknowledgedDeclaration = true });
             var library = new BibleLibrary(profile);
             using var preparation = library.PrepareImport(source);
             Require(preparation.Result.CanUse, preparation.Result.Report.ToText());
@@ -172,7 +180,8 @@ internal static class Program
         }
         // Keep the established startup cases unchanged. Deletion has its own
         // profile, source-copy assertions and restart, outside that cases array.
-        var deleteCase = VerifyActualBibleDeletion(executable, chineseUsfm, output);
+        var deleteCase = declarationOnly ? null : VerifyActualBibleDeletion(executable, chineseUsfm, output);
+        var declarationCase = deleteOnly ? null : DeclarationEntryChecks.Run(executable, output);
         Require(EqualSnapshots(beforeData, Snapshot(regularData)), "Regular application data changed during the isolated startup test.");
         Require(EqualSnapshots(beforeHymns, Snapshot(regularHymns)), "Regular hymn data changed during the isolated startup test.");
         var notVerified = new List<string>
@@ -181,14 +190,16 @@ internal static class Program
             "Interactive first-import and file chooser", "Dual-screen projection", "Clean Windows without developer tools"
         };
         if (usfmOnly) notVerified.Add("SWORD import and startup (explicit --usfm-only mode)");
-        var summary = new { executable, mode = deleteOnly ? "delete-only" : usfmOnly ? "usfm-only" : "full", cases = results, deleteCase,
+        var summary = new { executable, mode = declarationOnly ? "declaration-only" : deleteOnly ? "delete-only" : usfmOnly ? "usfm-only" : "full", cases = results, deleteCase, declarationCase,
             regularApplicationDataUnchanged = true, regularHymnDataUnchanged = true,
             liveLanguageSwitchVerified,
             liveLanguageSwitchScope = "First en/USFM case only: UIA menu English -> Arabic -> English in the same process and native main window; no projection started.",
             nativeCaptionButtonsVerified,
             nativeCaptionButtonsScope = "First en/USFM case only: UIA InvokePattern on the verified native main window's MaximizeShellButton maximizes and restores; CloseShellButton closes normally with exit 0 and saved language/window settings. No physical mouse/keyboard input or dual-screen acceptance.",
-            actualBibleDeletionVerified = true,
+            actualBibleDeletionVerified = !declarationOnly,
             bibleDeletionScope = "Separate en/USFM profile: native No cancels, native Yes deletes the last translation; empty-library actions and a normal restart are checked. No meeting or projection is created.",
+            actualDeclarationVerified = !deleteOnly,
+            declarationScope = "Separate fresh zh profile with an intentionally empty saved Bible catalog: first close remains pending; acknowledge persists; ordinary restart has no notice; the actual DeclarationIconButton reopens it; close preserves confirmation. Links are validated without opening a browser.",
             installerExecuted = false, installedOrUninstalled = false, projectionStarted = false, notVerified };
         File.WriteAllText(Path.Combine(output, "summary.json"), JsonSerializer.Serialize(summary, new JsonSerializerOptions { WriteIndented = true }));
         Console.WriteLine("PASS regular settings, Bible library and hymn data unchanged. Results: " + output);
@@ -199,7 +210,7 @@ internal static class Program
     {
         var profile = Path.Combine(output, "en-USFM-delete-last");
         var store = new LocalDataStore(profile);
-        store.SaveSettings(new DisplaySettings { UiLanguage = "en" });
+        store.SaveSettings(new DisplaySettings { UiLanguage = "en", HasAcknowledgedDeclaration = true });
         var library = new BibleLibrary(profile);
         BibleLibraryEntry entry;
         using (var preparation = library.PrepareImport(source))

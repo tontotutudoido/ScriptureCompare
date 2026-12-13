@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-06",
+  "baseVersion": "1.1.1",
+  "build": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "coreTests": {
+    "passed": 167,
+    "total": 167
+  },
+  "appTests": {
+    "passed": 140,
+    "total": 140
+  },
+  "actualEntryCases": 3,
+  "actualEntryDeletionAndRestartVerified": true,
+  "normalProfilesUnchanged": true,
+  "normalProfileFileCounts": [
+    17,
+    0
+  ],
+  "originalPackageHashes": {
+    "release\\ScriptureCompare-1.1.1-Setup.exe": "b87b9bf9032d6e243e742a8ceb4a13ab29b46b8441d6bd4401ea76bba45c3895",
+    "release\\ScriptureCompare-1.1.1-Windows-x64.zip": "26fc9d5fcbe372e474cb025405a5b6b5c0b7319f8f87f487ff9d957de957b236"
+  },
+  "imageZoomRange": [
+    0.5,
+    8.0
+  ],
+  "previewLauncher": "preview-phase1-final.cmd",
+  "previewBinary": "obj/image-preview-fix/bin/ScriptureCompare.exe",
+  "preservedPreviewProfile": "local-data/phase1-final-preview-2026-12-06",
+  "mapDemo": "tests/ScriptureCompare.App.Tests/obj/map-navigation-demo/map-pan-demo.scsermon",
+  "physicalSpaceDragTested": false,
+  "installedOrUninstalled": false,
+  "gitWrites": false,
+  "gitHead": "84efff2b74732e9bff708638aa284acacd37dfec"
+}

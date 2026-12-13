@@ -193,7 +193,7 @@
         <Setter Property="Foreground" Value="{StaticResource TextBrush}" /><Setter Property="UseLayoutRounding" Value="True" />
         <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Window">
             <Border Background="{TemplateBinding Background}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6">
-                <Grid><Grid.RowDefinitions><RowDefinition Height="38" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <Grid><Grid.RowDefinitions><RowDefinition Height="38" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
                     <Border x:Name="DialogTitleBar" Background="{StaticResource AccentBrush}">
                         <Grid FlowDirection="LeftToRight"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="44" /></Grid.ColumnDefinitions>
                             <TextBlock x:Name="DialogTitleText" Text="{TemplateBinding Title}" Foreground="White" FontSize="16" Margin="14,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FlowDirection="{TemplateBinding FlowDirection}" />
@@ -202,7 +202,10 @@
                             </Button>
                         </Grid>
                     </Border>
-                    <AdornerDecorator Grid.Row="1"><ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" /></AdornerDecorator>
+                    <AdornerDecorator x:Name="DialogContentHost" Grid.Row="1" ClipToBounds="True"><ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" /></AdornerDecorator>
+                    <Border x:Name="DialogFreeNoticeBar" Grid.Row="2" Background="{TemplateBinding Background}" Padding="14,2,14,5" FlowDirection="LeftToRight">
+                        <local:FreeNoticeFooter x:Name="DialogFreeNoticeFooter" />
+                    </Border>
                 </Grid>
             </Border>
         </ControlTemplate></Setter.Value></Setter>

@@ -10,6 +10,46 @@ WORKSPACE = Path(__file__).resolve().parents[1]
 BUILD_MARKER = '.scripturecompare-build-output'
 
 
+def application_directory(payload, allow_legacy_flat=False):
+    """Keep the native apphost, managed app and runtime together under app/."""
+    payload = Path(payload)
+    runtime = payload / 'app'
+    if not runtime.is_dir():
+        if allow_legacy_flat and (payload / 'ScriptureCompare.exe').is_file():
+            runtime = payload
+        else:
+            raise FileNotFoundError('Publish the complete Windows application to payload/app before packaging.')
+    if runtime.is_symlink() or not runtime.resolve().is_relative_to(payload.resolve()):
+        raise ValueError('The application directory cannot link outside its payload.')
+    for name in ('ScriptureCompare.exe', 'ScriptureCompare.dll', 'ScriptureCompare.runtimeconfig.json',
+                 'ScriptureCompare.deps.json', 'hostfxr.dll'):
+        if not (runtime / name).is_file():
+            raise FileNotFoundError('Incomplete app/ runtime: ' + name)
+        if runtime != payload and (payload / name).exists():
+            raise ValueError('Mixed flat and structured application payload: ' + name)
+    return runtime
+
+
+def sample_bible_relative(metadata):
+    sample = PurePosixPath(metadata['sample_bible'])
+    if len(sample.parts) != 1 or sample.name != metadata['sample_bible'] or ':' in sample.name or '\\' in sample.name:
+        raise ValueError('The bundled Bible must have one safe source filename.')
+    return 'resources/bibles/' + sample.name
+
+
+def payload_component(name, metadata):
+    """Installer ownership follows the package tree, never a user's library."""
+    if name.startswith('app/tools/sword/'):
+        return 'SWORD'
+    if name == sample_bible_relative(metadata):
+        return 'BIBLE'
+    if name.startswith('docs/'):
+        return 'GUIDES'
+    if name.startswith('app/'):
+        return 'CORE'
+    raise ValueError('Unexpected file outside app/, resources/bibles/ or docs/: ' + name)
+
+
 def sha256_file(path):
     checksum = hashlib.sha256()
     with Path(path).open('rb') as stream:

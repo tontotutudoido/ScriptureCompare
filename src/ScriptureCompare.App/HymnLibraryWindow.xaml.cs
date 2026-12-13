@@ -23,6 +23,7 @@ public partial class HymnLibraryWindow : Window
         InitializeComponent();
         DialogTheme.Apply(this);
         UiText.ApplyDirection(this);
+        PreviewViewport.FlowDirection = FlowDirection.LeftToRight;
         PreviewImage.FlowDirection = FlowDirection.LeftToRight;
         SourceInitialized += (_, _) =>
         {
@@ -70,12 +71,27 @@ public partial class HymnLibraryWindow : Window
             bitmap.EndInit();
             bitmap.Freeze();
             PreviewImage.Source = bitmap;
+            FitPreview();
         }
         catch (Exception exception)
         {
             SelectedTitleText.Text = UiText.F("{0}（图片无法读取）", entry.Title);
             ToolTip = exception.Message;
         }
+    }
+
+    private void PreviewViewport_SizeChanged(object sender, SizeChangedEventArgs e) => FitPreview();
+
+    private void FitPreview()
+    {
+        if (PreviewImage.Source is not BitmapSource bitmap || PreviewViewport.ActualWidth <= 0 || PreviewViewport.ActualHeight <= 0) return;
+        // Display a fitted thumbnail using source pixel proportions. DPI metadata
+        // must not stretch a raster or make its native size reserve dialog space.
+        var scale = Math.Min(PreviewViewport.ActualWidth / bitmap.PixelWidth, PreviewViewport.ActualHeight / bitmap.PixelHeight);
+        PreviewImage.Width = bitmap.PixelWidth * scale;
+        PreviewImage.Height = bitmap.PixelHeight * scale;
+        Canvas.SetLeft(PreviewImage, (PreviewViewport.ActualWidth - PreviewImage.Width) / 2);
+        Canvas.SetTop(PreviewImage, (PreviewViewport.ActualHeight - PreviewImage.Height) / 2);
     }
 
     private void Import_Click(object sender, RoutedEventArgs e)

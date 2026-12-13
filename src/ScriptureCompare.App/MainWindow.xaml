@@ -1,4 +1,4 @@
-<Window x:Class="ScriptureCompare.App.MainWindow"
+<Window x:Class="ScriptureCompare.App.MainWindow" x:Name="ConsoleWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:ScriptureCompare.App"
@@ -36,6 +36,19 @@
             <Setter Property="MinHeight" Value="0" /><Setter Property="Margin" Value="0" />
             <Setter Property="Foreground" Value="White" /><Setter Property="Padding" Value="0" />
             <Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+        </Style>
+        <Style x:Key="DeclarationIconStyle" TargetType="Button" BasedOn="{StaticResource ShellButton}">
+            <Setter Property="Width" Value="33" /><Setter Property="Height" Value="30" />
+            <Setter Property="Padding" Value="2" /><Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+                <Border x:Name="IconSurface" CornerRadius="4" Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+                    <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border><ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="IconSurface" Property="Background" Value="#20FFFFFF" /></Trigger>
+                    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="IconSurface" Property="BorderBrush" Value="White" /></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
         </Style>
         <Style x:Key="RoundedNavigationButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Width" Value="64" /><Setter Property="Height" Value="42" />
@@ -107,16 +120,20 @@
             </StackPanel>
         </DataTemplate>
     </Window.Resources>
-    <ScrollViewer x:Name="UiViewport" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled"
+    <Grid FlowDirection="LeftToRight" Background="#F1F4F8"><Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+    <ScrollViewer x:Name="UiViewport" FlowDirection="{Binding FlowDirection, ElementName=ConsoleWindow}" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled"
                   ScrollChanged="UiViewport_ScrollChanged" CanContentScroll="False">
         <Grid x:Name="UiContent" Width="1120" Height="700" Margin="0" Background="#F8FAFD">
-            <Grid.RowDefinitions><RowDefinition Height="38" /><RowDefinition Height="58" /><RowDefinition Height="*" /><RowDefinition Height="78" /></Grid.RowDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="38" /><RowDefinition Height="58" /><RowDefinition Height="*" /><RowDefinition Height="63" /></Grid.RowDefinitions>
             <Border x:Name="ShellTitleBar" Background="{StaticResource AccentBrush}">
                 <Grid FlowDirection="LeftToRight"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="18,0,0,0">
-                        <Path Width="23" Height="21" Stretch="Uniform" Stroke="White" StrokeThickness="1.6" Margin="0,0,10,0"
-                              Data="M 12,3 C 8,0 3,0 1,2 L 1,20 C 5,18 9,18 12,21 C 15,18 19,18 23,20 L 23,2 C 19,0 15,0 12,3 Z M 12,3 L 12,21" />
-                        <TextBlock Text="{local:Loc '圣经投影'}" Foreground="White" FontSize="19" VerticalAlignment="Center" />
+                        <Button x:Name="DeclarationIconButton" Style="{StaticResource DeclarationIconStyle}" Margin="0"
+                                Click="DeclarationIcon_Click" ToolTip="{local:Loc '软件声明'}" AutomationProperties.Name="{local:Loc '软件声明'}">
+                            <Path x:Name="DeclarationBookIcon" Width="23" Height="21" Stretch="Uniform" Stroke="White" StrokeThickness="1.6"
+                                  Data="M 12,3 C 8,0 3,0 1,2 L 1,20 C 5,18 9,18 12,21 C 15,18 19,18 23,20 L 23,2 C 19,0 15,0 12,3 Z M 12,3 L 12,21" />
+                        </Button>
+                        <TextBlock x:Name="ShellTitleText" Text="{local:Loc '圣经投影'}" Foreground="White" FontSize="19" VerticalAlignment="Center" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                         <Button x:Name="MinimizeShellButton" Style="{StaticResource ShellButton}" Click="ShellMinimize_Click" ToolTip="{local:Loc '最小化'}" AutomationProperties.Name="{local:Loc '最小化'}">
@@ -451,8 +468,8 @@
                     </Grid>
                 </Border>
             </Grid>
-            <Border Grid.Row="3" Background="#F1F4F8" BorderBrush="#D9DFE8" BorderThickness="0,1,0,0">
-                <Grid Margin="16,4"><Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="15" /></Grid.RowDefinitions><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <Border x:Name="NavigationBar" Grid.Row="3" Background="#F1F4F8" BorderBrush="#D9DFE8" BorderThickness="0,1,0,0">
+                <Grid Margin="16,4"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                         <TextBlock Text="{local:Loc '小页'}" FontSize="17" VerticalAlignment="Center" Margin="0,0,16,0" />
                         <Button x:Name="PreviousPrimaryButton" Style="{StaticResource RoundedNavigationButton}" ToolTip="{local:Loc '上一小页'}" Click="PreviousPage_Click"><Path Width="12" Height="20" Stretch="Uniform" Stroke="#18202C" StrokeThickness="2" Data="M 12,0 L 2,10 12,20" /></Button>
@@ -467,9 +484,17 @@
                         <Button Content="{local:Loc '黑屏'}" ContentTemplate="{StaticResource WrappedButtonLabel}" Click="Blackout_Click" MinWidth="90" MinHeight="42" />
                         <Button x:Name="CloseProjectionButton" Content="{local:Loc '结束投影'}" ContentTemplate="{StaticResource StopProjectionLabel}" Click="CloseProjection_Click" MinWidth="116" MinHeight="42" />
                     </StackPanel>
-                    <TextBlock x:Name="StatusText" Grid.Row="1" Grid.ColumnSpan="3" Text="{local:Loc '完全离线 &#183; Windows 原生程序'}" FontSize="10" Foreground="#7A8494" TextTrimming="CharacterEllipsis" />
                 </Grid>
             </Border>
         </Grid>
     </ScrollViewer>
+    <Border x:Name="MainStatusBar" Grid.Row="1" Background="#F1F4F8" Padding="14,1,14,5">
+        <StackPanel>
+            <TextBlock x:Name="StatusText" FlowDirection="{Binding FlowDirection, ElementName=ConsoleWindow}"
+                       Text="{local:Loc '完全离线 &#183; Windows 原生程序'}" FontSize="10" Foreground="#7A8494"
+                       TextTrimming="CharacterEllipsis" Margin="0,0,0,3" />
+            <local:FreeNoticeFooter x:Name="MainFreeNoticeFooter" />
+        </StackPanel>
+    </Border>
+    </Grid>
 </Window>

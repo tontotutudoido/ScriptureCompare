@@ -126,6 +126,9 @@ public sealed class ComparisonPlan
 
 public sealed class ProjectionPage
 {
+    public const double MinImageZoom = 0.5d;
+    public const double MaxImageZoom = 8d;
+
     public Guid Id { get; init; } = Guid.NewGuid();
 
     public List<PassageBlock> Passages { get; init; } = [];

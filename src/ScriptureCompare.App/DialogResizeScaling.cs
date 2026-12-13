@@ -14,6 +14,13 @@ internal sealed class DialogResizeScaling
     private double _referenceWidth;
     private double _referenceHeight;
     private bool _updating;
+    private bool _keepDefaultScale;
+
+    internal bool KeepDefaultScale
+    {
+        get => _keepDefaultScale;
+        set { if (_keepDefaultScale == value) return; _keepDefaultScale = value; Update(); }
+    }
 
     private DialogResizeScaling(Window window, ScrollViewer viewport, FrameworkElement content, double initialScale)
     {
@@ -28,14 +35,14 @@ internal sealed class DialogResizeScaling
     public static void Attach(Window window, ScrollViewer viewport, FrameworkElement content, double initialScale)
         => _ = new DialogResizeScaling(window, viewport, content, initialScale);
 
-    public static void FitAndAttach(Window window, ScrollViewer viewport, FrameworkElement content,
+    public static DialogResizeScaling FitAndAttach(Window window, ScrollViewer viewport, FrameworkElement content,
         double preferredWidth, double preferredHeight)
     {
         UiScaleService.FitToWorkArea(window, preferredWidth, preferredHeight, 500, 320);
         // When the available screen is smaller than the design size, scale the
         // controls along with the window instead of opening a clipped dialog.
         var initialScale = Math.Min(1, Math.Min(window.Width / preferredWidth, window.Height / preferredHeight));
-        Attach(window, viewport, content, Math.Max(MinimumScale, initialScale));
+        return new DialogResizeScaling(window, viewport, content, Math.Max(MinimumScale, initialScale));
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
@@ -86,7 +93,8 @@ internal sealed class DialogResizeScaling
             var maxFit = Math.Min(
                 availableWidth / _content.MinWidth,
                 availableHeight / _content.MinHeight);
-            var scale = Math.Min(Math.Clamp(_initialScale * ratio, MinimumScale, 2.5), maxFit);
+            var desiredScale = KeepDefaultScale ? 1d : Math.Clamp(_initialScale * ratio, MinimumScale, 2.5);
+            var scale = Math.Min(desiredScale, maxFit);
             scale = Math.Max(0.01, scale);
             UiScaleService.Apply(_content, scale);
 

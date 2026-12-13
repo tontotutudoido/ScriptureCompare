@@ -66,6 +66,10 @@ public partial class CropImageWindow : Window
         var width = _bitmap.PixelWidth * scale;
         var height = _bitmap.PixelHeight * scale;
         _imageRect = new Rect((CropCanvas.ActualWidth - width) / 2, (CropCanvas.ActualHeight - height) / 2, width, height);
+        SourceImage.Width = width;
+        SourceImage.Height = height;
+        Canvas.SetLeft(SourceImage, _imageRect.X);
+        Canvas.SetTop(SourceImage, _imageRect.Y);
         RenderCrop();
     }
 
@@ -142,10 +146,12 @@ public partial class CropImageWindow : Window
             var right = _cropAtDragStart.Right;
             var top = _cropAtDragStart.Top;
             var bottom = _cropAtDragStart.Bottom;
-            if (_dragPart.HasFlag(DragPart.Left)) left = Math.Clamp(left + dx, _imageRect.Left, right - MinimumCropSize);
-            if (_dragPart.HasFlag(DragPart.Right)) right = Math.Clamp(right + dx, left + MinimumCropSize, _imageRect.Right);
-            if (_dragPart.HasFlag(DragPart.Top)) top = Math.Clamp(top + dy, _imageRect.Top, bottom - MinimumCropSize);
-            if (_dragPart.HasFlag(DragPart.Bottom)) bottom = Math.Clamp(bottom + dy, top + MinimumCropSize, _imageRect.Bottom);
+            var minimumWidth = Math.Min(MinimumCropSize, _cropAtDragStart.Width);
+            var minimumHeight = Math.Min(MinimumCropSize, _cropAtDragStart.Height);
+            if (_dragPart.HasFlag(DragPart.Left)) left = Math.Clamp(left + dx, _imageRect.Left, right - minimumWidth);
+            if (_dragPart.HasFlag(DragPart.Right)) right = Math.Clamp(right + dx, left + minimumWidth, _imageRect.Right);
+            if (_dragPart.HasFlag(DragPart.Top)) top = Math.Clamp(top + dy, _imageRect.Top, bottom - minimumHeight);
+            if (_dragPart.HasFlag(DragPart.Bottom)) bottom = Math.Clamp(bottom + dy, top + minimumHeight, _imageRect.Bottom);
             rect = new Rect(left, top, right - left, bottom - top);
         }
 

@@ -54,6 +54,8 @@ public sealed class SermonFileService
             else if (document.FormatVersion >= SnapshotFormatVersion)
                 throw new InvalidDataException("新版投影文件的经文必须完整保留正文快照，请重新选择未捕获的经文后导出。");
         }
+        foreach (var page in document.Pages.Where(page => page.ContentType == PageContentType.HymnImage))
+            ValidateImageZoom(page.ImageZoom);
         var bytes = JsonSerializer.SerializeToUtf8Bytes(document, JsonOptions);
         if (bytes.Length > MaximumFileBytes)
             throw new InvalidDataException("投影文件总量超过 150MB，无法导出。");
@@ -239,8 +241,7 @@ public sealed class SermonFileService
                     throw new InvalidDataException("歌篇图片格式不受支持。");
                 if (!Enum.IsDefined(page.ImageViewMode))
                     throw new InvalidDataException("歌篇图片显示方式无效。");
-                if (!double.IsFinite(page.ImageZoom) || page.ImageZoom is < 0.5 or > 2.0)
-                    throw new InvalidDataException("歌篇图片缩放比例超出允许范围。");
+                ValidateImageZoom(page.ImageZoom);
                 imageBytes += page.ImageData.Length;
                 if (imageBytes > 100L * 1024 * 1024)
                     throw new InvalidDataException("聚会文件中的歌篇图片总量超过 100MB。");
@@ -252,6 +253,12 @@ public sealed class SermonFileService
     {
         if (!double.IsFinite(value) || value is < -48 or > 48)
             throw new InvalidDataException("页面字号补正超出允许范围。");
+    }
+
+    private static void ValidateImageZoom(double value)
+    {
+        if (!double.IsFinite(value) || value < ProjectionPage.MinImageZoom || value > ProjectionPage.MaxImageZoom)
+            throw new InvalidDataException("歌篇图片缩放比例超出允许范围。");
     }
 
     private static void ValidateSnapshot(SermonPassageDocument passage, ref long textCharacters)

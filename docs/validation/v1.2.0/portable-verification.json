@@ -1,0 +1,16 @@
+{
+  "product": "ScriptureCompare",
+  "version": "1.2.0",
+  "zip": "D:\\圣经投影\\release\\phase1-v1.2.0\\ScriptureCompare-1.2.0-Windows-x64.zip",
+  "zip_bytes": 331399451,
+  "zip_sha256": "1826e2e25e27d957a05b50204a6eb15b531b6fce9a2b1c91825d71ab65cc2c82",
+  "files_verified": 655,
+  "all_crc_checks_passed": true,
+  "all_file_hashes_match": true,
+  "installer_executed": false,
+  "application_executed": false,
+  "build_record": "D:\\圣经投影\\obj\\phase1-v1.2.0-installer\\build-result.json",
+  "manifest": "D:\\圣经投影\\release\\phase1-v1.2.0\\ScriptureCompare-1.2.0-INSTALL-MANIFEST.json",
+  "payload": "D:\\圣经投影\\release\\phase1-v1.2.0\\payload",
+  "checksum_file": "D:\\圣经投影\\release\\phase1-v1.2.0\\SHA256SUMS.txt"
+}

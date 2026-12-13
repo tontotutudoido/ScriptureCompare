@@ -15,6 +15,38 @@ internal sealed class StartupOptions
     public string? ProfileDirectory { get; }
     public string? HymnLibraryDirectory => ProfileDirectory is null ? null : Path.Combine(ProfileDirectory, "hymns");
 
+    internal static bool IsAcceptanceBuild
+    {
+        get
+        {
+#if ACCEPTANCE_BUILD
+            return true;
+#else
+            return false;
+#endif
+        }
+    }
+
+    internal static StartupOptions ForApplication(string[] arguments)
+    {
+        var options = Parse(arguments);
+        if (IsAcceptanceBuild && options.ProfileDirectory is null)
+            return Parse(["--profile-directory", Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), AcceptanceProfileName)]);
+        return options;
+    }
+
+    internal static string AcceptanceProfileName
+    {
+        get
+        {
+#if ACCEPTANCE_LAYOUT_BUILD
+            return "ScriptureCompare-Acceptance-Layout";
+#else
+            return "ScriptureCompare-Acceptance";
+#endif
+        }
+    }
+
     public static StartupOptions Parse(string[] arguments)
     {
         ArgumentNullException.ThrowIfNull(arguments);

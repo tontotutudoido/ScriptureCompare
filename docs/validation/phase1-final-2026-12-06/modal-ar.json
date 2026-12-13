@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "language": "ar",
+  "confirm": false,
+  "callbackCount": 0,
+  "actualOwnedModalEntry": true,
+  "actualSingleScreenSurface": true,
+  "physicalInputTested": false,
+  "originalHandle": 2492240,
+  "returnedToOriginalFullscreen": true,
+  "backDidNotCommit": true,
+  "isolatedProfile": true
+}

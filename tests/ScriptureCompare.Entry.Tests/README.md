@@ -42,4 +42,6 @@ dotnet run --project tests/ScriptureCompare.Entry.Tests/ScriptureCompare.Entry.T
 
 调试删除流程时可明确传入`--delete-only`，仅运行独立删除及重启用例；此时摘要中`cases`为空、`liveLanguageSwitchVerified`为false，不代表完整入口验收通过。
 
+检查新目录结构中的附带示例首次启动，可单独传入 `--bundled-first-use-only`，并将待测程序路径指向 `payload/app/ScriptureCompare.exe`。此模式要求 `payload/resources/bibles/` 中恰有 `cmn-cu89s_usfm.zip` 一个 ZIP，`payload/` 与 `payload/app/` 没有 ZIP。它在 `obj/structured-entry-tests/runs/` 新建全新隔离资料，仅预先确认声明，不预建译本列表；通过实际 EXE 的报告窗口确认导入，检查当前译本、管理副本、报告、原样本哈希，以及同资料正常重启不再重复报告。它不读写正常用户资料，不运行安装器，不启动投影；结果仅适用于该附带示例和被测目录结构，不代表全部首次导入或安装场景已验收。
+
 不覆盖实际安装/升级/卸载、安装后快捷方式与注册信息、首次交互导入、文件选择器、干净 Windows 或双屏现场投影。

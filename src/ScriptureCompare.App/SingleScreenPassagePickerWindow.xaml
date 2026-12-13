@@ -8,6 +8,8 @@
         ShowInTaskbar="False" Topmost="True" Background="{StaticResource PageBrush}"
         PreviewKeyDown="Window_PreviewKeyDown">
     <Window.Resources>
+        <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="pack://application:,,,/ScriptureCompare;component/VerseChoiceResources.xaml" /></ResourceDictionary.MergedDictionaries>
         <DataTemplate x:Key="WrappedChoiceText">
             <TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center" />
         </DataTemplate>
@@ -27,9 +29,10 @@
             <Setter Property="Padding" Value="10" />
             <Setter Property="Margin" Value="4" />
         </Style>
+        </ResourceDictionary>
     </Window.Resources>
 
-    <ScrollViewer x:Name="ContentScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+    <ScrollViewer x:Name="ContentScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
     <Grid x:Name="ContentRoot" Margin="18" MinWidth="918" MinHeight="420">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -38,12 +41,19 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <TextBlock Text="{local:Loc '点击选择经文'}" FontSize="25" FontWeight="SemiBold" />
+        <DockPanel Grid.Row="0">
+            <Button x:Name="BackButton" DockPanel.Dock="Left" Content="{local:Loc '← 返回上一步'}"
+                    ContentTemplate="{StaticResource WrappedChoiceText}" Visibility="Collapsed" MinHeight="42"
+                    MaxWidth="260" Margin="0,0,16,0" Click="Back_Click" />
+            <TextBlock x:Name="PickerTitle" Text="{local:Loc '点击选择经文'}" FontSize="25" FontWeight="SemiBold"
+                       VerticalAlignment="Center" TextWrapping="Wrap" />
+        </DockPanel>
         <Border Grid.Row="1" Background="{StaticResource AccentSoftBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="12,8" Margin="0,12,0,10">
             <TextBlock x:Name="SelectionPathText" Text="{local:Loc '请先选择书卷分组'}" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" TextWrapping="Wrap" />
         </Border>
 
-        <Grid Grid.Row="2">
+        <Grid x:Name="ChoiceGrid" Grid.Row="2">
+            <Grid.RowDefinitions><RowDefinition Height="42" /><RowDefinition Height="*" /></Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="168" />
                 <ColumnDefinition Width="1.35*" />
@@ -52,13 +62,13 @@
                 <ColumnDefinition Width="1.15*" />
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Style="{StaticResource ColumnBorder}">
+            <Border x:Name="TestamentColumn" Grid.Column="0" Grid.RowSpan="2" Style="{StaticResource ColumnBorder}">
                 <DockPanel>
                     <TextBlock Text="{local:Loc '1　书卷分组'}" DockPanel.Dock="Top" FontWeight="Bold" FontSize="17" Margin="4,2,4,8" TextWrapping="Wrap" />
                     <StackPanel x:Name="TestamentPanel" />
                 </DockPanel>
             </Border>
-            <Border Grid.Column="1" Style="{StaticResource ColumnBorder}">
+            <Border x:Name="BookColumn" Grid.Column="1" Grid.RowSpan="2" Style="{StaticResource ColumnBorder}">
                 <DockPanel>
                     <TextBlock Text="{local:Loc '2　书卷'}" DockPanel.Dock="Top" FontWeight="Bold" FontSize="17" Margin="4,2,4,8" />
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -66,7 +76,7 @@
                     </ScrollViewer>
                 </DockPanel>
             </Border>
-            <Border Grid.Column="2" Style="{StaticResource ColumnBorder}">
+            <Border x:Name="ChapterColumn" Grid.Column="2" Grid.RowSpan="2" Style="{StaticResource ColumnBorder}">
                 <DockPanel>
                     <TextBlock Text="{local:Loc '3　章'}" DockPanel.Dock="Top" FontWeight="Bold" FontSize="17" Margin="4,2,4,8" />
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -74,10 +84,12 @@
                     </ScrollViewer>
                 </DockPanel>
             </Border>
-            <Border Grid.Column="3" Style="{StaticResource ColumnBorder}">
+            <local:VerseDisplaySwitch x:Name="VerseModeSwitch" Grid.Column="3" Grid.ColumnSpan="2" HorizontalAlignment="Right"
+                                      Margin="4,0,4,4" ModeChanged="VerseDisplayMode_Changed" />
+            <Border x:Name="StartVerseColumn" Grid.Column="3" Grid.Row="1" Style="{StaticResource ColumnBorder}">
                 <DockPanel>
                     <TextBlock Text="{local:Loc '4　起始节'}" DockPanel.Dock="Top" FontWeight="Bold" FontSize="17" Margin="4,2,4,8" TextWrapping="Wrap" />
-                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ScrollViewer x:Name="StartVerseScroll" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled" ScrollChanged="VerseChoicesScroll_Changed">
                         <StackPanel>
                             <Button x:Name="WholeChapterButton" Content="{local:Loc '整章'}" Visibility="Collapsed"
                                     ContentTemplate="{StaticResource WrappedChoiceText}"
@@ -88,18 +100,16 @@
                     </ScrollViewer>
                 </DockPanel>
             </Border>
-            <Border Grid.Column="4" Style="{StaticResource ColumnBorder}">
+            <Border x:Name="EndVerseColumn" Grid.Column="4" Grid.Row="1" Style="{StaticResource ColumnBorder}">
                 <DockPanel>
                     <TextBlock Text="{local:Loc '5　结束节'}" DockPanel.Dock="Top" FontWeight="Bold" FontSize="17" Margin="4,2,4,8" TextWrapping="Wrap" />
-                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                        <StackPanel>
-                            <Button x:Name="SingleVerseButton" Visibility="Collapsed"
-                                    Style="{StaticResource PrimaryButton}" MinHeight="48" FontSize="16"
-                                    Margin="4,4,4,14" Click="SingleVerse_Click">
-                                <TextBlock Text="{local:Loc '无（只显示单节）'}" TextWrapping="Wrap" TextAlignment="Center" />
-                            </Button>
-                            <WrapPanel x:Name="EndVersePanel" />
-                        </StackPanel>
+                    <StackPanel x:Name="SingleVerseActions" DockPanel.Dock="Top" Visibility="Collapsed">
+                        <Button x:Name="SingleVerseButton" Style="{StaticResource PrimaryButton}" MinHeight="48" FontSize="16"
+                                ContentTemplate="{StaticResource WrappedChoiceText}" Margin="4,4,4,10" Click="SingleVerse_Click" />
+                        <Border Height="1" Background="{StaticResource BorderBrush}" Margin="4,0,4,8" />
+                    </StackPanel>
+                    <ScrollViewer x:Name="EndVerseScroll" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled" ScrollChanged="VerseChoicesScroll_Changed">
+                        <StackPanel><WrapPanel x:Name="EndVersePanel" /><Border x:Name="EndVerseTail" Height="0" IsHitTestVisible="False" /></StackPanel>
                     </ScrollViewer>
                 </DockPanel>
             </Border>

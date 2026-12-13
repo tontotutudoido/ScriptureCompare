@@ -1,0 +1,96 @@
+{
+  "scenario": "rapid-targets",
+  "passed": true,
+  "failure": null,
+  "configuredMilliseconds": 120,
+  "firstObservedChangeMilliseconds": 126.6901,
+  "settledMillisecondsAfterLastRequest": 139.2082,
+  "immediateTargets": true,
+  "observedIntermediate": true,
+  "complete": true,
+  "requestedTarget": 1.8,
+  "samples": [
+    {
+      "milliseconds": 16.909,
+      "zoom": 1,
+      "target": 1.2,
+      "active": true
+    },
+    {
+      "milliseconds": 31.8088,
+      "zoom": 1,
+      "target": 1.4,
+      "active": true
+    },
+    {
+      "milliseconds": 47.8068,
+      "zoom": 1,
+      "target": 1.4,
+      "active": true
+    },
+    {
+      "milliseconds": 64.7301,
+      "zoom": 1,
+      "target": 1.6,
+      "active": true
+    },
+    {
+      "milliseconds": 80.9478,
+      "zoom": 1,
+      "target": 1.8,
+      "active": true
+    },
+    {
+      "milliseconds": 95.163,
+      "zoom": 1,
+      "target": 1.8,
+      "active": true
+    },
+    {
+      "milliseconds": 111.1915,
+      "zoom": 1,
+      "target": 1.8,
+      "active": true
+    },
+    {
+      "milliseconds": 126.6901,
+      "zoom": 1.465173782903711,
+      "target": 1.8,
+      "active": true
+    },
+    {
+      "milliseconds": 156.5329,
+      "zoom": 1.6103628735114581,
+      "target": 1.8,
+      "active": true
+    },
+    {
+      "milliseconds": 172.775,
+      "zoom": 1.759530146870477,
+      "target": 1.8,
+      "active": true
+    },
+    {
+      "milliseconds": 189.205,
+      "zoom": 1.759530146870477,
+      "target": 1.8,
+      "active": true
+    },
+    {
+      "milliseconds": 204.3451,
+      "zoom": 1.7992491956477972,
+      "target": 1.8,
+      "active": true
+    },
+    {
+      "milliseconds": 220.1358,
+      "zoom": 1.8,
+      "target": 1.8,
+      "active": false
+    }
+  ],
+  "physicalInputTested": false,
+  "productionStartupInvoked": false,
+  "normalProfileUsed": false,
+  "measurementScope": "Observed WPF clock on an owned native window on this computer; scheduling/refresh can add wall-clock delay."
+}

@@ -17,6 +17,8 @@ public partial class PassagePickerWindow : Window
     private int? _startVerse;
     private int? _endVerse;
     private bool _wholeChapter;
+    private int _versePresentationRevision;
+    private bool _initialEndPositionPending;
 
     public PassagePickerWindow(IBible bible, PassageBlock? existing = null)
     {
@@ -28,6 +30,7 @@ public partial class PassagePickerWindow : Window
             DialogResizeScaling.FitAndAttach(this, ContentScroll, ContentRoot, 920, 700);
         };
         _bible = bible;
+        ChoicesPanel.SizeChanged += (_, _) => UpdateEndTail();
         Title = UiText.F("选择经文 — {0}", bible.Title);
         existing = PassagePickerSeed.ForBible(bible, existing);
         if (existing is not null)
@@ -43,14 +46,20 @@ public partial class PassagePickerWindow : Window
         }
 
         ShowStep();
+        Loaded += (_, _) => { if (_initialEndPositionPending) RequestInitialEndPosition(); };
     }
 
     public PassageBlock? Result { get; private set; }
 
     private void ShowStep()
     {
+        _versePresentationRevision++;
         ChoicesPanel.Children.Clear();
+        VerseModeSwitch.Visibility = IsVerseStep ? Visibility.Visible : Visibility.Hidden;
+        VerseChoicePresentation.SetRows(ChoicesPanel, ChoicesScroll, _step == PickerStep.EndVerse || IsVerseStep && VerseModeSwitch.IsDetailed);
         WholeChapterButton.Visibility = Visibility.Collapsed;
+        SingleVerseActions.Visibility = _step == PickerStep.EndVerse ? Visibility.Visible : Visibility.Collapsed;
+        if (_step != PickerStep.EndVerse) EndVerseTail.Height = 0;
         BackButton.Visibility = _step == PickerStep.Testament ? Visibility.Hidden : Visibility.Visible;
         ConfirmButton.Visibility = _step == PickerStep.Confirm ? Visibility.Visible : Visibility.Collapsed;
         StepCounter.Text = _step == PickerStep.Confirm ? UiText.T("确认") : UiText.F("第 {0}/5 步", (int)_step + 1);
@@ -93,18 +102,19 @@ public partial class PassagePickerWindow : Window
                 foreach (var verse in _bible.GetChapter(_book.Id, _chapter!.Value))
                 {
                     var captured = verse.Number;
-                    AddChoice(UiText.F("第{0}节", verse.Label), () => SelectStartVerse(captured));
+                    AddVerseChoice(UiText.F("第{0}节", verse.Label), verse, () => SelectStartVerse(captured), _startVerse == verse.Number);
                 }
                 break;
             case PickerStep.EndVerse:
                 StepTitle.Text = UiText.T("选择结束节");
                 StepHelp.Text = UiText.T("展示单节请选择“无”；展示范围请选择结束节。");
                 var firstVerse = _bible.GetChapter(_book!.Id, _chapter!.Value).First(verse => verse.Number == _startVerse);
-                AddChoice(UiText.F("无（只显示第{0}节）", firstVerse.Label), () => SelectEndVerse(firstVerse.EndNumber), wide: true, primary: true);
-                foreach (var verse in _bible.GetChapter(_book!.Id, _chapter!.Value).Where(verse => verse.Number > _startVerse))
+                SingleVerseButton.Content = UiText.F("无（只显示第{0}节）", firstVerse.Label);
+                foreach (var verse in _bible.GetChapter(_book!.Id, _chapter!.Value))
                 {
                     var captured = verse.EndNumber;
-                    AddChoice(UiText.F("到第{0}节", verse.Label), () => SelectEndVerse(captured));
+                    AddVerseChoice(UiText.F("第{0}节", verse.Label), verse, () => SelectEndVerse(captured), _endVerse == verse.EndNumber,
+                        contextOnly: verse.Number <= _startVerse, isStart: verse.Number == _startVerse);
                 }
                 break;
             case PickerStep.Confirm:
@@ -117,6 +127,54 @@ public partial class PassagePickerWindow : Window
                 break;
             default:
                 throw new InvalidOperationException(UiText.T("未知的经文选择步骤。"));
+        }
+    }
+
+    private bool IsVerseStep => _step is PickerStep.StartVerse or PickerStep.EndVerse;
+
+    private void VerseDisplayMode_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_bible is null || !IsVerseStep) return;
+        var anchor = VerseChoicePresentation.Capture(ChoicesPanel, ChoicesScroll);
+        // ShowStep redraws only choices from the current state; no selection
+        // method is called and the switch itself keeps keyboard focus.
+        ShowStep();
+        var revision = _versePresentationRevision;
+        VerseChoicePresentation.Restore(ChoicesPanel, ChoicesScroll, anchor, () => revision == _versePresentationRevision);
+    }
+
+    private void VerseChoicesScroll_Changed(object sender, ScrollChangedEventArgs e)
+    {
+        if (e.ViewportWidthChange != 0 && IsVerseStep)
+            VerseChoicePresentation.SetRows(ChoicesPanel, ChoicesScroll, _step == PickerStep.EndVerse || VerseModeSwitch.IsDetailed);
+        if (ChoicesPanel is not null && EndVerseTail is not null) UpdateEndTail();
+    }
+
+    private void UpdateEndTail() => VerseChoicePresentation.ReserveLastRowAtTop(ChoicesPanel, ChoicesScroll, EndVerseTail, _step == PickerStep.EndVerse);
+
+    private void AddVerseChoice(string label, BibleVerse verse, Action action, bool selected, bool contextOnly = false, bool isStart = false)
+    {
+        var button = AddChoice(isStart ? label + " · " + UiText.T("起始节") : label, action);
+        VerseChoicePresentation.Mark(button, verse.Number);
+        if (VerseModeSwitch.IsDetailed) VerseChoicePresentation.ShowText(button, verse.Label, verse.Text, isStart);
+        System.Windows.Automation.AutomationProperties.SetName(button,
+            label + (isStart ? " · " + UiText.T("起始节") : "") + (VerseModeSwitch.IsDetailed ? " " + verse.Text : ""));
+        if (contextOnly)
+        {
+            button.ClearValue(BackgroundProperty);
+            button.ClearValue(ForegroundProperty);
+            button.ClearValue(BorderBrushProperty);
+            button.ClearValue(FontWeightProperty);
+            button.Style = (Style)FindResource("ContextVerseButton");
+            button.IsEnabled = false;
+            button.Focusable = false;
+            button.IsTabStop = false;
+            return;
+        }
+        if (selected)
+        {
+            button.SetResourceReference(BackgroundProperty, "AccentSoftBrush");
+            button.SetResourceReference(BorderBrushProperty, "AccentBrush");
         }
     }
 
@@ -160,6 +218,7 @@ public partial class PassagePickerWindow : Window
         _wholeChapter = false;
         _step = PickerStep.EndVerse;
         ShowStep();
+        RequestInitialEndPosition();
     }
 
     private void SelectEndVerse(int verse)
@@ -180,7 +239,7 @@ public partial class PassagePickerWindow : Window
         ShowStep();
     }
 
-    private void AddChoice(string text, Action action, bool wide = false, bool primary = false)
+    private Button AddChoice(string text, Action action, bool wide = false, bool primary = false)
     {
         var button = new Button
         {
@@ -199,6 +258,7 @@ public partial class PassagePickerWindow : Window
         }
         button.Click += Choice_Click;
         ChoicesPanel.Children.Add(button);
+        return button;
     }
 
     private void AddSummary(PassageSelection selection)
@@ -242,7 +302,7 @@ public partial class PassagePickerWindow : Window
 
     private void Choice_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is Button { Tag: Action action })
+        if (sender is Button { IsEnabled: true, Tag: Action action })
         {
             action();
         }
@@ -260,6 +320,25 @@ public partial class PassagePickerWindow : Window
             _ => PickerStep.Testament
         };
         ShowStep();
+        if (_step == PickerStep.EndVerse) RequestInitialEndPosition();
+    }
+
+    private void SingleVerse_Click(object sender, RoutedEventArgs e)
+    {
+        if (_step != PickerStep.EndVerse || _book is null || _chapter is null || _startVerse is null) return;
+        var verse = _bible.GetChapter(_book.Id, _chapter.Value).First(item => item.Number == _startVerse.Value);
+        SelectEndVerse(verse.EndNumber);
+    }
+
+    private void RequestInitialEndPosition()
+    {
+        if (_step != PickerStep.EndVerse || _startVerse is null) return;
+        _initialEndPositionPending = true;
+        if (!IsLoaded && ChoicesScroll.ViewportHeight <= 0) return;
+        _initialEndPositionPending = false;
+        var revision = _versePresentationRevision;
+        VerseChoicePresentation.Restore(ChoicesPanel, ChoicesScroll, new VerseChoicePresentation.Anchor(_startVerse.Value, 0),
+            () => revision == _versePresentationRevision && _step == PickerStep.EndVerse);
     }
 
     private void Cancel_Click(object sender, RoutedEventArgs e)

@@ -1,0 +1,80 @@
+{
+  "production_source": "installer/ScriptureCompare.nsi",
+  "production_source_sha256": "69be2687e6c25620ae52cecf2d48820f42b73db09cf8b0ed3d93fcb4ee2ed8b9",
+  "production_source_unchanged_during_check": true,
+  "desktop_control_flow": {
+    "default_selected": true,
+    "user_may_uncheck": true,
+    "application_working_directory_checked": true,
+    "cleanup_requires_recorded_ownership": true,
+    "paths": [
+      {
+        "case": "fresh_default",
+        "selected": true,
+        "shortcut_instruction_reached": true,
+        "ownership_flag_instruction_reached": true,
+        "uninstall_shortcut_delete_reached": true,
+        "passed": true
+      },
+      {
+        "case": "user_unchecked",
+        "selected": false,
+        "shortcut_instruction_reached": false,
+        "ownership_flag_instruction_reached": false,
+        "uninstall_shortcut_delete_reached": false,
+        "passed": true
+      }
+    ]
+  },
+  "old_optional_default_detected": true,
+  "channels": [
+    {
+      "channel": "stable",
+      "compiled": true,
+      "preprocessed_identity_checked": true,
+      "default_install_directory": "$LOCALAPPDATA\\Programs\\ScriptureCompare",
+      "product_key": "Software\\ScriptureCompare\\Stable",
+      "shortcut_name": "ScriptureCompare",
+      "user_facing_installer_and_registered_names_checked": true,
+      "profile_arguments_checked": false,
+      "structured_executable_paths_checked": true,
+      "compile_only_package": "obj\\installer-desktop-tests\\95bf4ef713b34d72a88ff28277e122ac\\stable-compile-only-never-run.exe",
+      "sha256": "03182578f45060437b7bd4cebf0f1aded687df15b11971249152fae426c5b035",
+      "executable_run": false
+    },
+    {
+      "channel": "acceptance",
+      "compiled": true,
+      "preprocessed_identity_checked": true,
+      "default_install_directory": "$LOCALAPPDATA\\Programs\\ScriptureCompare-Acceptance",
+      "product_key": "Software\\ScriptureCompare\\Acceptance",
+      "shortcut_name": "ScriptureCompare Acceptance",
+      "user_facing_installer_and_registered_names_checked": true,
+      "profile_arguments_checked": true,
+      "structured_executable_paths_checked": true,
+      "compile_only_package": "obj\\installer-desktop-tests\\95bf4ef713b34d72a88ff28277e122ac\\acceptance-compile-only-never-run.exe",
+      "sha256": "6b017460237ce931d25ce1929c20aa6ff5994b24dfba057d67da7c63a4478d85",
+      "executable_run": false
+    },
+    {
+      "channel": "acceptance-layout",
+      "compiled": true,
+      "preprocessed_identity_checked": true,
+      "default_install_directory": "$LOCALAPPDATA\\Programs\\ScriptureCompare-Acceptance-Layout",
+      "product_key": "Software\\ScriptureCompare\\Acceptance-Layout",
+      "shortcut_name": "圣经投影（测试版）",
+      "user_facing_installer_and_registered_names_checked": true,
+      "profile_arguments_checked": true,
+      "structured_executable_paths_checked": true,
+      "compile_only_package": "obj\\installer-desktop-tests\\95bf4ef713b34d72a88ff28277e122ac\\acceptance-layout-compile-only-never-run.exe",
+      "sha256": "5811087785fa66d34f35eea38256215cfe471a944e8debae381262c2d9e7ef06",
+      "executable_run": false
+    }
+  ],
+  "compiler_sha256": "4ec390d0f96f9728507fbc2f4e91311dd90bfc6c8ddfe2159357b3651ae151c0",
+  "installer_executed": false,
+  "uninstaller_executed": false,
+  "shortcut_or_registry_writes_executed": false,
+  "real_installer_checkbox_clicks_tested": false,
+  "all_static_and_compilation_checks_passed": true
+}

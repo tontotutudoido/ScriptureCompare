@@ -18,6 +18,10 @@ public sealed class DisplaySettings
     // Missing in older settings. The app then chooses a supported system UI language.
     public string? UiLanguage { get; set; }
 
+    // Missing in older settings: show the newly introduced notice once, then
+    // remember only an explicit acknowledgement by this local profile.
+    public bool HasAcknowledgedDeclaration { get; set; }
+
     public WindowPlacementSettings? MainWindowPlacement { get; set; }
 }
 

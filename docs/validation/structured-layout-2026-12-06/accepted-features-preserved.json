@@ -1,0 +1,22 @@
+{
+  "src/ScriptureCompare.App/PassagePickerWindow.xaml": true,
+  "src/ScriptureCompare.App/PassagePickerWindow.xaml.cs": true,
+  "src/ScriptureCompare.App/SingleScreenPassagePickerWindow.xaml": true,
+  "src/ScriptureCompare.App/SingleScreenPassagePickerWindow.xaml.cs": true,
+  "src/ScriptureCompare.App/VerseDisplaySwitch.xaml": true,
+  "src/ScriptureCompare.App/VerseDisplaySwitch.xaml.cs": true,
+  "src/ScriptureCompare.App/VerseChoicePresentation.cs": true,
+  "src/ScriptureCompare.App/VerseChoiceResources.xaml": true,
+  "src/ScriptureCompare.App/ImageNavigation.cs": true,
+  "src/ScriptureCompare.App/MainWindow.ImageNavigation.cs": true,
+  "src/ScriptureCompare.App/ProjectionWindow.ImageNavigation.cs": true,
+  "src/ScriptureCompare.App/ProjectionWindow.xaml.cs": true,
+  "src/ScriptureCompare.App/MainWindow.xaml.cs": true,
+  "src/ScriptureCompare.App/CropImageWindow.xaml": true,
+  "src/ScriptureCompare.App/CropImageWindow.xaml.cs": true,
+  "src/ScriptureCompare.App/HymnLibraryWindow.xaml": true,
+  "src/ScriptureCompare.App/HymnLibraryWindow.xaml.cs": true,
+  "src/ScriptureCompare.App/ScriptureLayoutEngine.cs": true,
+  "src/ScriptureCompare.Core/BibleModels.cs": true,
+  "src/ScriptureCompare.Core/SermonFileService.cs": true
+}

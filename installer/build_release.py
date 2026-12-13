@@ -109,7 +109,7 @@ def main():
                                              '-c', 'Release', '-r', metadata['runtime'], '--self-contained', 'true',
                                              '--ignore-failed-sources', '-p:NuGetAudit=false', '-p:PublishSingleFile=false',
                                              '-p:IncludeNativeLibrariesForSelfExtract=false', '-p:EnableCompressionInSingleFile=false',
-                                             '-p:DebugType=None', '-p:DebugSymbols=false', '-o', str(payload)])
+                                             '-p:DebugType=None', '-p:DebugSymbols=false', '-o', str(payload / 'app')])
     run_step('Prepare and verify release resources', [python, 'installer/prepare_payload.py', '--payload', str(payload)])
     run_step('Compile installer', [python, 'installer/build_installer.py', '--payload', str(payload)])
     run_step('Statically verify installer', [python, 'installer/verify_installer.py', '--sevenzip', str(sevenzip)])

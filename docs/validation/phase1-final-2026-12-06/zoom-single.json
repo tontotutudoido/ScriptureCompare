@@ -1,0 +1,72 @@
+{
+  "scenario": "single-target",
+  "passed": true,
+  "failure": null,
+  "configuredMilliseconds": 120,
+  "firstObservedChangeMilliseconds": 30.7687,
+  "settledMillisecondsAfterLastRequest": 144.8702,
+  "immediateTargets": true,
+  "observedIntermediate": true,
+  "complete": true,
+  "requestedTarget": 1.4,
+  "samples": [
+    {
+      "milliseconds": 16.1951,
+      "zoom": 1,
+      "target": 1.4,
+      "active": true
+    },
+    {
+      "milliseconds": 30.7687,
+      "zoom": 1.1427656992082351,
+      "target": 1.4,
+      "active": true
+    },
+    {
+      "milliseconds": 46.6492,
+      "zoom": 1.1427656992082351,
+      "target": 1.4,
+      "active": true
+    },
+    {
+      "milliseconds": 62.3841,
+      "zoom": 1.3086681062457626,
+      "target": 1.4,
+      "active": true
+    },
+    {
+      "milliseconds": 77.7135,
+      "zoom": 1.3559180780989604,
+      "target": 1.4,
+      "active": true
+    },
+    {
+      "milliseconds": 98.1539,
+      "zoom": 1.3559180780989604,
+      "target": 1.4,
+      "active": true
+    },
+    {
+      "milliseconds": 113.6231,
+      "zoom": 1.3975851594187154,
+      "target": 1.4,
+      "active": true
+    },
+    {
+      "milliseconds": 129.3242,
+      "zoom": 1.3999398573601063,
+      "target": 1.4,
+      "active": true
+    },
+    {
+      "milliseconds": 144.7034,
+      "zoom": 1.4,
+      "target": 1.4,
+      "active": false
+    }
+  ],
+  "physicalInputTested": false,
+  "productionStartupInvoked": false,
+  "normalProfileUsed": false,
+  "measurementScope": "Observed WPF clock on an owned native window on this computer; scheduling/refresh can add wall-clock delay."
+}

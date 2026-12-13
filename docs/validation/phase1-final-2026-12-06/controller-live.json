@@ -1,0 +1,258 @@
+{
+  "scenario": "controller-live-and-preview",
+  "passed": true,
+  "failure": null,
+  "configuredMilliseconds": 120,
+  "requests": [
+    {
+      "index": 0,
+      "direction": -1,
+      "scheduledMilliseconds": 0,
+      "startedMilliseconds": 0.001,
+      "returnedMilliseconds": 2.9656,
+      "callMilliseconds": 2.9646,
+      "expectedTarget": 0.95,
+      "targetImmediate": true
+    },
+    {
+      "index": 1,
+      "direction": -1,
+      "scheduledMilliseconds": 24,
+      "startedMilliseconds": 26.204,
+      "returnedMilliseconds": 28.511,
+      "callMilliseconds": 2.3069999999999986,
+      "expectedTarget": 0.9,
+      "targetImmediate": true
+    },
+    {
+      "index": 2,
+      "direction": 1,
+      "scheduledMilliseconds": 48,
+      "startedMilliseconds": 57.5965,
+      "returnedMilliseconds": 60.0465,
+      "callMilliseconds": 2.450000000000003,
+      "expectedTarget": 0.95,
+      "targetImmediate": true
+    },
+    {
+      "index": 3,
+      "direction": -1,
+      "scheduledMilliseconds": 72,
+      "startedMilliseconds": 75.297,
+      "returnedMilliseconds": 77.7043,
+      "callMilliseconds": 2.4073000000000064,
+      "expectedTarget": 0.9,
+      "targetImmediate": true
+    }
+  ],
+  "samples": [
+    {
+      "milliseconds": 28.5158,
+      "zooms": [
+        1,
+        1
+      ],
+      "targets": [
+        0.9,
+        0.9
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    {
+      "milliseconds": 41.8249,
+      "zooms": [
+        1,
+        1
+      ],
+      "targets": [
+        0.9,
+        0.9
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    {
+      "milliseconds": 60.0501,
+      "zooms": [
+        0.9654616421053049,
+        0.9658357307496048
+      ],
+      "targets": [
+        0.95,
+        0.95
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    {
+      "milliseconds": 77.7086,
+      "zooms": [
+        0.9654616421053049,
+        0.9658357307496048
+      ],
+      "targets": [
+        0.9,
+        0.9
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    {
+      "milliseconds": 90.3502,
+      "zooms": [
+        0.9654616421053049,
+        0.9658357307496048
+      ],
+      "targets": [
+        0.9,
+        0.9
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    {
+      "milliseconds": 105.7531,
+      "zooms": [
+        0.9654616421053049,
+        0.9658357307496048
+      ],
+      "targets": [
+        0.9,
+        0.9
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    {
+      "milliseconds": 121.4926,
+      "zooms": [
+        0.9270639752760033,
+        0.9273835663648996
+      ],
+      "targets": [
+        0.9,
+        0.9
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    {
+      "milliseconds": 137.3823,
+      "zooms": [
+        0.9151534478939647,
+        0.9153350554014823
+      ],
+      "targets": [
+        0.9,
+        0.9
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    {
+      "milliseconds": 152.6841,
+      "zooms": [
+        0.9151534478939647,
+        0.9153350554014823
+      ],
+      "targets": [
+        0.9,
+        0.9
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    {
+      "milliseconds": 168.3241,
+      "zooms": [
+        0.9029115952122704,
+        0.9029564236675741
+      ],
+      "targets": [
+        0.9,
+        0.9
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    {
+      "milliseconds": 184.4446,
+      "zooms": [
+        0.9007364411336367,
+        0.9007517113450705
+      ],
+      "targets": [
+        0.9,
+        0.9
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    {
+      "milliseconds": 200.3243,
+      "zooms": [
+        0.9007364411336367,
+        0.9007517113450705
+      ],
+      "targets": [
+        0.9,
+        0.9
+      ],
+      "active": [
+        true,
+        true
+      ]
+    },
+    {
+      "milliseconds": 215.2724,
+      "zooms": [
+        0.9,
+        0.9
+      ],
+      "targets": [
+        0.9,
+        0.9
+      ],
+      "active": [
+        false,
+        false
+      ]
+    }
+  ],
+  "firstObservedChangeMilliseconds": 60.0501,
+  "settledMillisecondsAfterLastRequest": 139.9754,
+  "settledMillisecondsAfterLastReturn": 137.56810000000002,
+  "withinSuggested180Milliseconds": true,
+  "targetsImmediate": true,
+  "intermediate": true,
+  "identitiesKept": true,
+  "complete": true,
+  "physicalInputTested": false,
+  "productionStartupInvoked": false,
+  "normalProfileUsed": false,
+  "fullscreenInvoked": false,
+  "measurementScope": "Actual MainWindow.AdjustPageScale, including isolated settings persistence and live/preview notification; observed on owned non-fullscreen HWNDs. Hardware input and external displays are not tested."
+}

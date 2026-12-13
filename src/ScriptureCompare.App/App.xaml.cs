@@ -23,7 +23,7 @@ public partial class App : Application
 
         try
         {
-            var options = StartupOptions.Parse(e.Args);
+            var options = StartupOptions.ForApplication(e.Args);
             var store = new LocalDataStore(options.ProfileDirectory);
             var settings = store.LoadSettings();
             UiText.Initialize(settings.UiLanguage);
@@ -54,6 +54,7 @@ public partial class App : Application
             window.Show();
             _singleInstance.StartListening(request =>
                 _ = Dispatcher.InvokeAsync(() => ActivatePrimaryWindow(window, request)));
+            window.ShowInitialDeclarationIfNeeded();
         }
         catch (Exception exception)
         {
@@ -140,33 +141,7 @@ public partial class App : Application
         window.Focus();
     }
 
-    private static string[] FindBibleCandidates()
-    {
-        var directory = FindBibleDirectory();
-        return Directory.GetFiles(directory)
-            .Where(BibleImportService.IsCandidate)
-            .Where(path => !Path.GetExtension(path).Equals(".txt", StringComparison.OrdinalIgnoreCase) ||
-                Path.GetFileNameWithoutExtension(path).EndsWith("_vpl", StringComparison.OrdinalIgnoreCase))
-            .OrderBy(path => Path.GetFileName(path), StringComparer.CurrentCultureIgnoreCase)
-            .ToArray();
-
-    }
-
-    private static string FindBibleDirectory()
-    {
-        // `dotnet run` executes from the project's bin directory; the source root
-        // is where developers place the Bible. Published programs use their own directory.
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-        {
-            if (directory.Name.Equals("bin", StringComparison.OrdinalIgnoreCase) && directory.Parent is { } project &&
-                File.Exists(Path.Combine(project.FullName, "ScriptureCompare.App.csproj")) &&
-                project.Parent?.Parent is { } root)
-            {
-                return root.FullName;
-            }
-        }
-        return AppContext.BaseDirectory;
-    }
+    private static string[] FindBibleCandidates() => BibleSourceDiscovery.FindCandidates(AppContext.BaseDirectory);
 
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
